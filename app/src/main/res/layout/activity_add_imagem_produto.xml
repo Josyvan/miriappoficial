@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@drawable/botao_normal">
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <include layout="@layout/toolbar"    android:id="@+id/toolbar_inserir_imagem"/>
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <ImageView
+            android:layout_marginTop="20dp"
+            android:layout_gravity="center"
+            android:layout_width="220dp"
+            android:layout_height="100dp"
+            android:src="@drawable/logo_miri_dark"/>
+
+        <TextView
+            android:padding="5dp"
+            android:layout_marginTop="20dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="19sp"
+            android:layout_marginBottom="12sp"
+            android:fontFamily="@font/roboto_bold_italic"
+            android:textColor="@color/colorPrimary"
+            android:text="Obgrigado por confiar em nosso serviços, Seu anucio foi postado!!"/>
+
+        <TextView
+            android:padding="5dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="19sp"
+            android:layout_marginBottom="12sp"
+            android:fontFamily="@font/roboto_bold_italic"
+            android:textColor="@color/colorPrimary"
+            android:text="@string/txt_selecione_imagem"/>
+
+        <LinearLayout
+
+            android:orientation="horizontal"
+            android:layout_gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+            <ImageButton
+                android:id="@+id/btnFoto1"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:background="@drawable/botao_redondo_anuncio"
+                android:layout_margin="@dimen/btn_inserir_ancucio_margin"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_camera_alt_black_24dp"/>
+            <ImageButton
+                android:id="@+id/btnFoto2"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:background="@drawable/botao_redondo_anuncio"
+                android:scaleType="centerCrop"
+                android:layout_margin="@dimen/btn_inserir_ancucio_margin"
+                android:src="@drawable/ic_camera_alt_black_24dp"/>
+            <ImageButton
+                android:id="@+id/btnFoto3"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:scaleType="centerCrop"
+                android:background="@drawable/botao_redondo_anuncio"
+                android:layout_margin="@dimen/btn_inserir_ancucio_margin"
+                android:src="@drawable/ic_camera_alt_black_24dp"/>
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnJaEnvieiImagem"
+            android:layout_marginTop="20dp"
+            android:layout_width="250dp"
+            android:layout_gravity="center"
+            android:layout_height="wrap_content"
+            android:background="@drawable/fundo_caixa_gradiente_fragment_bem_vindo"
+            android:textColor="@color/white"
+            android:padding="2dp"
+            android:text="@string/img_ja_add"/>
+
+
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+</ScrollView>

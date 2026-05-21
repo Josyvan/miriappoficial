@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorPrimary"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:gravity="center"
+    tools:context="com.miriapp.oficial.BemVindoActivity">
+    <TextView
+        android:id="@+id/txt_miri_grande"
+        android:padding="5dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/teko_bold"
+        android:textColor="@color/white"
+        android:textSize="35sp"
+        android:gravity="center"
+        android:text="@string/bem_vindo_app_cabecalho" />
+
+    <LinearLayout
+        android:id="@+id/ln_centro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/txt_miri_grande"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="72dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <CheckBox
+            android:id="@+id/chk_contrato_app_entrar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/teko_bold"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="20sp" />
+
+            <!--     android:text="@string/bem_vindo_app_termo_contrato_aceito" -->
+
+            <TextView
+                android:id="@+id/txt_view_entrar_app"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="2dp"
+                android:fontFamily="@font/teko_bold"
+                android:gravity="center"
+                android:text="@string/bem_vindo_app_termo_contrato_adesao"
+                android:textColor="@color/accent"
+                android:textSize="20sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+    <!--
+   <android.support.v7.widget.AppCompatButton
+       android:id="@+id/btn_app_entrar"
+       android:layout_marginTop="20dp"
+       android:fontFamily="@font/teko"
+       android:layout_width="200dp"
+       android:layout_height="wrap_content"
+       android:textColor="@color/white"
+       android:background="@drawable/fundo_caixa_texto_trasparente"
+       android:text="@string/activity_bem_vindo_app_entrar"/> -->
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_entrar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/ln_centro"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginTop="63dp"
+        android:layout_marginEnd="129dp"
+        android:layout_marginRight="129dp"
+        android:text="@string/activity_bem_vindo_app_entrar"/>
+
+   <!--
+    <com.dx.dxloadingbutton.lib.LoadingButton
+        android:id="@+id/loading_btn"
+        android:layout_width="228dp"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/ln_centro"
+        android:layout_centerHorizontal="true"
+        android:layout_gravity="center"
+        android:layout_marginTop="114dp"
+        app:lb_btnDisabledColor="@color/colorPrimary"
+        app:lb_btnRippleColor="@color/colorPrimaryDark"
+        app:lb_btnText="@string/activity_bem_vindo_app_entrar"
+        app:lb_cornerRadius="32"
+        app:lb_resetAfterFailed="true" />   -->
+
+    </RelativeLayout>

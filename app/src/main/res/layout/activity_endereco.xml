@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.miriapp.oficial.activities.EnderecoActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appbarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true">
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar_endereco"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:layout_collapseMode="pin"
+                app:theme = "@style/ThemeOverlay.AppCompat.Dark.ActionBar"/>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:padding="@dimen/fab_margin"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:orientation="vertical"
+            android:layout_height="match_parent">
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Miriapp.TextInputLayout"
+                android:id="@+id/lytTxtRua"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                app:counterEnabled="true"
+                app:counterMaxLength="100">
+                <!--    style="@style/Widget.Miriapp.TextInputLayout" -->
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtRua"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:padding="16dp"
+                    android:maxLength="100"
+                    android:textColor="@color/md_black_1000"
+                    android:textColorHint="@color/md_black_1000"
+                    android:hint="@string/txt_rua"/>
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Miriapp.TextInputLayout"
+                android:id="@+id/lytTxtBairro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                app:counterEnabled="true"
+                app:counterMaxLength="100">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtBairro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:padding="16dp"
+                    android:textColor="@color/md_black_1000"
+                    android:textColorHint="@color/md_black_1000"
+                    android:hint="@string/txt_bairro_pov"/>
+
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Miriapp.TextInputLayout"
+                android:id="@+id/lytTxtTelefone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:textColor="@color/md_black_1000"
+                android:textColorHint="@color/md_black_1000">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtTelefone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="phone"
+                    android:padding="16dp"
+                    android:textColor="@color/md_black_1000"
+                    android:textColorHint="@color/md_black_1000"
+                    android:hint="@string/txt_telefone"/>
+
+
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Miriapp.TextInputLayout"
+                android:id="@+id/lytTxtTelefone2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:textColor="@color/md_black_1000"
+                android:textColorHint="@color/md_black_1000">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtTelefone2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="phone"
+                    android:padding="16dp"
+                    android:textColor="@color/md_black_1000"
+                    android:textColorHint="@color/md_black_1000"
+                    android:hint="@string/txt_telefone2"/>
+
+
+            </com.google.android.material.textfield.TextInputLayout>
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_marginTop="@dimen/fab_margin"
+                android:id="@+id/txt_cidade"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="20dp"
+                android:text="@string/nome_txt_cidade" />
+            <com.google.android.material.button.MaterialButton
+                android:layout_marginTop="@dimen/fab_margin"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/btnCadastrarEndereco"
+                android:layout_width="200dp"
+                android:layout_gravity="center"
+                android:textColor="@color/white"
+                android:layout_height="wrap_content" />
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/float_action_btn_editar_endereco"
+                android:layout_gravity="end"
+                android:layout_marginEnd="20dp"
+                android:layout_width="match_parent"
+                app:backgroundTint="@color/accent"
+                android:layout_height="wrap_content" />
+
+            <!--    app:layout_anchorGravity="bottom|end|right"
+             android:src="@drawable/ic_edit_white_24dp"-->
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+    </androidx.core.widget.NestedScrollView>
+
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

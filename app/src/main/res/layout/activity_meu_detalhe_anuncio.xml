@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.miriapp.oficial.activities.MeuDetalheAnuncioActivity">
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/lytBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true">
+        <include layout="@layout/toolbar"
+            android:id="@+id/toolbarDetalhes"/>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollDetalhe"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scrollbarSize="0dp">
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/lytViewPage"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="57dp">
+
+                <androidx.viewpager.widget.ViewPager
+                    android:id="@+id/pager"
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp"
+                    android:layout_alignWithParentIfMissing="true"
+                    android:layout_weight="1">
+                <com.itsronald.widget.ViewPagerIndicator
+                    android:id="@+id/view_pager_indicator"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:gravity="center_vertical"/>
+                </androidx.viewpager.widget.ViewPager>
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/ltyCrad"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:layout_below="@+id/lytViewPage">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_marginTop="2dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <LinearLayout
+                        android:layout_marginLeft="2dp"
+                        android:orientation="vertical"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <LinearLayout
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+                            <TextView
+                                android:layout_weight="1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Criado em :"/>
+                            <TextView
+                                android:layout_weight="1"
+                                android:layout_marginLeft="3dp"
+                                android:id="@+id/txt_data_criacao"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/md_black_1000"
+                                android:textStyle="bold|italic"
+                                android:text="12/09/2019"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+                            <TextView
+                                android:layout_weight="1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Expira em :"/>
+                            <TextView
+                                android:layout_weight="1"
+                                android:layout_marginLeft="3dp"
+                                android:id="@+id/txt_data_expiracao"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/md_black_1000"
+                                android:textStyle="bold|italic"
+                                android:text="12/09/2019"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:orientation="horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+                            <TextView
+                                android:layout_weight="1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Visualização :"/>
+                            <TextView
+                                android:id="@+id/txt_numero_visualizacao"
+                                android:layout_weight="1"
+                                android:layout_marginLeft="3dp"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textAllCaps="true"
+                                android:textStyle="bold|normal"
+                                android:textColor="@color/colorPrimaryDark"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:paddingTop="100dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginBottom="7dp">
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:layout_margin="2dp"
+                        android:orientation="vertical"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/txtTitulo"
+                            android:layout_width="match_parent"
+                            android:text="@string/txt_titulo"
+                            android:layout_marginLeft="5dp"
+                            android:layout_height="42dp"
+                            android:textStyle="bold|normal"
+                            android:textAppearance="@style/TextAppearance.AppCompat.Button" />
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/txtDescricao"
+                            android:layout_marginLeft="5dp"
+                            android:text="@string/txt_descricao"
+                            android:layout_width="match_parent"
+                            android:inputType="text|textMultiLine"
+                            android:layout_height="106dp"
+                            android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:layout_marginLeft="5dp"
+                            android:padding="2dp"
+                            android:orientation="horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/txt_preco_detalhes"
+                                android:layout_weight="0.7"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtPrecoDetalhes"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold|normal"
+                                android:layout_weight="0.3"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:layout_marginLeft="5dp"
+                            android:padding="2dp"
+                            android:orientation="horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/txt_anuciante"
+                                android:layout_weight=".7"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtVendedor"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="0.3"
+                                android:textAllCaps="true"
+                                android:textStyle="bold|normal"
+                                android:textColor="@color/colorPrimaryDark"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+
+
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:layout_marginLeft="5dp"
+                            android:padding="2dp"
+                            android:orientation="horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtLocalidade"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/txt_localidade"
+                                android:layout_weight=".3"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtRua"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight=".3"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtBairro"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight=".3"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:layout_marginBottom="10dp"
+                            android:layout_marginLeft="5dp"
+                            android:padding="2dp"
+                            android:orientation="horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/txt_telefone"
+                                android:layout_weight=".7"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/txtTelefone"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="0.3"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:layout_marginBottom="15dp"
+                        android:id="@+id/btn_excluir_anuncio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:background="@color/red"
+                        android:textColor="@color/white"
+                        android:text="Excluir anuncio"/>
+
+                </com.google.android.material.card.MaterialCardView>
+
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+        </androidx.appcompat.widget.LinearLayoutCompat>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

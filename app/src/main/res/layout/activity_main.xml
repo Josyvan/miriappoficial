@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:id="@+id/act_main"
+    android:background="@color/white"
+    tools:context="com.miriapp.oficial.MainActivity">
+          <com.google.android.material.appbar.AppBarLayout
+              android:id="@+id/lyt_toolbar_main"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content">
+
+              <FrameLayout
+                  android:id="@+id/toolbar_container"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  app:layout_scrollFlags="scroll|enterAlways">>
+
+                  <include layout="@layout/toolbar"
+                      android:id="@+id/toolbar_main"/>
+
+
+              </FrameLayout>
+
+              <com.google.android.material.tabs.TabLayout
+                  android:id="@+id/tabs"
+                  app:tabMode="fixed"
+                  app:tabGravity="fill"
+                  android:background="@color/white"
+                  app:tabTextColor="@color/colorAccent"
+                  app:tabSelectedTextColor="@color/colorPrimary_riple"
+                  android:layout_width="match_parent"
+                  app:tabIndicatorColor="@color/colorPrimaryDark_texto"
+                  android:layout_height="wrap_content"/>
+
+
+          </com.google.android.material.appbar.AppBarLayout>
+      <com.mancj.materialsearchbar.MaterialSearchBar
+        android:id="@+id/searchBar"
+        app:mt_navIconEnabled="false"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+
+          <androidx.viewpager.widget.ViewPager
+              android:id="@+id/viewPager"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+
+
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

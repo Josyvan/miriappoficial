@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.textfield.TextInputLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Miriapp.TextInputLayout"
+    android:id="@+id/lytTxt_Senha_Saque"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/txtSenha_saque"
+        android:singleLine="true"
+        android:inputType="numberPassword"
+        android:padding="16dp"
+        android:hint="@string/txt_senha"/>
+
+</com.google.android.material.textfield.TextInputLayout>

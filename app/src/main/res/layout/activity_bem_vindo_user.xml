@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@color/colorPrimary"
+    tools:context="com.miriapp.oficial.activities.BemVindoActivityUser">
+
+    <TextView
+        android:padding="5dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/teko_bold"
+        android:textColor="@color/white"
+        android:textSize="30sp"
+        android:gravity="center"
+        android:text="@string/bem_vindo2_app_cabecalho" />
+
+    <LinearLayout
+        android:id="@+id/lytViewPage_bem_vindo"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="57dp">
+
+        <androidx.viewpager.widget.ViewPager
+            android:id="@+id/view_pager_bem_vindo"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:layout_alignWithParentIfMissing="true"
+            android:layout_weight="1">
+            <com.itsronald.widget.ViewPagerIndicator
+                android:id="@+id/view_pager_indicator"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:gravity="center_vertical"/>
+
+        </androidx.viewpager.widget.ViewPager>
+
+    </LinearLayout>
+
+</androidx.appcompat.widget.LinearLayoutCompat>

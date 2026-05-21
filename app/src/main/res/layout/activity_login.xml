@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal|center_vertical"
+    android:fitsSystemWindows="true"
+    tools:context="com.miriapp.oficial.activities.LoginActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true">
+
+        <include layout="@layout/toolbar"  android:id="@+id/toolbar_login"/>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/cria_login_conta"
+            android:textSize="30sp"
+            android:textColor="@color/colorPrimary"
+            android:fontFamily="@font/teko_regular"
+            android:layout_marginTop="20dp"
+            />
+        <!--   android:src="@drawable/logo_miri"-->
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:padding="@dimen/fab_margin"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Miriapp.TextInputLayout"
+                android:id="@+id/lytTxtLoginEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtLoginEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:padding="16dp"
+                    android:textColor="@android:color/holo_green_dark"
+                    android:textColorHint="@android:color/background_light"
+                    android:hint="@string/txt_email"/>
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Miriapp.TextInputLayout"
+                android:layout_marginTop="05dp"
+                android:id="@+id/lytTxtLoginSenha"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:passwordToggleEnabled="true"
+                app:counterEnabled="true"
+                app:counterMaxLength="12">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtLoginSenha"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword"
+                    android:padding="16dp"
+                    android:hint="@string/txt_senha"
+                    android:textColor="@android:color/holo_green_dark"
+                    android:textColorHint="@android:color/background_light"/>
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+            <com.google.android.material.button.MaterialButton
+                style="@style/Widget.Miriapp.Button"
+                android:text="@string/logar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:textColor="@android:color/white"
+                android:id="@+id/btnLogar" />
+
+            <!--   style="@style/Widget.Miriapp.Button" -->
+
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginLeft="20dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:fontFamily="@font/teko_regular"
+                android:text="@string/nao_tem_conta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textViewNaoTemConta"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                android:textColor="@color/colorPrimary"
+                android:textSize="20sp"
+                android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:fontFamily="@font/teko_regular"
+                android:text="@string/txt_esqueci_senha"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textViewEsqueciSenha"
+                android:layout_weight="1"
+                android:layout_gravity="center"
+                android:textColor="@color/colorPrimary"
+                android:textSize="20sp"
+                android:textAppearance="@style/TextAppearance.AppCompat.Body1"/>
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+
+</androidx.appcompat.widget.LinearLayoutCompat>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context="com.miriapp.oficial.activities.SobreAppActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true">
+        <include layout="@layout/toolbar"   android:id="@+id/toolbar_sobre_app"/>
+    </com.google.android.material.appbar.AppBarLayout>
+
+   <RelativeLayout
+       android:layout_below="@+id/toolbar"
+       android:id="@+id/rlt_body"
+       android:layout_width="match_parent"
+       android:layout_height="match_parent">
+
+       <androidx.appcompat.widget.LinearLayoutCompat
+           android:id="@+id/lyt_sobre_body"
+           android:orientation="vertical"
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content">
+           <TextView
+               android:padding="5dp"
+               android:id="@+id/txt_str_sobre_app_cabecacho"
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:fontFamily="@font/teko_bold"
+               android:textSize="25sp"
+               android:gravity="center"
+               android:text="@string/sobre_app_cabecalho"
+               />
+           <TextView
+               android:id="@+id/txt_str_sobre_app_body"
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:fontFamily="@font/teko_semi_bold"
+               android:gravity="center"
+               android:padding="5dp"
+               android:text="@string/sobre_app_body"
+               />
+           <TextView
+               android:id="@+id/txt_str_sobre_app_desenvolvedor"
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:fontFamily="@font/teko_bold"
+               android:gravity="center"
+               android:padding="5dp"
+               android:layout_marginTop="20dp"
+               android:text="@string/sobre_app_desenvolvedor"
+               />
+           <TextView
+               android:id="@+id/txt_str_sobre_app_sobre_desenvolvedor"
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:gravity="center"
+               android:padding="5dp"
+               android:fontFamily="@font/teko_semi_bold"
+               android:text="@string/sobre_app_sobre_desenvolvedor"
+               />
+
+
+
+       </androidx.appcompat.widget.LinearLayoutCompat>
+       <androidx.appcompat.widget.LinearLayoutCompat
+           android:layout_alignParentBottom="true"
+           android:id="@+id/lyt_sobre_footer"
+           android:layout_gravity="bottom|center_horizontal|center_vertical"
+           android:layout_marginTop="255dp"
+           android:orientation="horizontal"
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content">
+           <TextView
+               android:padding="5dp"
+               android:id="@+id/txt_str_sobre_app_footer"
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:fontFamily="@font/teko_regular"
+               android:gravity="right"
+               android:textSize="11sp"
+               android:text="@string/sobre_app_footer"
+               android:layout_weight="0.5"
+               />
+           <TextView
+               android:padding="5dp"
+               android:id="@+id/txt_str_sobre_app_footer_version"
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:fontFamily="@font/teko_regular"
+               android:gravity="left"
+               android:textSize="11sp"
+               android:text="@string/sobre_app_footer"
+               android:layout_weight="0.5"
+               />
+       </androidx.appcompat.widget.LinearLayoutCompat>
+   </RelativeLayout>
+</RelativeLayout>

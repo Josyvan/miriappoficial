@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1038689461713",
+    "project_id": "miriapp-oficial",
+    "storage_bucket": "miriapp-oficial.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1038689461713:android:5afe61f8e3e7b199026cf0",
+        "android_client_info": {
+          "package_name": "com.miriapp.oficial"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYZItG7Hqut4rDO2XxpVWkniEgBrizQ9w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

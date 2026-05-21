@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#227542</color>
+    <color name="colorPrimaryDark">#00481a</color>
+    <color name="colorAccent">#4cb5a6</color>
+    <color name="primaryColor">#008577</color>
+    <color name="primarygreen">#047c0e</color>
+    <color name="primaryDarkColor">#00574b</color>
+    <color name="primaryTextColor">#ffffff</color>
+    <color name="primaryLightColor">#55a46e</color>
+
+    <color name="colorPrimary_riple">#B7227542</color>
+    <color name="colorPrimaryDark_texto">#7700481A</color>
+
+
+
+    <!--  <color name="colorPrimaryDark">#1B5E20 </color>
+      <color name="colorPrimary">#21be27</color>
+      <color name="colorAccent">#00E676</color>  -->
+    <color name="white">#ffffff</color>
+    <color name="btnCadastro">#4ed7e9</color>
+    <color name="btnCancelar">#fd9b9d</color>
+    <color name="headerLogin">#0d6780</color>
+    <color name="btn_anuncio">#E0E0E0</color>
+    <color name="blue">#3836e9</color>
+    <color name="red">#fd1105</color>
+    <color name="blac">#000000</color>
+    <color name="background">#EFEFEF</color>
+    <color name="placeholder_grey">#AAADC4</color>
+    <color name="placeholder_grey_20">#33AAADC4</color>
+
+    <color name="search_layover_bg">#50000000</color>
+</resources>

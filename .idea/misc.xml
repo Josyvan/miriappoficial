@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DesignSurface">
+    <option name="filePathToZoomLevelMap">
+      <map>
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/botao_normal.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/botao_redondo.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/botao_redondo_anuncio.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/botao_selecionado.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/btn_bem_vindo_background.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/btn_fundo_img.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/btn_fundo_img2.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/btn_fundo_img3.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/btn_fundo_img4.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/float_action_button_quadrado.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/fundo_avatar_2.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/fundo_caixa_gradiente_fragment_bem_vindo.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/fundo_caixa_gradiente_profile.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/fundo_caixa_gradiente_toobar.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/fundo_caixa_texto.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/fundo_caixa_texto_trasparente.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/ic_access_time_black_24dp.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/ic_calendario_24dp.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/drawable/ic_camera_alt_black_24dp.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/layout/activity_minha_conta.xml" value="0.14221014492753623" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/layout/linha_produto.xml" value="0.14221014492753623" />
+        <entry key="..\:/Users/josyv/DesenvolvimentoAndroid/MiriApp/app/src/main/res/layout/linha_produto_meu_anuncio.xml" value="0.16458333333333333" />
+      </map>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="11" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/build/classes" />
+  </component>
+  <component name="ProjectType">
+    <option name="id" value="Android" />
+  </component>
+</project>

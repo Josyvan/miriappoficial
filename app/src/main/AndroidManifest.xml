@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.miriapp.oficial">
+
+    <uses-feature android:name="android.hardware.camera" /> <!-- <uses-feature android:name="android.hardware.camera.autofocus" /> -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".StartApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <activity android:name=".activities.PromotorActivity"/>
+        <activity android:name=".activities.SucessoAtenticacaoActivity" />
+        <activity android:name=".activities.VerificaTelefoneActivity" />
+        <activity android:name=".activities.AutenticaTelefoneActivity" />
+
+        <meta-data
+            android:name="com.parse.push.gcm_sender_id"
+            android:value="id:394371559708" /> <!-- don't forget to insert your GCM SENDER ID in the line above -->
+        <!-- android:stopWithTask="false" -->
+        <service android:name="com.parse.fcm.ParseFirebaseMessagingService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name="com.parse.ParsePushBroadcastReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.parse.push.intent.RECEIVE" />
+                <action android:name="com.parse.push.intent.OPEN" />
+                <action android:name="com.parse.push.intent.DELETE" />
+            </intent-filter>
+        </receiver>
+
+        <activity
+            android:name=".activities.SearchActivity"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustPan|adjustNothing"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.app.searchable"
+                android:resource="@xml/searchable" />
+        </activity>
+        <activity
+            android:name=".BemVindoActivity"
+            android:screenOrientation="unspecified"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:exported="true"
+            android:name=".activities.EsqueciMinhaSenhaActivity"
+            android:label="@string/title_activity_esqueci_minha_senha"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.MovimentacaoFinanceiraActivity"
+            android:parentActivityName=".activities.DashBoardActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.CategoriaActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.EnderecoActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.MeuAnuncioActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.ImagemProdutoActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.MeuDetalheAnuncioActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.DashBoardActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.SobreAppActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.CadastroUsuarioActivity"
+            android:screenOrientation="unspecified">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".MainActivity" />
+        </activity>
+        <activity
+            android:exported="true"
+            android:name=".activities.MinhaContaActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.LoginActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.DetalhesAnuncioActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.BemVindoActivityUser"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.AjudaActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.ContratoAdesaoActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".MainActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.AtualizarAppActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:exported="true"
+            android:name=".activities.PesquisarActivity"
+            android:screenOrientation="unspecified" />
+    </application>
+
+</manifest>

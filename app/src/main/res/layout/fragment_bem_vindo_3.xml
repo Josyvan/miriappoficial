@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center">
+
+    <TextView
+        android:padding="5dp"
+        android:id="@+id/txt_str_ajuda_app_cabecacho"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/teko"
+        android:textColor="@color/white"
+        android:textSize="25sp"
+        android:text="@string/bem_vindo_app_fragment3" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_bem_vindo_usuario_começar"
+        android:layout_gravity="bottom|right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="5dp"
+        android:padding="5dp"
+        android:textSize="25sp"
+        android:textColor="@color/white"
+        android:background="@drawable/fundo_caixa_texto_trasparente"
+        android:text="@string/btn_bem_vindo_app"/>
+
+</LinearLayout>

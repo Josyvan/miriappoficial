@@ -1,0 +1,148 @@
+<resources>
+    <string name="app_name">MiriApp</string>
+    <string name="img_ja_add">Ja adicionei as imagem(ns)</string>
+    <string name="action_settings">Settings</string>
+    <string name="title_activity_esqueci_minha_senha">EsqueciMinhaSenhaActivity</string>
+    <string name="title_activity_fragment_anuncio">FragmentAnuncio</string>
+    <string name="txt_nome">Nome de Usuario</string>
+    <string name="txt_sobrenome">Sobrenome</string>
+    <string name="empresa_detalhes">Sobre o App</string>
+    <string name="txt_email">Email</string>
+    <string name="txt_senha">Senha</string>
+    <string name="txt_btn_atualizar_meu_perfil">Atualizar</string>
+    <string name="txt_confirma_senha">Confirme a Senha</string>
+    <string name="txt_descricao">Digite aqui a Descrição</string>
+    <string name="txt_val_produto">Digite o Valor do Produto</string>
+    <string name="txt_esqueci_senha">Esqueci Minha Senha</string>
+    <string name="txt_titulo">Digite aqui o Titulo</string>
+    <string name="txt_preco">Digite aqui Preço  do seu Produto em R$ </string>
+    <string name="txt_cpf">CPF</string>
+    <string name="title_activity_cadastro_usuario">CadastroUsuario</string>
+    <string name="parse_app_id">YOUR_APPLICATION_ID</string>
+    <string name="parse_client_key">YOUR_CLIENT_KEY</string>
+    <string name="txt_btn_cadastrar">Cadastrar</string>
+    <string name="title_activity_endereco">EnderecoActivity</string>
+    <string name="txt_selecione_imagem">Adicione as imagens do produto clicando no icone das cameras</string>
+    <string name="txt_pagar_anuncio">Você pagará  apenas R$ 0,99 </string>
+    <string name="txt_rua">Rua</string>
+    <string name="txt_bairro_pov">Bairro/Povoado</string>
+    <string name="txt_telefone">Telefone 1</string>
+    <string name="txt_telefone2">Telefone 2</string>
+    <string name="txt_cidade">cidade</string>
+    <string name="nome_txt_cidade">Humberto de Campos-MA</string>
+    <string name="subtitle_dash">Compras e vendas de H.C.</string>
+    <string name="action_">pesquisar</string>
+    <string name="action_serch">pesquisar</string>
+    <string name="txt_anuciante">Anunciante :</string>
+    <string name="txt_preco_detalhes">Preço :</string>
+    <string name="txt_localidade">Localidade:</string>
+    <string name="tente_novemente">Tente novamente !!</string>
+    <string name="action_recareegar">Recarregar Novamente</string>
+    <string name="action_config">Configurações</string>
+    <string name="action_sair">Sair do App</string>
+    <string name="action_anunciar_gratis">Anuncie Grátis</string>
+    <string name="action_entre">Entre</string>
+    <string name="action_deslogar">Deslogar</string>
+    <string name="busca_categoria">Busca Por Categoria</string>
+    <string name="title_activity_main2">Main2Activity</string>
+    <string name="txt_data_anuncio">Data do Anuncio :</string>
+    <string name="txt_telefonar">Ligar</string>
+    <string name="txt_btn_denunciar">denunciar</string>
+    <string name="txt_denunciar">Se você encontrou alguma irregularidade neste anuncio : denuncie.</string>
+    <string name="txt_denunciar_descricao">Diga aqui, o que você encontrou de inrregular neste anuncio</string>
+    <string name="txt_recupera_senha">Digite seu email para recuperar a sua senha</string>
+    <string name="btn_email_recupera">Enviar</string>
+    <string name="error_msg_unknown">erro</string>
+    <string name="error_msg_no_internet">Verifique sua conexao</string>
+    <string name="error_msg_timeout">Tempo de resposta exedido</string>
+    <string name="error_msg">Erro</string>
+    <string name="btn_retry">Tentar Novamente</string>
+    <string name="view_recuperar_senha">Aguarde um email com os procedimentos para recuperar sua senha. Email enviado para :</string>
+    <string name="sobre_app_cabecalho">MiriAPP</string>
+    <string name="sobre_app_body">Este aplicativo foi criado para os moradores de humberto de campos , poderem trocar, vender ou produtos / ou serviços .Anuncie seu pruduto/serviço e veja como é fácil ganhar aquela grana !</string>
+    <string name="sobre_app_desenvolvedor">Desenvolvedor</string>
+    <string name="sobre_app_sobre_desenvolvedor">Meu nome é Josivan s. Aguiar. Sou de Humberto de Campos. Sou entusiasta da computação</string>
+    <string name="sobre_app_footer">Todos os direitos reservados @miriapp2019</string>
+    <string name="ajuda_app_cabecalho">Ajuda e Suporte MiriAPP</string>
+    <string name="pergunta1_ajuda_app_body">Não consigo Adicionar as imagens no produto?</string>
+    <string name="ajuda_app_resposta1">Saia do App , depois entre novamente , vá para meus anuncios , depois clique no icone da camera que fica na barra de ferramenta, e tente novamente adicionar as imagens. Ao clicar no icone para adicionar as imagens , escolhar o aplicativo padrão de abrir suas fotos (Galeria), depois clique em cima das imagens que você quer , automaticamente será enviada para o nosso banco de dados e consequentemente será salva .Caso ainda não consiga, tire uma foto com seu aparelho e tente novamente. Se ainda não consegue mande uma email para o suporte : Josyvanmiriapp@gmail.com</string>
+    <string name="ajuda_app_resposta2">O prazo de validade de sua recarga é de 30 dias. Se Não for anunciar muito, recarregue pouco!</string>
+    <string name="pergunta2_ajuda_app_body">Porque meus creditos expiraram ?</string>
+    <string name="ajuda_app_contato">Não encontrei uma opção para resolver meu problema.</string>
+    <string name="ajuda_app_contato_feedback">Não se preocupe , entre em contato com o suporte nos horarios comerciais e resolveremos seu problema. Email: josyvanmiriapp@gmail.com. WhatsApp (98)992353550</string>
+    <string name="contrato_app_titulo">Termo de contrato e adesão</string>
+    <string name="contrato_app_comprador">1. Ao comprador</string>
+    <string name="contrato_app_comprador_recomendacao">1.1	Não nos responsabilizamos por eventuais compras de produtos que estejam com defeitos, não ditos pelo o vendedor. \n
+1.2	Não nos responsabilizamos por eventuais anúncios de produtos adquiridos de forma ilegal, pois não temos como averiguar a procedência do mesmo.\n
+1.3	Caso faça uma denúncia em um produto, vamos realizar o seu contato com que estar anunciando, para terá eventuais dúvidas, e constatada a irregularidade, vamos remover o anuncio. Atenção: Denuncie apenas se tiver convicto da irregularidade. \n
+1.4	Se você denunciar um produto, por três vezes, e todas as 3 vezes, estiver sido denúncia falsa, vamos remover sua conta. \n
+1.5  O MiriAPP , se reserva o direito de alterar essese termos a qualquer tempo.  \n
+</string>
+    <string name="contrato_app_vendedor">2. Ao Anunciante: </string>
+    <string name="contrato_app_vendedor_recomendacao">2.1 Ao efetuar sua recarga, a mesma expirará com 30 dias, após ter sido efetuada.  \n
+2.2 O sistema não lhe notificará quando sua recarga estiver próxima para expirar, pois esse serviço ainda não estar disponível nesta versão do aplicativo.  \n
+2.3 Caso seu anúncio tenha sido denunciado por algum usuário, vamos realizar seu contato com quem denunciou, para tirar eventuais dúvidas e após 24 horas da denúncia, caso tenha sido percebido a irregularidade /ou se não nos der resposta, removeremos seu anuncio.  \n
+2.4 Você responderá criminalmente por eventuais anúncios de produtos que tenham sido adquiridos de forma ilegal.  \n
+2.5 Seu anúncio expirar em 10 dias após a postagem.  \n
+2.6 Ao criar sua conta no MiriAPP , você poderá fazer até 3 anúncios mensais gratuitos \n
+2.7 Quaisquer reclamações sobre recarga, faça-a em até 30 dias, após ter sido feita a referida recarga.  \n
+2.8 Após o usuario fazer os trẽs anuncios no mês gratuitos e ao anunciar novamente, o mesmo pagará um valor calculado pelo sistema que será apresentado ao usuário.  \n
+2.9 Fica proibido toda e quaisquer informações falsas, tendo como pena a remoção da sua conta do MiriAPP .  \n
+2.10 Fica proibido a postagem de fotos de conteúdos pornográficos (foto de nudez, sexo explicito), tendo como pena ,a remoção da sua conta do MiriApp  \n
+2.11 Você será totalmente responsável por seu anuncio. \n
+2.12 Após ser inserido o anúncio , o mesmo será analizado e caso esteje de acordo com estas politicas de contrato e adesão o mesmo será veiculado em até, no maximo 12 horas , após a inserção  \n
+2.13 O MiriAPP , se reserva o direito de alterar essese termos a qualquer tempo.  \n
+
+</string>
+    <string name="bem_vindo_app_cabecalho">Olá , Seja Bem Vindo ao MiriAPP</string>
+    <string name="txt_intro_1">Olá , Seja Bem Vindo ao MiriAPP</string>
+    <string name="txt_intro_2">Compre seus produtos pelos menores preços de Humberto de Campos-MA</string>
+    <string name="txt_intro_3">Faça anúncios de seus produtos para milhares de pessoas ficarem sabendo dentro da nossa cidade e localidades vizinhas! </string>
+    <string name="txt_intro_4">Crie uma conta grátis </string>
+    <string name="bem_vindo2_app_cabecalho">Olá , Você estar no MiriAPP</string>
+    <string name="bem_vindo_app_fragment1">Parabéns , você acabou de ganhar R$ 15,00 em créditos, válidos por 30 dias, para realizar seus primeiros anúncios, e conferir todo o poder de venda do miriAPP, por nossa conta!</string>
+    <string name="bem_vindo_app_fragment2">Aproveite e ganhe aquela grana extra com seus produtos usados! Ou venda seus produtos novos!</string>
+    <string name="bem_vindo_app_fragment3">Aqui você pode comprar ou vender, e melhor! Tudo dentro da nossa cidade Humberto de Campos-MA !</string>
+    <string name="bem_vindo_app_cabecalho_subtitle">Seja na Compra ou na Venda , vem que nos te ajudamos , vem!!</string>
+    <string name="btn_bem_vindo_app">Começar</string>
+    <string name="logar">Logar</string>
+    <string name="bem_vindo_app_termo_contrato_adesao">contrato e adesão </string>
+    <string name="activity_bem_vindo_app_entrar">Entrar</string>
+    <string name="activity_bem_vindo_app_exclusivo">Aplicativo exclusivo para Humberto de Campos - Maranhão</string>
+    <string name="msg_sem_anuncio">No momento, todos os nossos produtos foram vendidos . Anuncie com a gente!</string>
+    <string name="txtconfirma_email">Confirme seu email</string>
+    <string name="tenho_conta">Ja tenho conta</string>
+    <string name="buscando_seus_dados_financeiros">Buscando seus dados financeiros, Aguarde...</string>
+    <string name="pesquisar">Pesquisar</string>
+    <string name="sobre_app">Sobre o App</string>
+    <string name="app_name_label">MiriAPP</string>
+    <string name="vc_nao_anuncio">Você não tem anuncio . Anuncie e vendas seus produtos</string>
+    <string name="verifica_conexao">Erro. Verifique se o seu aparelho estar conectado a internet, e tente entrar novamente.</string>
+    <string name="txt_digite_sua_denuncia">Digite sua denuncia.</string>
+    <string name="msg_vc_nao_tem_anuncio">Você não tem anuncios</string>
+    <string name="recarga">Efetuar Recarga</string>
+    <string name="msg_efetuar_recarga">Estamos trabalhando nessa função, em breve , ela será disponibilizada. Por enquanto , utilize , compartilhe , curta e  indique para seus amigos, esse mais novo serviço de Humberto de Campos -MA.</string>
+    <string name="atualizacao_dados">Atualizar meus dados</string>
+    <string name="cria_login_conta">Faça o login ou crie sua conta</string>
+    <string name="cria_sua_conta_aqui">Crie a sua conta aqui.</string>
+    <string name="search_hint">Search</string>
+    <string name="nao_tem_conta">Não tem conta ?</string>
+    <string name="iv_desc_next_image">Próximo</string>
+    <string name="iv_desc_prev_image">Anterior</string>
+    <string name="iv_desc_close_dialog">Fechar</string>
+    <string name="txt_intro_4_depois">Depois</string>
+    <string name="txt_intro_4_agora">Agora</string>
+    <string name="txt_title_intro_anunciar">Anuncie para milhares</string>
+    <string name="txt_title_intro_menor_preco">Menores Preços</string>
+    <string name="sub_title_intro_1">Seu aplicativo de compras e vendas de Humberto de Campos - MA</string>
+    <string name="autentica_app">Autenticar</string>
+    <string name="msg_aguarde_cod_verificacao">Digite o número deste celular e aguarde um código de verificação.</string>
+    <string name="ativar">Ativar</string>
+    <string name="requererValor">Requerer</string>
+    <string name="txt_hint_inserir_cod_resgate">Código de resgate</string>
+    <string name="contrato_adesao">Eu aceito os termos de contrato e adesão</string>
+    <string name="contrato_promotor">Eu aceito os termos de contrato.</string>
+    <string name="txt_msg_requerimento">Parabéns vocẽ acabou de ganhar 1 real. Insira seu código de requerimento abaixo e aceite os termos de contrato</string>
+    <string name="promoter">Promoter</string>
+    <string name="saque">Saque</string>
+</resources>

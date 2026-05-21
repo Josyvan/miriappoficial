@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <com.google.android.material.card.MaterialCardView
+        xmlns:fresco="http://schemas.android.com/apk/res-auto"
+        xmlns:card_view="http://schemas.android.com/apk/res-auto"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/card_view"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_gravity="center"
+        android:elevation="2dp"
+        card_view:cardUseCompatPadding="true"
+        android:layout_marginBottom="12dp"
+        card_view:cardCornerRadius="4dp">
+
+            <RelativeLayout
+                android:id="@+id/lytMain"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+              <!---  <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/imgProduto"
+                    android:layout_width="100dp"
+                    android:layout_height="72dp"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginRight="10dp"/>  -->
+                <com.facebook.drawee.view.SimpleDraweeView
+                    android:id="@+id/imgProduto"
+                    android:layout_width="130dp"
+                    android:layout_height="130dp"
+                    fresco:fadeDuration="200"
+                    fresco:actualImageScaleType="focusCrop"
+                    fresco:roundedCornerRadius="1dp"
+                    fresco:backgroundImage="@color/colorAccent" />
+
+                <TextView
+                    android:id="@+id/txtTitulo"
+                    android:textSize="16sp"
+                    android:textColor="@color/blac"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.02"
+                    android:gravity="center"
+                    android:fontFamily="@font/roboto_regular"
+                    android:layout_toRightOf="@+id/imgProduto"
+                    />
+
+                <TextView
+                    android:layout_marginTop="5dp"
+                    android:id="@+id/txtPreco"
+                    android:textSize="20sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_black_italic"
+                    android:textColor="@color/primarygreen"
+                    android:layout_toRightOf="@+id/imgProduto"
+                    android:layout_marginLeft="10dp"
+                    android:layout_below="@+id/txtTitulo" />
+                    <TextView
+                        android:layout_below="@+id/txtPreco"
+                        android:layout_toRightOf="@+id/imgProduto"
+                        android:id="@+id/txt_date_time_produto"
+                        android:gravity="bottom|right"
+                        android:layout_width="match_parent"
+                        android:layout_alignParentBottom="true"
+                        android:fontFamily="@font/teko_bold"
+                        android:textColor="@color/colorAccent"
+                        android:layout_height="wrap_content" />
+
+
+            </RelativeLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+

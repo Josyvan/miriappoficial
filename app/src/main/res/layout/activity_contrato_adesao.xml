@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context="com.miriapp.oficial.activities.ContratoAdesaoActivity">
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/lytBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true">
+        <include layout="@layout/toolbar" android:id="@+id/toolbar_contrato_adesao"/>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView
+            android:padding="5dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/teko_bold"
+            android:textSize="25sp"
+            android:gravity="center"
+            android:text="@string/contrato_app_titulo"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/teko_semi_bold"
+            android:padding="5dp"
+            android:textSize="16sp"
+            android:text="@string/contrato_app_comprador"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/teko_semi_bold"
+            android:layout_marginLeft="5dp"
+            android:padding="5dp"
+            android:text="@string/contrato_app_comprador_recomendacao"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/teko_semi_bold"
+            android:padding="5dp"
+            android:textSize="16sp"
+            android:text="@string/contrato_app_vendedor"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/teko_semi_bold"
+            android:layout_marginLeft="5dp"
+            android:padding="5dp"
+            android:text="@string/contrato_app_vendedor_recomendacao"
+            />
+
+
+    </LinearLayout>
+    </ScrollView>
+
+
+</androidx.appcompat.widget.LinearLayoutCompat>

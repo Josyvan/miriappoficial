@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_height="match_parent">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:scaleType="center"
+        android:text="@string/app_name"
+        android:fontFamily="@font/roboto_italic"
+        android:textSize="@dimen/altura_texto_grande"
+        android:gravity="center"
+        android:textColor="@color/colorPrimary"/>
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/lytTxDenunciar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:counterEnabled="true"
+        app:counterMaxLength="250"
+        android:textColor="@color/md_black_1000"
+        android:layout_marginTop="12dp"
+        android:textColorHint="@color/md_black_1000">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/txtDenunciar"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:inputType="text|textMultiLine"
+            android:padding="16dp"
+            android:maxLength="250"
+            android:textColor="@color/md_black_1000"
+            android:textColorHint="@color/md_black_1000"
+            android:hint="@string/txt_digite_sua_denuncia"/>
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+</androidx.appcompat.widget.LinearLayoutCompat>

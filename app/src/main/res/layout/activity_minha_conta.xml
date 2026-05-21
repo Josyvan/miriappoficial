@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+ xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.miriapp.oficial.activities.MinhaContaActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:foregroundGravity="center"
+                    android:id="@+id/img_perfil"
+                    android:layout_width="200dp"
+                    android:layout_height="150dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_gravity="center_horizontal"
+                    android:src="@drawable/ic_user_24dp" />
+
+                           <com.google.android.material.card.MaterialCardView
+                               android:layout_width="match_parent"
+                               android:layout_height="wrap_content"
+                               android:layout_marginBottom="2dp"
+                               android:padding="12dp">
+
+                               <RelativeLayout
+                                   android:layout_width="match_parent"
+                                   android:layout_height="match_parent"
+                                   android:orientation="vertical"
+                                   android:padding="12dp">
+                                   <!-- nome do usuario -->
+                                   <TextView
+                                       android:layout_alignParentStart="true"
+                                       android:id="@+id/txt_nome"
+                                       android:layout_width="match_parent"
+                                       android:layout_height="wrap_content"
+                                       android:text="Nome"/>
+                                   <TextView
+                                       android:layout_alignParentEnd="true"
+                                       android:id="@+id/txt_nome_usuario_meu_perfil"
+                                       android:gravity="right"
+                                       android:layout_width="match_parent"
+                                       android:layout_height="wrap_content"
+                                       android:text="Josivan"/>
+
+
+                                   <!-- email do usuario -->
+                                   <TextView
+                                       android:layout_below="@id/txt_nome"
+                                       android:layout_alignParentStart="true"
+                                       android:id="@+id/txt_email"
+                                       android:layout_width="match_parent"
+                                       android:layout_height="wrap_content"
+                                       android:text="Email"/>
+
+                                   <TextView
+                                       android:layout_alignParentEnd="true"
+                                       android:layout_below="@id/txt_nome_usuario_meu_perfil"
+                                       android:id="@+id/txt_email_usuario_meu_perfil"
+                                       android:layout_width="match_parent"
+                                       android:layout_height="wrap_content"
+                                       android:gravity="right"
+                                       android:text="Josyvan@gmail.com"/>
+                                   <!-- cpf do usuario -->
+
+                                   <TextView
+                                       android:layout_below="@id/txt_email"
+                                       android:layout_alignParentStart="true"
+                                       android:id="@+id/txt_criação"
+                                       android:layout_width="match_parent"
+                                       android:layout_height="wrap_content"
+                                       android:text="Usuario desde : "/>
+
+                                   <TextView
+                                       android:layout_below="@id/txt_email_usuario_meu_perfil"
+                                       android:layout_alignParentEnd="true"
+                                       android:id="@+id/txt_data_criacao_usuario_meu_perfil"
+                                       android:layout_width="match_parent"
+                                       android:layout_height="wrap_content"
+                                       android:gravity="right"
+                                       android:text="0987876453"/>
+                               </RelativeLayout>
+
+                           </com.google.android.material.card.MaterialCardView>
+
+
+                           <androidx.appcompat.widget.LinearLayoutCompat
+                               android:orientation="vertical"
+                               android:layout_width="match_parent"
+                               android:layout_height="wrap_content"
+                               android:padding="12dp">
+                               <androidx.appcompat.widget.AppCompatTextView
+                                   android:layout_width="match_parent"
+                                   android:layout_height="wrap_content"
+                                   android:textColor="@color/colorPrimary"
+                                   android:textSize="19sp"
+                                   android:text="@string/atualizacao_dados"/>
+                               <!--   style="@style/Widget.Miriapp.TextInputLayout" -->
+                               <com.google.android.material.textfield.TextInputLayout
+                                   style="@style/Widget.Miriapp.TextInputLayout"
+                                   android:id="@+id/lytTxtNome"
+                                   android:layout_width="match_parent"
+                                   android:layout_height="wrap_content"
+                                   android:layout_marginTop="15dp"
+                                   android:textColor="@color/accent"
+                                   android:textColorHint="@color/colorPrimary">
+
+                                   <com.google.android.material.textfield.TextInputEditText
+                                       android:id="@+id/txt_novo_nome_atulizar_meu_pefil"
+                                       android:layout_width="match_parent"
+                                       android:layout_height="wrap_content"
+                                       android:inputType="text"
+                                       android:padding="16dp"
+                                       android:textColor="@color/colorPrimary"
+                                       android:textColorHint="@color/colorPrimary"
+                                       android:hint="@string/txt_nome"/>
+
+                               </com.google.android.material.textfield.TextInputLayout>
+
+                               <com.google.android.material.textfield.TextInputLayout
+                                   style="@style/Widget.Miriapp.TextInputLayout"
+                                   android:id="@+id/lytTxtEmail"
+                                   android:layout_width="match_parent"
+                                   android:layout_height="wrap_content"
+                                   android:layout_marginTop="15dp"
+                                   android:textColor="@color/accent"
+                                   android:textColorHint="@color/colorPrimary">
+
+                                   <com.google.android.material.textfield.TextInputEditText
+                                       android:id="@+id/txt_novo_email_atulizar_meu_pefil"
+                                       android:layout_width="match_parent"
+                                       android:layout_height="wrap_content"
+                                       android:inputType="text"
+                                       android:padding="16dp"
+                                       android:textColor="@color/colorPrimary"
+                                       android:textColorHint="@color/colorPrimary"
+                                       android:hint="@string/txt_email"/>
+
+                               </com.google.android.material.textfield.TextInputLayout>
+
+                               <com.google.android.material.textfield.TextInputLayout
+                                   style="@style/Widget.Miriapp.TextInputLayout"
+                                   android:id="@+id/lytTxtConfirmaEmail"
+                                   android:layout_width="match_parent"
+                                   android:layout_height="wrap_content"
+                                   android:layout_marginTop="15dp"
+                                   android:textColor="@color/accent"
+                                   android:textColorHint="@color/colorPrimary">
+
+                                   <com.google.android.material.textfield.TextInputEditText
+                                       android:id="@+id/edt_novo_email_confirma_atualizar_meu_pefil"
+                                       android:layout_width="match_parent"
+                                       android:layout_height="wrap_content"
+                                       android:inputType="text"
+                                       android:padding="16dp"
+                                       android:textColor="@color/colorPrimary"
+                                       android:textColorHint="@color/colorPrimary"
+                                       android:hint="@string/txtconfirma_email"/>
+
+                               </com.google.android.material.textfield.TextInputLayout>
+
+
+
+                           </androidx.appcompat.widget.LinearLayoutCompat>
+
+                <com.google.android.material.button.MaterialButton
+                    android:backgroundTint="@color/primaryLightColor"
+                    android:id="@+id/btn_enviar_atualizar_meu_perfil"
+                    android:layout_width="200dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:textColor="@color/white"
+                    android:text="@string/txt_btn_atualizar_meu_perfil"/>
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+
+               </androidx.core.widget.NestedScrollView>
+
+               <com.google.android.material.appbar.AppBarLayout
+                   android:id="@+id/appbarLayout"
+                   android:layout_width="match_parent"
+                   android:layout_height="wrap_content">
+
+                  <!-- <com.google.android.material.appbar.CollapsingToolbarLayout
+                       android:id="@+id/collapseLayout"
+                       android:layout_width="match_parent"
+                       android:layout_height="match_parent"
+                       app:layout_scrollFlags="scroll|enterAlwaysCollapsed|snap"
+                       app:expandedTitleGravity="top"
+                       app:expandedTitleTextAppearance="@style/TextAppearance.AppCompat.Headline">  -->
+
+         -   <include layout="@layout/toolbar"
+                android:id="@+id/toolbar_meu_perfil"
+               app:layout_scrollFlags="scroll|enterAlways"/>
+
+          <!--  <androidx.appcompat.widget.AppCompatImageView
+                android:foregroundGravity="center"
+                android:id="@+id/img_perfil"
+                android:layout_width="200dp"
+                android:layout_height="150dp"
+                android:layout_alignTop="@+id/imgPerfil"
+                android:layout_centerInParent="true"
+                android:src="@drawable/ic_user_24dp"
+                app:layout_scrollFlags="scroll|enterAlways"
+                android:layout_marginTop="90dp"/>  -->
+     <!--   </com.google.android.material.appbar.CollapsingToolbarLayout> -->
+    </com.google.android.material.appbar.AppBarLayout>
+
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/action_editar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_edit_black_24dp"
+                android:layout_gravity="bottom|right"
+                android:layout_marginRight="16dp"
+                android:layout_marginBottom="40dp" />
+              <!--   app:layout_anchor="@id/appbarLayout"
+                app:layout_anchorGravity="bottom|end"-->
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+

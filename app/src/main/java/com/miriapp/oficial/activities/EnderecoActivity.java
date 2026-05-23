@@ -12,6 +12,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.miriapp.oficial.R;
 import com.miriapp.oficial.util.Mask;
@@ -27,11 +28,12 @@ import java.util.List;
 
 public class EnderecoActivity extends AppCompatActivity {
     private EditText edtRua, edtBairro, edtTelefone, edtTelefone2;
-    private Button btnEndrereco;
+    private MaterialButton btnEndrereco;
     public static String codEndereco ;
     public static boolean isExitsEndereco = new Boolean(true);
     private ProgressDialog dialogProgress;
     private boolean flagIsHabilitCampo= true;
+    private String acaoAtual = "cadastrar";
 
     FloatingActionButton float_action_btn_editar_endereco;
 
@@ -48,13 +50,13 @@ public class EnderecoActivity extends AppCompatActivity {
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setTitle("Endereço e contato");
 
-        edtRua = (EditText) findViewById(R.id.txtRua);
-        edtBairro = (EditText) findViewById(R.id.txtBairro);
-        edtTelefone = (EditText) findViewById(R.id.txtTelefone);
-        edtTelefone2 = (EditText) findViewById(R.id.txtTelefone2);
+        edtRua =  findViewById(R.id.txtRua);
+        edtBairro = findViewById(R.id.txtBairro);
+        edtTelefone =  findViewById(R.id.txtTelefone);
+        edtTelefone2 =  findViewById(R.id.txtTelefone2);
         edtTelefone.addTextChangedListener(Mask.insert("(##)#####-####", edtTelefone));
         edtTelefone2.addTextChangedListener(Mask.insert("(##)#####-####", edtTelefone2));
-        btnEndrereco = (Button) findViewById(R.id.btnCadastrarEndereco);
+        btnEndrereco =  findViewById(R.id.btnCadastrarEndereco);
         toolbar.setNavigationIcon(R.drawable.ic_arrow_back_black_24dp);
         float_action_btn_editar_endereco = findViewById(R.id.float_action_btn_editar_endereco);
         // toolbar.setNavigationIcon(R.drawable.ic_code_holo_dark);
@@ -65,7 +67,7 @@ public class EnderecoActivity extends AppCompatActivity {
                 finish();
             }
         });
-        float_action_btn_editar_endereco.setOnClickListener(new View.OnClickListener() {
+      /*  float_action_btn_editar_endereco.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if(flagIsHabilitCampo){
@@ -78,21 +80,56 @@ public class EnderecoActivity extends AppCompatActivity {
                     flagIsHabilitCampo = true;
                 }
             }
+        });*/
+
+        float_action_btn_editar_endereco.setOnClickListener(v -> {
+            if (flagIsHabilitCampo) {
+                // usuário quer editar
+                habilitarCampos();
+                flagIsHabilitCampo = false;
+            } else {
+                // usuário quer cancelar a edição
+                desabilitarCampos();
+                flagIsHabilitCampo = true;
+            }
         });
-        desabilitarCampos();
         Bundle extras = getIntent().getExtras();
+        if (extras != null) {
+            String acao = extras.getString("acao");
+            acaoAtual = acao;
+            if (acao.equalsIgnoreCase("atualizar")) {
+                btnEndrereco.setText("Atualizar");
+                float_action_btn_editar_endereco.setImageResource(R.drawable.ic_edit_white_24dp);
+
+                // ✅ preenche os campos sem fazer nova requisição
+                EnderecoActivity.codEndereco = extras.getString("codEndereco");
+                EnderecoActivity.isExitsEndereco = false;
+                edtRua.setText(extras.getString("rua"));
+                edtBairro.setText(extras.getString("bairro"));
+                edtTelefone.setText(extras.getString("telefone"));
+                edtTelefone2.setText(extras.getString("telefone2"));
+
+            } else {
+                btnEndrereco.setText("Cadastrar");
+                float_action_btn_editar_endereco.setImageResource(R.drawable.ic_add_white_24dp);
+            }
+        }
+
+// ✅ remove a chamada getEndereco() daqui
+// getEndereco();  ← delete ou comente essa linha
+        desabilitarCampos();
+       /* Bundle extras = getIntent().getExtras();
         if (extras != null) {
             String acao = extras.getString("acao");
             if(acao.equalsIgnoreCase("atualizar")){
                 btnEndrereco.setText("Atualizar");
-               float_action_btn_editar_endereco.setImageDrawable(getDrawable(R.drawable.ic_edit_white_24dp));
+                float_action_btn_editar_endereco.setImageResource(R.drawable.ic_edit_white_24dp);
             }else{
                 btnEndrereco.setText("Cadastrar");
-               float_action_btn_editar_endereco.setImageDrawable(getDrawable(R.drawable.ic_add_white_24dp));
+                float_action_btn_editar_endereco.setImageResource(R.drawable.ic_add_white_24dp);;
             }
 
-        }
-        getEndereco();
+        }*/
         btnEndrereco.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -110,15 +147,24 @@ public class EnderecoActivity extends AppCompatActivity {
         edtRua.setEnabled(false);
         edtBairro.setEnabled(false);
         edtTelefone.setEnabled(false);
+        edtTelefone2.setEnabled(false);
         btnEndrereco.setEnabled(false);
         btnEndrereco.setVisibility(View.GONE);
+        // ícone correto conforme a ação
+        if (acaoAtual.equalsIgnoreCase("atualizar")) {
+            float_action_btn_editar_endereco.setImageResource(R.drawable.ic_edit_white_24dp);
+        } else {
+            float_action_btn_editar_endereco.setImageResource(R.drawable.ic_add_white_24dp);
+        }
     }
     private void habilitarCampos() {
         edtRua.setEnabled(true);
         edtBairro.setEnabled(true);
         edtTelefone.setEnabled(true);
+        edtTelefone2.setEnabled(true);
         btnEndrereco.setEnabled(true);
         btnEndrereco.setVisibility(View.VISIBLE);
+        float_action_btn_editar_endereco.setImageResource(R.drawable.ic_close_white_24dp);
     }
 
     private void atualizarEndreco() {

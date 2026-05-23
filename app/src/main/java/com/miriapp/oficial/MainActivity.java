@@ -43,8 +43,13 @@ import com.miriapp.oficial.fragments.FragmentAnuncio;
 import com.miriapp.oficial.fragments.FragmentCategoria;
 import com.miriapp.oficial.model.CustomListener;
 import com.miriapp.oficial.model.TransfereToobarListener;
+import com.parse.FindCallback;
+import com.parse.ParseException;
 import com.parse.ParseObject;
+import com.parse.ParseQuery;
 import com.parse.ParseUser;
+
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity implements CustomListener.onCustomerListener ,
         TransfereToobarListener.onCustomerListenerToobar{
@@ -420,11 +425,28 @@ public class MainActivity extends AppCompatActivity implements CustomListener.on
                 break;
 
             case (int) ID_MEU_ENDERECO:
-
-                startActivity(
-                        new Intent(this,
-                                EnderecoActivity.class));
-
+                ParseQuery<ParseObject> queryEndereco = ParseQuery.getQuery("Endereco");
+                queryEndereco.whereEqualTo("usuario", ParseUser.getCurrentUser().getObjectId());
+                queryEndereco.findInBackground(new FindCallback<ParseObject>() {
+                    @Override
+                    public void done(List<ParseObject> objects, ParseException e) {
+                        if (e == null) {
+                            Intent intenEndereco = new Intent(MainActivity.this, EnderecoActivity.class);
+                            if (!objects.isEmpty()) {
+                                ParseObject o = objects.get(0);
+                                intenEndereco.putExtra("acao", "atualizar");
+                                intenEndereco.putExtra("codEndereco", o.getObjectId());
+                                intenEndereco.putExtra("rua", o.getString("rua"));
+                                intenEndereco.putExtra("bairro", o.getString("bairro"));
+                                intenEndereco.putExtra("telefone", o.getString("telefone"));
+                                intenEndereco.putExtra("telefone2", o.getString("telefone2"));
+                            } else {
+                                intenEndereco.putExtra("acao", "cadastrar");
+                            }
+                            startActivity(intenEndereco);
+                        }
+                    }
+                });
                 break;
 
             case (int) ID_MEU_ANUNCIO:

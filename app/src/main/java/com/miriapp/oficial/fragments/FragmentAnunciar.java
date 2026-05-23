@@ -303,7 +303,13 @@ public class FragmentAnunciar extends Fragment {
                 boolean temSaldo = temSaldo();
                 messagemInserirAnuncio.setEndereco(temEndereco);
 
-                int quantos_anuncios  = pegar_quanto_anuncio_mês_atual();
+                int quantos_anuncios  = 0;
+                if(MONETIZACAO_ATIVA){
+                    quantos_anuncios =
+                            pegar_quanto_anuncio_mês_atual();
+                    messagemInserirAnuncio
+                            .setAnuncios_restantes(quantos_anuncios);
+                }
                 messagemInserirAnuncio.setAnuncios_restantes(quantos_anuncios);
                 int anunciosHoje = pegar_quanto_anuncio_hoje();
 

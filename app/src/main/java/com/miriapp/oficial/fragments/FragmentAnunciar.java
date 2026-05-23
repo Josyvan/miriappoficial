@@ -305,7 +305,11 @@ public class FragmentAnunciar extends Fragment {
 
                 int quantos_anuncios  = pegar_quanto_anuncio_mês_atual();
                 messagemInserirAnuncio.setAnuncios_restantes(quantos_anuncios);
-                if(quantos_anuncios <3 && temEndereco){
+                int anunciosHoje = pegar_quanto_anuncio_hoje();
+
+                if((!MONETIZACAO_ATIVA && anunciosHoje < 5)
+                        || (MONETIZACAO_ATIVA && quantos_anuncios < 3)
+                        && temEndereco){
                     String idAnuncio = inserirAnucio(true);
                     messagemInserirAnuncio.setIdAnuncio(idAnuncio);
                     messagemInserirAnuncio.setAnuncios_restantes(quantos_anuncios);
@@ -370,19 +374,22 @@ public class FragmentAnunciar extends Fragment {
             }else if(!idAnuncio.isEmpty())  {
                 if(messagemInserirAnuncio.getAnuncios_restantes() > 2){
                     Toast.makeText(getContext(), "Anúncio inserido com sucesso, ", Toast.LENGTH_SHORT).show();
-                    getActivity().finish();
+                  //  getActivity().finish();
                 }else {
                     new AlertDialog.Builder(getActivity()).setTitle("Parabéns").
                             setIcon(R.drawable.ic_sucess_24dp).
-                            setMessage("Seu anúncio foi enviado para análise . Este mês você ainda pode fazer "+
-                                    (2 - messagemInserirAnuncio.getAnuncios_restantes())+ " anúncios gratuitos" ).setPositiveButton("Adicionar fotos", new DialogInterface.OnClickListener() {
+                            setMessage( MONETIZACAO_ATIVA
+                                    ? "Seu anúncio foi enviado para análise. Este mês você ainda pode fazer "
+                                    + (2 - messagemInserirAnuncio.getAnuncios_restantes())
+                                    + " anúncios gratuitos"
+                                    : "Seu anúncio foi enviado para análise.").setPositiveButton("Adicionar fotos", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
                             Intent i = new Intent(getActivity(), ImagemProdutoActivity.class);
                             i.putExtra("idproduto",messagemInserirAnuncio.getIdAnuncio());
                             startActivity(i);
                           //  Toast.makeText(getContext(), "Anúncio inserido com sucesso, ", Toast.LENGTH_SHORT).show();
-                            getActivity().finish();
+                           // getActivity().finish();
                         }
                     }).setCancelable(false).show();
 
@@ -557,6 +564,48 @@ public class FragmentAnunciar extends Fragment {
                 java.util.Calendar.DAY_OF_MONTH,
                 1
         );
+
+        calendar.set(
+                java.util.Calendar.HOUR_OF_DAY,
+                0
+        );
+
+        calendar.set(
+                java.util.Calendar.MINUTE,
+                0
+        );
+
+        calendar.set(
+                java.util.Calendar.SECOND,
+                0
+        );
+
+        calendar.set(
+                java.util.Calendar.MILLISECOND,
+                0
+        );
+
+        anuncio.whereGreaterThanOrEqualTo(
+                "createdAt",
+                calendar.getTime()
+        );
+
+        return anuncio.count();
+    }
+
+    public int pegar_quanto_anuncio_hoje()
+            throws ParseException {
+
+        ParseQuery<ParseObject> anuncio =
+                ParseQuery.getQuery("anuncio");
+
+        anuncio.whereEqualTo(
+                "usuario",
+                ParseUser.getCurrentUser().getObjectId()
+        );
+
+        java.util.Calendar calendar =
+                java.util.Calendar.getInstance();
 
         calendar.set(
                 java.util.Calendar.HOUR_OF_DAY,

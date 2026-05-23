@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.ImageDecoder;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
@@ -93,20 +94,21 @@ public class ImagemProdutoActivity extends AppCompatActivity implements SaveCall
         }
 
 
-        if(ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)!=  PackageManager.PERMISSION_GRANTED)  {if(ActivityCompat.shouldShowRequestPermissionRationale(this,Manifest.permission.READ_EXTERNAL_STORAGE))  {}  else{
-            ActivityCompat.requestPermissions(this,new  String[]{Manifest.permission.READ_EXTERNAL_STORAGE},PERMISSAO_REQUEST);}}
+        if(ContextCompat.checkSelfPermission(this, getPermissaoGaleria())!=  PackageManager.PERMISSION_GRANTED)
+        {if(ActivityCompat.shouldShowRequestPermissionRationale(this,getPermissaoGaleria()))  {}  else{
+            ActivityCompat.requestPermissions(this,new  String[]{getPermissaoGaleria()},PERMISSAO_REQUEST);}}
 
         bbtnImg1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (ActivityCompat.checkSelfPermission(ImagemProdutoActivity.this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+                if (ActivityCompat.checkSelfPermission(ImagemProdutoActivity.this, getPermissaoGaleria()) == PackageManager.PERMISSION_GRANTED) {
                    if(!(status1 && status2 && status3 )){
                        abrirGaleria(SELECIONAR_IMG1);
                    }else{
                      mostrarAvisoImagem();
                    }
                 }else {
-                    final String[] PERMISSIONS_STORAGE = {Manifest.permission.READ_EXTERNAL_STORAGE};
+                    final String[] PERMISSIONS_STORAGE = {getPermissaoGaleria()};
                     //Asking request Permissions
                     ActivityCompat.requestPermissions(ImagemProdutoActivity.this, PERMISSIONS_STORAGE, 9);
                 }
@@ -117,14 +119,14 @@ public class ImagemProdutoActivity extends AppCompatActivity implements SaveCall
         bbtnImg2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (ActivityCompat.checkSelfPermission(ImagemProdutoActivity.this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+                if (ActivityCompat.checkSelfPermission(ImagemProdutoActivity.this, getPermissaoGaleria()) == PackageManager.PERMISSION_GRANTED) {
                     if(!(status1 && status2 && status3 )){
                         abrirGaleria(SELECIONAR_IMG2);
                     }else{
                         mostrarAvisoImagem();
                     }
                 }else {
-                    final String[] PERMISSIONS_STORAGE = {Manifest.permission.READ_EXTERNAL_STORAGE};
+                    final String[] PERMISSIONS_STORAGE = {getPermissaoGaleria()};
                     //Asking request Permissions
                     ActivityCompat.requestPermissions(ImagemProdutoActivity.this, PERMISSIONS_STORAGE, 9);
                 }
@@ -135,14 +137,14 @@ public class ImagemProdutoActivity extends AppCompatActivity implements SaveCall
         bbtnImg3.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (ActivityCompat.checkSelfPermission(ImagemProdutoActivity.this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+                if (ActivityCompat.checkSelfPermission(ImagemProdutoActivity.this, getPermissaoGaleria()) == PackageManager.PERMISSION_GRANTED) {
                     if(!(status1 && status2 && status3 )){
                         abrirGaleria(SELECIONAR_IMG3);
                     }else{
                         mostrarAvisoImagem();
                     }
                 }else {
-                    final String[] PERMISSIONS_STORAGE = {Manifest.permission.READ_EXTERNAL_STORAGE};
+                    final String[] PERMISSIONS_STORAGE = {getPermissaoGaleria()};
                     //Asking request Permissions
                     ActivityCompat.requestPermissions(ImagemProdutoActivity.this, PERMISSIONS_STORAGE, 9);
                 }
@@ -152,7 +154,7 @@ public class ImagemProdutoActivity extends AppCompatActivity implements SaveCall
             @Override
             public void onClick(View view) {
                 finish();
-                irDashbboard();
+               // irDashbboard();
 
             }
         });
@@ -160,17 +162,25 @@ public class ImagemProdutoActivity extends AppCompatActivity implements SaveCall
 
     }
 
-    private void abrirGaleria( int codSelecionarImagem) {
-        // Intent abrirGaleria = new Intent(Intent.ACTION_GET_CONTENT);
 
-        //    Intent abrirGaleria = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-        //  abrirGaleria.setType("image/*");
-        //  abrirGaleria.addCategory(Intent.CATEGORY_OPENABLE);
-        Intent intent =new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-        intent.setDataAndType(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI,"image/*");
-        startActivityForResult(Intent.createChooser(intent, "Selecione a imagem"), codSelecionarImagem);
-        //   startActivityForResult(intent, codSelecionarImagem);
+    private void abrirGaleria(int codSelecionarImagem) {
 
+        Intent intent =
+                new Intent(Intent.ACTION_OPEN_DOCUMENT);
+
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+
+        intent.setType("image/*");
+
+        intent.addFlags(
+                Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+
+        intent.addFlags(
+                Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+        startActivityForResult(
+                intent,
+                codSelecionarImagem);
     }
 
     @Override
@@ -179,8 +189,14 @@ public class ImagemProdutoActivity extends AppCompatActivity implements SaveCall
         switch (requestCode) {
 
             case 1:
-                if (data != null) {
+                if(resultCode == RESULT_OK &&
+                        data != null &&
+                        data.getData() != null) {
                     Uri selectedImage = data.getData();
+                    getContentResolver()
+                            .takePersistableUriPermission(
+                                    selectedImage,
+                                    Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     getShowProgressBar();
                     UploadImagem(selectedImage,1 );
                     Picasso.get().load(selectedImage).into(bbtnImg1);
@@ -191,8 +207,14 @@ public class ImagemProdutoActivity extends AppCompatActivity implements SaveCall
                 break;
 
             case 2:
-                if (data != null) {
+                if(resultCode == RESULT_OK &&
+                        data != null &&
+                        data.getData() != null) {
                     Uri selectedImage2 = data.getData();
+                    getContentResolver()
+                            .takePersistableUriPermission(
+                                    selectedImage2,
+                                    Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     getShowProgressBar();
                     UploadImagem(selectedImage2,  2);
                     Picasso.get().load(selectedImage2).into(bbtnImg2);
@@ -203,8 +225,14 @@ public class ImagemProdutoActivity extends AppCompatActivity implements SaveCall
                 break;
 
             case 3:
-                if (data != null) {
+                if(resultCode == RESULT_OK &&
+                        data != null &&
+                        data.getData() != null) {
                     Uri selectedImage3 = data.getData();
+                    getContentResolver()
+                            .takePersistableUriPermission(
+                                    selectedImage3,
+                                    Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     getShowProgressBar();
                     UploadImagem(selectedImage3, 3);
                     Picasso.get().load(selectedImage3).into(bbtnImg3);
@@ -223,10 +251,24 @@ public class ImagemProdutoActivity extends AppCompatActivity implements SaveCall
 
         try {
 
-            Bitmap bitmap = MediaStore.Images.Media.getBitmap(
-                    this.getContentResolver(),
-                    selectedImage
-            );
+            Bitmap bitmap;
+
+            if(android.os.Build.VERSION.SDK_INT >= 28){
+
+                ImageDecoder.Source source =
+                        ImageDecoder.createSource(
+                                getContentResolver(),
+                                selectedImage);
+
+                bitmap = ImageDecoder.decodeBitmap(source);
+
+            }else{
+
+                bitmap =
+                        MediaStore.Images.Media.getBitmap(
+                                this.getContentResolver(),
+                                selectedImage);
+            }
 
             // REDUZ TAMANHO
             int largura = bitmap.getWidth();
@@ -250,13 +292,12 @@ public class ImagemProdutoActivity extends AppCompatActivity implements SaveCall
                     70,
                     streamImagem1
             );
-            bitmap.recycle();
-            bitmapReduzido.recycle();
 
             byte[] byteArray = streamImagem1.toByteArray();
-
-            SimpleDateFormat dateFormat =
-                    new SimpleDateFormat("ddmmaaaahhmmss", new Locale("pt-BR"));
+                    SimpleDateFormat dateFormat =
+                    new SimpleDateFormat(
+                            "yyyyMMdd_HHmmss_SSS",
+                            new Locale("pt", "BR"));
 
             String nomeImagem = dateFormat.format(new Date());
 
@@ -407,7 +448,10 @@ public class ImagemProdutoActivity extends AppCompatActivity implements SaveCall
         boolean permissionGranted = false;
         switch (requestCode) {
             case 9:
-                permissionGranted = grantResults[0] == PackageManager.PERMISSION_GRANTED;
+                 permissionGranted =
+                        grantResults.length > 0 &&
+                                grantResults[0] ==
+                                        PackageManager.PERMISSION_GRANTED;
                 break;
         }
         if (permissionGranted) {
@@ -506,4 +550,16 @@ public class ImagemProdutoActivity extends AppCompatActivity implements SaveCall
      return  file;
 
  }
+
+    private String getPermissaoGaleria(){
+
+        if(android.os.Build.VERSION.SDK_INT >= 33){
+
+            return Manifest.permission.READ_MEDIA_IMAGES;
+
+        }else{
+
+            return Manifest.permission.READ_EXTERNAL_STORAGE;
+        }
+    }
 }

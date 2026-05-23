@@ -4,7 +4,7 @@ public final class Key {
 
     private Key(){}
 
-    public static class Constante{
+    public static class Constante {
 
         public static String CONTROL_APP_TABLE ="ControleAppUser";
         public static String CONTROL_PERMITIR ="permitir";
@@ -13,25 +13,55 @@ public final class Key {
         public static String CONTROL_ERRO ="Aconteceu um erro";
     }
 
-    private static final String A1 = "FYLe6wBKV";
-    private static final String A2 = "fNdVf9iCi";
-    private static final String A3 = "udMfKex16";
-    private static final String A4 = "MuzwuqcIBgmzH";
+    private static char[] A1 = {
+            'F','Y','L','e','6','w','B','K','V'
+    };
+
+    private static char[] A2 = {
+            'f','N','d','V','f','9','i','C','i'
+    };
+
+    private static char[] A3 = {
+            'u','d','M','f','K','e','x','1','6'
+    };
+
+    private static char[] A4 = {
+            'M','u','z','w','u','q','c','I','B','g','m','z','H'
+    };
 
     public static String a() {
-        return A1 + A2 + A3 + A4;
+
+        return e(A1) + e(A2) + e(A3) + e(A4);
     }
 
-    private static final String B1 = "HINYkeYsx";
-    private static final String B2 = "6PKRMUMb";
-    private static final String B3 = "xErvUfcS";
-    private static final String B4 = "ft1siVYRK9dog7F";
+    private static char[] B1 = {
+            'H','I','N','Y','k','e','Y','s','x'
+    };
+
+    private static char[] B2 = {
+            '6','P','K','R','M','U','M','b'
+    };
+
+    private static char[] B3 = {
+            'x','E','r','v','U','f','c','S'
+    };
+
+    private static char[] B4 = {
+            'f','t','1','s','i','V','Y','R','K','9','d','o','g','7','F'
+    };
 
     public static String b() {
-        return B1 + B2 + B3 + B4;
+
+        return e(B1) + e(B2) + e(B3) + e(B4);
     }
 
     public static String c() {
+
         return "https://parseapi.back4app.com/";
+    }
+
+    private static String e(char[] c){
+
+        return new String(c);
     }
 }

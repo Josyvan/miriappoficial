@@ -115,19 +115,9 @@ public class CadastroUsuarioActivity extends AppCompatActivity implements View.O
             }
         });
   // Criar usuario Teste
-   //  cadastarTeste();
 
     }
 
-    private  void  cadastarTeste(){
-        TarefaCadastrarUsuario cadastarUsuario = new TarefaCadastrarUsuario();
-        Usuario user = new Usuario();
-        user.setNome("Google Review");
-        user.setEmail("teste@miriapp.com");
-        user.setSenha("123456");
-        user.setCpf("52998224725");
-        cadastarUsuario.execute(user);
-    }
 
     @Override
     public boolean onTouch(View v, MotionEvent event) {
@@ -159,45 +149,49 @@ public class CadastroUsuarioActivity extends AppCompatActivity implements View.O
             TarefaCadastrarUsuario cadastarUsuario = new TarefaCadastrarUsuario();
             Usuario user = new Usuario();
             user.setNome(edtNome.getText().toString());
-            user.setEmail(edtEmail.getText().toString());
+            String email =edtEmail.getText().toString().trim().toLowerCase();
+            user.setEmail( email);
             user.setSenha(edtSenha.getText().toString());
             user.setCpf(edtCpf.getText().toString());
-            cadastarUsuario.execute(user);
+           // cadastarUsuario.execute(user);
+            cadastarUsuario.executeOnExecutor(
+                    AsyncTask.THREAD_POOL_EXECUTOR,
+                    user);
         }
     }
     private boolean validaCampos() {
         boolean isValido = false;
 
         String cpf =  Mask.unmask(edtCpf.getText().toString());
-        String email  = edtEmail.getText().toString().trim();
-        String confirmaEmail = edtConfirma_email.getText().toString();
-        if (edtNome.getText().toString().trim() == null || edtNome.getText().toString().trim().isEmpty()) {
+        String email  = edtEmail.getText().toString().trim().toLowerCase();
+        String confirmaEmail = edtConfirma_email.getText().toString().trim().toLowerCase();
+        if (edtNome.getText().toString().trim().isEmpty()) {
           //  edtNome.setError("Cammpo nome vazio");
             lytTxtNome.setError("Cammpo nome vazio");
             return false;
         }
-        if (cpf.trim() == null || cpf.isEmpty()) {
+        if (cpf.isEmpty()) {
             lytTxtCpf.setError("Campo Cpf Vazio");
             return false;
         }else if(!ValidaCPF.isCPF(cpf)){
             lytTxtCpf.setError("Campo nao eh um cpf valido!!");
             return false;
         }
-        if (email.trim() == null || email.isEmpty()) {
+        if ( email.isEmpty()) {
             lytTxtEmail.setError("Campo Email Obrigatorio");
             return false;
         }else if(!ValidaEmail.validarEmail(email)){
             lytTxtEmail.setError("email Invalido!");
             return false;
         }
-        if (confirmaEmail.trim() == null || confirmaEmail.isEmpty()) {
+        if ( confirmaEmail.isEmpty()) {
             lytConfirmaEmail.setError("Campo confirmar email obrigatorio");
             return false;
         }else if(!ValidaEmail.validarEmail(confirmaEmail)){
             lytConfirmaEmail.setError("email Invalido!");
             return false;
         }
-        if(!confirmaEmail.trim().equals(email.trim())){
+        if(!confirmaEmail.equals(email)){
             lytConfirmaEmail.setError("e-emails não são iguais!");
             //edtEmail.setError("e-emails não são iguais!");
             return false;
@@ -296,7 +290,7 @@ public class CadastroUsuarioActivity extends AppCompatActivity implements View.O
                 messagemSignUp.setCpfValido(true);
 
             } catch (ParseException  | PackageManager.NameNotFoundException  e) {
-               // e.printStackTrace();
+              //  e.printStackTrace();
                 messagemSignUp.setSucesso(false);
                 messagemSignUp.setCpfValido(true);
 
@@ -308,12 +302,21 @@ public class CadastroUsuarioActivity extends AppCompatActivity implements View.O
 
     @Override
     protected void onPostExecute(MessagemSignUp messagemSignUp) {
-        if(messagemSignUp.isCpfValido() == true && messagemSignUp.isSucesso() ==true){
+        if(messagemSignUp.isCpfValido() && messagemSignUp.isSucesso()){
          //   Intent intent = new Intent(CadastroUsuarioActivity.this, DashBoardActivity.class);
             if(ParseUser.getCurrentUser() !=null){
                 ParseUser.logOut();
                 new AlertDialog.Builder(CadastroUsuarioActivity.this)
-                        .setMessage("Sua conta foi criada com sucesso ! Por favor verifique seu email antes de fazer login ").setPositiveButton("continuar", new DialogInterface.OnClickListener() {
+                        .setMessage("Sua conta foi criada com sucesso!\n\n"
+                                +
+                                "Enviamos um email de verificação para:\n\n"
+                                +
+                                edtEmail.getText()
+                                        .toString()
+                                        .trim()
+                                        .toLowerCase()
+                                +
+                                "\n\nVerifique sua caixa de entrada e spam antes de fazer login.").setPositiveButton("continuar", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         Intent intent = new Intent(CadastroUsuarioActivity.this, LoginActivity.class);
@@ -324,12 +327,12 @@ public class CadastroUsuarioActivity extends AppCompatActivity implements View.O
 
             }
 
-        }else if(messagemSignUp.isCpfValido() == false){
+        }else if(!messagemSignUp.isCpfValido()){
             if(ParseUser.getCurrentUser() !=null){
                 ParseUser.logOut();}
             new AlertDialog.Builder(CadastroUsuarioActivity.this)
                     .setMessage("Seu cadastro não pode ser relizado, cpf ja estar cadastrado no sistema!!").setPositiveButton("ok", null).show();
-        }else if(messagemSignUp.isSucesso() == false) {
+        }else if(!messagemSignUp.isSucesso()) {
             if(ParseUser.getCurrentUser() !=null){
                 ParseUser.logOut();
             }

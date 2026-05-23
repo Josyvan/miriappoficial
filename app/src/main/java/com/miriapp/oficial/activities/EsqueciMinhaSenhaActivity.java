@@ -14,6 +14,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 import com.miriapp.oficial.R;
 import com.miriapp.oficial.util.ValidaEmail;
@@ -57,39 +58,56 @@ public class EsqueciMinhaSenhaActivity extends AppCompatActivity {
         @Override
         public void onClick(View view) {
 
-            if(!ValidaEmail.validarEmail(emailRecuperaSenha.getText().toString())){
+            if(!ValidaEmail.validarEmail(emailRecuperaSenha.getText().toString().toLowerCase())){
                 lytTxtLoginEmail.setError("Ops! Campo vazio ou email inválido");
                 return;
             }else {
                 progressDialog = new ProgressDialog(EsqueciMinhaSenhaActivity.this);
-                progressDialog.setMessage("aguarde...");
+                progressDialog.setMessage("Enviando email de recuperação...");
                 progressDialog.show();
                 // Toast.makeText(EsqueciSenhaActivity.this,"Email certo!!", Toast.LENGTH_LONG).show(); }
-                ParseUser.requestPasswordResetInBackground(emailRecuperaSenha.getText().toString(), new RequestPasswordResetCallback() {
+                ParseUser.requestPasswordResetInBackground(emailRecuperaSenha.getText().toString().toLowerCase(), new RequestPasswordResetCallback() {
                     public void done(ParseException e) {
                         if (e == null) {
                             textViewRecuperarSenha.setText(R.string.view_recuperar_senha);
                             textViewRecuperaSenha_email.setText(emailRecuperaSenha.getText().toString());
-                          /** thread para atrasar o ir para loginActvity
-                           * new Thread(new Runnable() {
-                                @Override
-                                public void run() {
-                                    try {
-                                        Thread.sleep(10000);
-                                        Intent i = new Intent(EsqueciMinhaSenhaActivity.this, LoginActivity.class);
-                                        startActivity(i);
-                                        finish();
-                                    } catch (InterruptedException e) {
+                            new MaterialAlertDialogBuilder(
+                                    EsqueciMinhaSenhaActivity.this)
 
-                                    }
-                                }
-                            }).start();  */
+                                    .setTitle("Email enviado")
+
+                                    .setMessage(
+                                            "Enviamos um link de recuperação de senha para:\n\n"
+                                                    + emailRecuperaSenha
+                                                    .getText()
+                                                    .toString()
+
+                                                    + "\n\nVerifique sua caixa de entrada e também a pasta de spam.")
+
+                                    .setCancelable(false)
+
+                                    .setPositiveButton(
+                                            "Ir para login",
+                                            (dialog, which) -> {
+
+                                                Intent i =
+                                                        new Intent(
+                                                                EsqueciMinhaSenhaActivity.this,
+                                                                LoginActivity.class);
+
+                                                startActivity(i);
+
+                                                finish();
+                                            })
+
+                                    .show();
 
                         } else {
                             // Something went wrong. Look at the ParseException to see what's up.
                             Toast.makeText(EsqueciMinhaSenhaActivity.this, "falha ao recupera senha" + e.getMessage(), Toast.LENGTH_SHORT).show();
                         }
-                        if(progressDialog.isShowing()){
+                        if(progressDialog != null &&
+                                progressDialog.isShowing()){
                             progressDialog.dismiss();
                         }
                     }

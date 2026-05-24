@@ -19,10 +19,12 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+import androidx.viewpager.widget.ViewPager;
 
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
+import com.miriapp.oficial.MainActivity;
 import com.miriapp.oficial.R;
 import com.miriapp.oficial.activities.EnderecoActivity;
 import com.miriapp.oficial.activities.ImagemProdutoActivity;
@@ -69,6 +71,9 @@ public class FragmentAnunciar extends Fragment {
         edtDescricao = viewRoot.findViewById(R.id.txtDescricao);
         edtPrecoProduto = viewRoot.findViewById(R.id.txtPreco);
         btnAnuncio = viewRoot.findViewById(R.id.btnInserirAnuncio);
+        btnAnuncio.setEnabled(true);
+
+        btnAnuncio.setText("Próximo");
         btnAnuncio.setOnClickListener( v ->{
             if (validarCampos()) {
 
@@ -346,7 +351,7 @@ public class FragmentAnunciar extends Fragment {
         @Override
         protected void onPostExecute(final  MessagemInserirAnuncio messagemInserirAnuncio) {
             btnAnuncio.setEnabled(true);
-            btnAnuncio.setText("Anunciar");
+            btnAnuncio.setText("Próximo");
             String idAnuncio =
                     messagemInserirAnuncio.getIdAnuncio();
 
@@ -379,7 +384,7 @@ public class FragmentAnunciar extends Fragment {
 
             }else if(!idAnuncio.isEmpty())  {
                 if(messagemInserirAnuncio.getAnuncios_restantes() > 2){
-                    Toast.makeText(getContext(), "Anúncio inserido com sucesso, ", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), "Seu anúncio foi publicado!", Toast.LENGTH_SHORT).show();
                   //  getActivity().finish();
                 }else {
                     new AlertDialog.Builder(getActivity()).setTitle("Parabéns").
@@ -391,9 +396,14 @@ public class FragmentAnunciar extends Fragment {
                                     : "Seu anúncio foi enviado para análise.").setPositiveButton("Adicionar fotos", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
+
+                            btnAnuncio.setText("Enviando...");
+                            btnAnuncio.setEnabled(false);
+
                             Intent i = new Intent(getActivity(), ImagemProdutoActivity.class);
-                            i.putExtra("idproduto",messagemInserirAnuncio.getIdAnuncio());
-                            startActivity(i);
+                            i.putExtra("idproduto", messagemInserirAnuncio.getIdAnuncio());
+                            startActivityForResult(i, 500);
+                            limparFormulario();
                           //  Toast.makeText(getContext(), "Anúncio inserido com sucesso, ", Toast.LENGTH_SHORT).show();
                            // getActivity().finish();
                         }
@@ -417,7 +427,21 @@ public class FragmentAnunciar extends Fragment {
         }
 
     }
+    private void limparFormulario(){
 
+        edtTitulo.setText("");
+        edtTitulo.setError(null);
+
+        edtDescricao.setText("");
+        edtDescricao.setError(null);
+
+        edtPrecoProduto.setText("0,00");
+        edtPrecoProduto.setError(null);
+
+        spnCategoria.setSelection(0);
+
+        categoria_selecionada = "";
+    }
 
     private  class TarefaAtualizarSaldo extends AsyncTask<Date, Void, Void> {
 
@@ -639,6 +663,46 @@ public class FragmentAnunciar extends Fragment {
         );
 
         return anuncio.count();
+    }
+
+    @Override
+    public void onActivityResult(
+            int requestCode,
+            int resultCode,
+            Intent data) {
+
+        super.onActivityResult(
+                requestCode,
+                resultCode,
+                data);
+
+        if(requestCode == 500 &&
+                resultCode == getActivity().RESULT_OK){
+
+            if(getActivity() == null){
+                return;
+            }
+
+            Toast.makeText(
+                    getContext(),
+                    "Anúncio publicado com sucesso!",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            MainActivity mainActivity =
+                    (MainActivity) getActivity();
+
+            mainActivity.findViewById(R.id.viewPager);
+
+            mainActivity.atualizarFragmentAnuncio();
+
+            ViewPager viewPager =
+                    mainActivity.findViewById(R.id.viewPager);
+            btnAnuncio.setEnabled(true);
+
+            btnAnuncio.setText("Próximo");
+            viewPager.setCurrentItem(0);
+        }
     }
 
 }

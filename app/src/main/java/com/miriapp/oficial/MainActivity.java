@@ -3,6 +3,7 @@ package com.miriapp.oficial;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityOptionsCompat;
+import androidx.fragment.app.Fragment;
 import androidx.viewpager.widget.ViewPager;
 
 import com.miriapp.oficial.activities.AjudaActivity;
@@ -56,6 +57,8 @@ public class MainActivity extends AppCompatActivity implements CustomListener.on
    /* public static final String EXTRA_CIRCULAR_REVEAL_X = "EXTRA_CIRCULAR_REVEAL_X";
     public static final String EXTRA_CIRCULAR_REVEAL_Y = "EXTRA_CIRCULAR_REVEAL_Y";*/
     View rootLayout;
+
+    private ViewPagerAdapter adapter;
 
   /*  private int revealX;
     private int revealY;*/
@@ -298,7 +301,7 @@ public class MainActivity extends AppCompatActivity implements CustomListener.on
 
         viewPager = findViewById(R.id.viewPager);
 
-        ViewPagerAdapter adapter =
+         adapter =
                 new ViewPagerAdapter(getSupportFragmentManager());
 
         adapter.addFragment(new FragmentAnuncio(), "Anúncios");
@@ -576,7 +579,6 @@ public class MainActivity extends AppCompatActivity implements CustomListener.on
                         new SectionDrawerItem().withName("Meus Dados"),
                         meuPerfil,
                         meuEndreco,
-                        credito,
                         anuncio,
                         new SectionDrawerItem().withName("Ação do Sistema"),
                         anunciar,
@@ -633,35 +635,6 @@ public class MainActivity extends AppCompatActivity implements CustomListener.on
 
     }
 
-    private void irDashbboard() {
-        Bundle bundle  = ActivityOptionsCompat.makeSceneTransitionAnimation(MainActivity.this).toBundle();
-        Intent intent = new Intent(MainActivity.this, DashBoardActivity.class);
-        if (Build.VERSION.SDK_INT < 23) {
-            startActivity(intent);
-            finish();
-        }else {
-            startActivity(intent, bundle);
-            finish();
-        }
-    }
-
-    protected void revealActivity(int x, int y) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            float finalRadius = (float) (Math.max(rootLayout.getWidth(), rootLayout.getHeight()) * 1.1);
-
-            // create the animator for this view (the start radius is zero)
-            Animator circularReveal = ViewAnimationUtils.createCircularReveal(rootLayout, x, y, 0, finalRadius);
-            circularReveal.setDuration(400);
-            circularReveal.setInterpolator(new AccelerateInterpolator());
-
-            // make the view visible and start the animation
-            rootLayout.setVisibility(View.VISIBLE);
-            circularReveal.start();
-        } else {
-            finish();
-        }
-
-    }
 
     @Override
     protected void onResume() {
@@ -721,8 +694,29 @@ public class MainActivity extends AppCompatActivity implements CustomListener.on
        finish();
     }
 
+
+    public void atualizarFragmentAnuncio(){
+
+        if(adapter == null ||
+                viewPager == null){
+            return;
+        }
+
+        Fragment fragment = (Fragment) adapter.instantiateItem(viewPager, 0);
+
+        if(fragment instanceof FragmentAnuncio){
+
+            FragmentAnuncio fragmentAnuncio =
+                    (FragmentAnuncio) fragment;
+
+            fragmentAnuncio.atualizarLista();
+        }
+    }
+
     @Override
     public Toolbar mudarToobar(Toolbar toolbar) {
         return this.toolbar;
     }
+
+
 }

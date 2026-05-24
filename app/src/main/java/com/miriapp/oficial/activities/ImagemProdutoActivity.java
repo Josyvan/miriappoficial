@@ -153,6 +153,7 @@ public class ImagemProdutoActivity extends AppCompatActivity implements SaveCall
         btnJaEnvieiImagen.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                setResult(RESULT_OK);
                 finish();
                // irDashbboard();
 

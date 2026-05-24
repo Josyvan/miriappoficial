@@ -597,5 +597,20 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         super.onDestroyView();
     }
 
+    public void atualizarLista(){
+
+        currentPage = PAGE_START;
+
+        isLastPage = false;
+
+        isLoading = false;
+
+        ultimaData = null;
+
+        adapter.clear();
+
+        loadFirstPage();
+    }
+
 
 }

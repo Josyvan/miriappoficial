@@ -169,11 +169,27 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         if (mtoolbar != null) {
             // Delay adding SearchView until Toolbar has finished loading
             mtoolbar.post(new Runnable() {
+
                 @Override
                 public void run() {
-                    if (!mSearchViewAdded && mWindowManager != null) {
-                        mWindowManager.addView(mSearchView,
-                                MaterialSearchViewJ.getSearchViewLayoutParams(getActivity()));
+
+                    if(getActivity() == null ||
+                            getActivity().isFinishing() ||
+                            !isAdded() ||
+                            getView() == null){
+                        return;
+                    }
+
+                    if (!mSearchViewAdded &&
+                            mWindowManager != null &&
+                            mSearchView != null) {
+
+                        mWindowManager.addView(
+                                mSearchView,
+                                MaterialSearchViewJ
+                                        .getSearchViewLayoutParams(
+                                                getActivity()));
+
                         mSearchViewAdded = true;
                     }
                 }
@@ -186,11 +202,32 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
 
 
     private void openKeyboard(){
-        new Handler().postDelayed(new Runnable() {
-            public void run() {
-                mSearchView.getSearchView().dispatchTouchEvent(MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), MotionEvent.ACTION_DOWN, 0, 0, 0));
-                mSearchView.getSearchView().dispatchTouchEvent(MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, 0, 0, 0));
+        new Handler().postDelayed(() -> {
+
+            if(getActivity() == null ||
+                    getActivity().isFinishing() ||
+                    mSearchView == null){
+                return;
             }
+
+            mSearchView.getSearchView().dispatchTouchEvent(
+                    MotionEvent.obtain(
+                            SystemClock.uptimeMillis(),
+                            SystemClock.uptimeMillis(),
+                            MotionEvent.ACTION_DOWN,
+                            0,
+                            0,
+                            0));
+
+            mSearchView.getSearchView().dispatchTouchEvent(
+                    MotionEvent.obtain(
+                            SystemClock.uptimeMillis(),
+                            SystemClock.uptimeMillis(),
+                            MotionEvent.ACTION_UP,
+                            0,
+                            0,
+                            0));
+
         }, 200);
     }
 
@@ -380,13 +417,26 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         searchItem.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
+                if(getActivity() == null ||
+                        getActivity().isFinishing()){
+                    return false;
+                }
+
                 mSearchView.display();
+
                 openKeyboard();
+
                 return false;
             }
         });
-        if(searchActive)
+        if(searchActive &&
+                isAdded() &&
+                getActivity() != null &&
+                !getActivity().isFinishing() &&
+                mSearchView != null){
+
             mSearchView.display();
+        }
 
         super.onCreateOptionsMenu(menu, inflater);
 
@@ -411,7 +461,10 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         is_start =false;
         searchActive = false;
         if(mSearchView != null){
+
             mSearchView.hide();
+
+            searchActive = false;
         }
     }
 
@@ -516,8 +569,29 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
     @Override
     public void onDestroyView() {
 
-        if(mSearchView != null){
-            mSearchView.hide();
+        try {
+
+            if(mSearchView != null){
+
+                mSearchView.hide();
+            }
+
+            if(mWindowManager != null &&
+                    mSearchViewAdded &&
+                    mSearchView != null){
+
+                mWindowManager.removeViewImmediate(
+                        mSearchView);
+
+                mSearchViewAdded = false;
+            }
+
+        } catch (Exception e){
+
+            Log.e(
+                    "SEARCH_VIEW",
+                    "Erro ao remover SearchView",
+                    e);
         }
 
         super.onDestroyView();

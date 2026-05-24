@@ -314,7 +314,11 @@ public class MainActivity extends AppCompatActivity implements CustomListener.on
 
     }
     private void configurarDrawerLogado(){
-
+        ParseUser usuario = ParseUser.getCurrentUser();
+        if(usuario == null){
+            configurarUsuarioVisitante();
+            return;
+        }
         final PrimaryDrawerItem meuPerfil = new PrimaryDrawerItem()
                 .withIcon(GoogleMaterial.Icon.gmd_person)
                 .withIdentifier(ID_MEU_PERFIL).withName("Atualizar Meu Perfil")

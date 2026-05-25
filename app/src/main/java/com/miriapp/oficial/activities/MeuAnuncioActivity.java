@@ -163,35 +163,7 @@ public class MeuAnuncioActivity extends AppCompatActivity implements PaginationA
 
     }
 
-    private void mostrarMeuAnuncio(Date date) {
-        final ParseQuery<ParseObject> anuncioQuery = ParseQuery.getQuery("anuncio");
-        anuncioQuery.whereEqualTo("usuario", ParseUser.getCurrentUser().getObjectId());
-        ParseQuery<ParseObject> queryProdutos = ParseQuery.getQuery("produto");
-        queryProdutos.addDescendingOrder("createdAt");
-        queryProdutos.whereNotEqualTo("excluido", "s");
-        Calendar c = Calendar.getInstance();
-        c.setTime(date);
-        c.add(Calendar.DATE, -30);
-        queryProdutos.whereGreaterThanOrEqualTo("createdAt",c.getTime());
-        queryProdutos.whereMatchesQuery("anuncio", anuncioQuery);
-        queryProdutos.findInBackground(new FindCallback<ParseObject>() {
-            @Override
-            public void done(List<ParseObject> objects, ParseException e) {
-                if(e == null){
-                  //  MeuAnuncioRecyclerAdapter adapter = new MeuAnuncioRecyclerAdapter(objects);
-                  //  recycleView_meu_anuncio.setAdapter(adapter);
-                    if(objects.isEmpty()){
-                     //   relativeLayout_sem_anuncio.setVisibility(View.VISIBLE);
-                    }
-                }else{
 
-                    Log.i("Falha"," faha ao efetuar carreagamento"+e.getCode() );
-                    e.printStackTrace();
-                }
-
-            }
-        });
-    }
     @Override
     public void onBackPressed() {
         super.onBackPressed();
@@ -200,6 +172,7 @@ public class MeuAnuncioActivity extends AppCompatActivity implements PaginationA
 
     private  void primeiraPagina(){
         hideErrorView();
+        meuAnuncRecyclerAdapter.clear();
        try {
            loadFirstPage(TimeUtils.agora());
        }catch ( Exception e){
@@ -347,5 +320,33 @@ public class MeuAnuncioActivity extends AppCompatActivity implements PaginationA
     @Override
     public void retryPageLoad() {
      primeiraPagina();
+    }
+
+    @Override
+    protected void onActivityResult(
+            int requestCode,
+            int resultCode,
+            android.content.Intent data
+    ) {
+
+        super.onActivityResult(
+                requestCode,
+                resultCode,
+                data
+        );
+
+        if(requestCode == 1001
+                && resultCode == RESULT_OK){
+
+            currentPage = PAGE_START;
+
+            isLastPage = false;
+
+            isLoading = false;
+
+            meuAnuncRecyclerAdapter.clear();
+
+            primeiraPagina();
+        }
     }
 }

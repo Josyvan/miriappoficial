@@ -62,6 +62,7 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
     private MenuItem searchItem;
     private boolean searchActive = false;
     private Date ultimaData;
+    private long ultimaAtualizacao = 0;
 
     private RecyclerView rv;
     ProdutoRecycleAdapterHolder adapter;
@@ -502,19 +503,6 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         }
     }
 
-    @Override
-    public void onResume() {
-
-        if(adapter.getItemCount() > 0){
-            progressBar.setVisibility(View.GONE);
-        }
-
-        CustomListener
-                .getInstance()
-                .setListener(this);
-        super.onResume();
-    }
-
 
     @Override
     public void onSearch(String query) {
@@ -610,6 +598,29 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         adapter.clear();
 
         loadFirstPage();
+    }
+
+    @Override
+    public void onResume() {
+
+        if(adapter.getItemCount() > 0){
+            progressBar.setVisibility(View.GONE);
+        }
+        CustomListener
+                .getInstance()
+                .setListener(this);
+
+        long agora = System.currentTimeMillis();
+
+        if(agora - ultimaAtualizacao > 30000){
+
+            ultimaAtualizacao = agora;
+
+            atualizarLista();
+
+        super.onResume();
+
+        }
     }
 
 

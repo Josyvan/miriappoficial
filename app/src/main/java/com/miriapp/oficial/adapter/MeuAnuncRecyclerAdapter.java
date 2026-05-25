@@ -121,6 +121,22 @@ public class MeuAnuncRecyclerAdapter extends  RecyclerView.Adapter<RecyclerView.
                         i.putExtra("produto", (produto.getObjectId()));
                         i.putExtra("titulo", produto.getString("titulo"));
                         i.putExtra("descricao", produto.getString("descricao"));
+                        i.putExtra("status",
+                                produto.getString("status"));
+
+                        i.putExtra(
+                                "visualizacao",
+                                produto.getInt("visualizacao")
+                        );
+
+                        if(produto.getCreatedAt() != null){
+
+                            i.putExtra(
+                                    "createdAt",
+                                    produto.getCreatedAt().getTime()
+                            );
+                        }
+
                         NumberFormat format=NumberFormat.getCurrencyInstance(new Locale("pt","BR"));
                         double  preco = produto.getDouble("preco");
                         i.putExtra("preco", format.format(preco/100));
@@ -145,7 +161,9 @@ public class MeuAnuncRecyclerAdapter extends  RecyclerView.Adapter<RecyclerView.
                             String img3 = fileImg3.getUrl();
                             i.putExtra("img3", img3);
                         }
-                        context.startActivity(i);
+                      //  context.startActivity(i);
+                        ((AppCompatActivity) context)
+                                .startActivityForResult(i, 1001);
                     }
                 });
                  break;
@@ -219,11 +237,21 @@ public class MeuAnuncRecyclerAdapter extends  RecyclerView.Adapter<RecyclerView.
         return listaProdutos.get(position);
     }
 
-    public void clear() {
+    /*public void clear() {
         isLoadingAdded = false;
         while (getItemCount() > 0) {
             remove(getItem(0));
         }
+    }*/
+
+    @SuppressLint("NotifyDataSetChanged")
+    public void clear() {
+
+        isLoadingAdded = false;
+
+        listaProdutos.clear();
+
+        notifyDataSetChanged();
     }
 
     public void remove(ParseObject produto) {

@@ -122,10 +122,16 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         rv.addOnScrollListener(new PaginationScrollListener(linearLayoutManager) {
             @Override
             protected void loadMoreItems() {
+
+                if(isLoading || isLastPage){
+                    return;
+                }
+
                 isLoading = true;
+
                 currentPage += 1;
+
                 loadNextPage();
-               // proximaPagina();
             }
 
             @Override
@@ -258,15 +264,20 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
                         relativeLayoutEstarVazio.setVisibility(View.VISIBLE);
                     }else {
                         progressBar.setVisibility(View.GONE);
+                         adapter.clear();
                          adapter.addAll(litaProdutos);
                         ultimaData = litaProdutos.get(litaProdutos.size() - 1).getCreatedAt();
 
                         if(litaProdutos.size() < LIMITE_CARREGAMENTO){
-                            isLastPage =true;
 
-                        }else {
-                            if (currentPage != TOTAL_PAGES) adapter.addLoadingFooter();
-                            else isLastPage = true;
+                            isLastPage = true;
+
+                        }else{
+
+                            if(!isLastPage){
+
+                                adapter.addLoadingFooter();
+                            }
                         }
                     }
                 }else{
@@ -313,8 +324,6 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
                     if(litaProdutos.size() < LIMITE_CARREGAMENTO){
 
                         adapter.removeLoadingFooter();
-
-                        adapter.notifyDataSetChanged();
 
                         isLastPage = true;
                     }
@@ -600,12 +609,18 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         loadFirstPage();
     }
 
+
     @Override
     public void onResume() {
 
-        if(adapter.getItemCount() > 0){
+        super.onResume();
+
+        if(adapter != null
+                && adapter.getItemCount() > 0){
+
             progressBar.setVisibility(View.GONE);
         }
+
         CustomListener
                 .getInstance()
                 .setListener(this);
@@ -617,9 +632,6 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
             ultimaAtualizacao = agora;
 
             atualizarLista();
-
-        super.onResume();
-
         }
     }
 

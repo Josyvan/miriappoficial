@@ -1,5 +1,6 @@
 package com.miriapp.oficial.adapter;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 
@@ -203,11 +204,21 @@ public class ProdutoRecycleAdapterHolder extends RecyclerView.Adapter<RecyclerVi
         }
     }
 
-    public void clear() {
+/*    public void clear() {
         isLoadingAdded = false;
         while (getItemCount() > 0) {
             remove(getItem(0));
         }
+    }*/
+
+    @SuppressLint("NotifyDataSetChanged")
+    public void clear() {
+
+        isLoadingAdded = false;
+
+        objectsProduto.clear();
+
+        notifyDataSetChanged();
     }
 
     public void addLoadingFooter() {

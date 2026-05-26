@@ -70,30 +70,8 @@
     <string name="pergunta2_ajuda_app_body">Porque meus creditos expiraram ?</string>
     <string name="ajuda_app_contato">Não encontrei uma opção para resolver meu problema.</string>
     <string name="ajuda_app_contato_feedback">Não se preocupe , entre em contato com o suporte nos horarios comerciais e resolveremos seu problema. Email: josyvanmiriapp@gmail.com. WhatsApp (98)992353550</string>
-    <string name="contrato_app_titulo">Termo de contrato e adesão</string>
-    <string name="contrato_app_comprador">1. Ao comprador</string>
-    <string name="contrato_app_comprador_recomendacao">1.1	Não nos responsabilizamos por eventuais compras de produtos que estejam com defeitos, não ditos pelo o vendedor. \n
-1.2	Não nos responsabilizamos por eventuais anúncios de produtos adquiridos de forma ilegal, pois não temos como averiguar a procedência do mesmo.\n
-1.3	Caso faça uma denúncia em um produto, vamos realizar o seu contato com que estar anunciando, para terá eventuais dúvidas, e constatada a irregularidade, vamos remover o anuncio. Atenção: Denuncie apenas se tiver convicto da irregularidade. \n
-1.4	Se você denunciar um produto, por três vezes, e todas as 3 vezes, estiver sido denúncia falsa, vamos remover sua conta. \n
-1.5  O MiriAPP , se reserva o direito de alterar essese termos a qualquer tempo.  \n
-</string>
-    <string name="contrato_app_vendedor">2. Ao Anunciante: </string>
-    <string name="contrato_app_vendedor_recomendacao">2.1 Ao efetuar sua recarga, a mesma expirará com 30 dias, após ter sido efetuada.  \n
-2.2 O sistema não lhe notificará quando sua recarga estiver próxima para expirar, pois esse serviço ainda não estar disponível nesta versão do aplicativo.  \n
-2.3 Caso seu anúncio tenha sido denunciado por algum usuário, vamos realizar seu contato com quem denunciou, para tirar eventuais dúvidas e após 24 horas da denúncia, caso tenha sido percebido a irregularidade /ou se não nos der resposta, removeremos seu anuncio.  \n
-2.4 Você responderá criminalmente por eventuais anúncios de produtos que tenham sido adquiridos de forma ilegal.  \n
-2.5 Seu anúncio expirar em 10 dias após a postagem.  \n
-2.6 Ao criar sua conta no MiriAPP , você poderá fazer até 3 anúncios mensais gratuitos \n
-2.7 Quaisquer reclamações sobre recarga, faça-a em até 30 dias, após ter sido feita a referida recarga.  \n
-2.8 Após o usuario fazer os trẽs anuncios no mês gratuitos e ao anunciar novamente, o mesmo pagará um valor calculado pelo sistema que será apresentado ao usuário.  \n
-2.9 Fica proibido toda e quaisquer informações falsas, tendo como pena a remoção da sua conta do MiriAPP .  \n
-2.10 Fica proibido a postagem de fotos de conteúdos pornográficos (foto de nudez, sexo explicito), tendo como pena ,a remoção da sua conta do MiriApp  \n
-2.11 Você será totalmente responsável por seu anuncio. \n
-2.12 Após ser inserido o anúncio , o mesmo será analizado e caso esteje de acordo com estas politicas de contrato e adesão o mesmo será veiculado em até, no maximo 12 horas , após a inserção  \n
-2.13 O MiriAPP , se reserva o direito de alterar essese termos a qualquer tempo.  \n
 
-</string>
+
     <string name="bem_vindo_app_cabecalho">Olá , Seja Bem Vindo ao MiriAPP</string>
     <string name="txt_intro_1">Olá , Seja Bem Vindo ao MiriAPP</string>
     <string name="txt_intro_2">Compre seus produtos pelos menores preços de Humberto de Campos-MA</string>
@@ -145,4 +123,88 @@
     <string name="txt_msg_requerimento">Parabéns vocẽ acabou de ganhar 1 real. Insira seu código de requerimento abaixo e aceite os termos de contrato</string>
     <string name="promoter">Promoter</string>
     <string name="saque">Saque</string>
+
+
+    <string name="contrato_app_titulo">Termos de Uso e Política da Plataforma</string>
+
+    <string name="contrato_app_intro">
+Ao utilizar o MiriAPP, o usuário declara ter lido, compreendido e aceitado os presentes Termos de Uso e Política da Plataforma.
+O MiriAPP é uma plataforma digital de anúncios e intermediação entre usuários, não participando diretamente das negociações, pagamentos, entregas, garantias ou qualquer obrigação relacionada aos produtos e serviços anunciados.
+</string>
+
+    <string name="contrato_app_comprador">1. Sobre compras e negociações</string>
+
+    <string name="contrato_app_comprador_recomendacao">
+1.1 O MiriAPP atua apenas como plataforma de divulgação de anúncios, não sendo proprietário dos produtos anunciados e não participando diretamente das negociações realizadas entre os usuários.\n
+
+1.2 O comprador é totalmente responsável por verificar a procedência, autenticidade, estado, funcionamento e demais condições do produto ou serviço antes de concluir qualquer negociação.\n
+
+1.3 O MiriAPP não garante qualidade, originalidade, legalidade, entrega, funcionamento ou segurança dos produtos e serviços anunciados por terceiros.\n
+
+1.4 Recomenda-se que toda negociação seja realizada com cautela, preferencialmente em locais públicos e seguros.\n
+
+1.5 O usuário poderá denunciar anúncios suspeitos utilizando os canais disponibilizados pela plataforma.\n
+
+1.6 O MiriAPP poderá remover anúncios, limitar funcionalidades ou suspender contas que violem estes termos, apresentem indícios de fraude, informações falsas, golpes, atividades ilegais ou comportamento abusivo.\n
+
+1.7 Denúncias falsas, tentativas de prejudicar outros usuários ou uso indevido da plataforma poderão resultar em advertência, suspensão ou remoção definitiva da conta.\n
+
+1.8 Cada usuário é responsável pelas informações fornecidas e pelas negociações realizadas através da plataforma.\n
+</string>
+
+    <string name="contrato_app_vendedor">2. Sobre anúncios e anunciantes</string>
+
+    <string name="contrato_app_vendedor_recomendacao">
+2.1 O anunciante é integralmente responsável pelas informações, imagens, descrições, preços e condições apresentadas em seus anúncios.\n
+
+2.2 É proibido anunciar produtos, serviços ou conteúdos ilícitos, roubados, falsificados, ilegais ou que violem direitos de terceiros.\n
+
+2.3 O anunciante declara possuir autorização legal para vender, divulgar ou disponibilizar os produtos e serviços anunciados.\n
+
+2.4 É proibida a publicação de conteúdo ofensivo, discriminatório, enganoso, pornográfico, violento ou que viole a legislação vigente.\n
+
+2.5 O MiriAPP poderá remover anúncios sem aviso prévio caso identifique suspeita de fraude, irregularidade, descumprimento destes termos ou risco à segurança dos usuários.\n
+
+2.6 O usuário poderá ter sua conta suspensa, limitada ou removida em casos de reincidência, má-fé, tentativa de golpe, informações falsas, spam ou descumprimento das políticas da plataforma.\n
+
+2.7 O MiriAPP poderá limitar quantidade de anúncios, funcionalidades gratuitas, categorias ou recursos da plataforma conforme critérios internos.\n
+
+2.8 Neste momento inicial da plataforma, anúncios poderão ser disponibilizados gratuitamente aos usuários, podendo as regras de monetização serem alteradas futuramente sem necessidade de aviso individual.\n
+
+2.9 O período de exibição dos anúncios poderá variar conforme critérios internos da plataforma e poderá ser alterado a qualquer momento.\n
+
+2.10 O MiriAPP não se responsabiliza por perdas financeiras, golpes, danos, prejuízos, negociações malsucedidas ou quaisquer problemas decorrentes de transações realizadas entre usuários.\n
+
+2.11 O anunciante responderá civil e criminalmente pelos conteúdos publicados e por eventuais violações legais.\n
+
+2.12 O MiriAPP poderá analisar anúncios antes ou após sua publicação, podendo aprovar, reprovar, limitar, suspender ou remover conteúdos conforme critérios internos de segurança, qualidade e funcionamento da plataforma.\n
+</string>
+
+    <string name="contrato_app_exibicao">3. Sobre exibição dos anúncios</string>
+
+    <string name="contrato_app_exibicao_recomendacao">
+3.1 O MiriAPP não garante quantidade de visualizações, contatos, vendas ou alcance dos anúncios publicados na plataforma.\n
+
+3.2 A ordem de exibição dos anúncios poderá variar conforme localização, categoria, relevância, qualidade do anúncio, comportamento do usuário ou outros critérios definidos pelo sistema.\n
+
+3.3 O MiriAPP poderá limitar, ocultar, revisar, suspender ou remover anúncios que estejam em desacordo com estes termos ou apresentem suspeita de irregularidade.\n
+
+3.4 Eventuais instabilidades técnicas, manutenções, atualizações ou falhas temporárias poderão afetar a exibição dos anúncios e funcionalidades da plataforma.\n
+
+3.5 Futuramente, o MiriAPP poderá disponibilizar recursos de destaque, impulsionamento, assinaturas, planos pagos ou maior visibilidade mediante regras próprias da plataforma.\n
+</string>
+
+    <string name="contrato_app_geral">4. Disposições gerais</string>
+
+    <string name="contrato_app_geral_recomendacao">
+4.1 O MiriAPP poderá alterar estes Termos de Uso e Política da Plataforma a qualquer momento, visando melhorias, segurança, adequação legal ou evolução dos serviços oferecidos.\n
+
+4.2 O uso contínuo da plataforma após alterações representa concordância com os novos termos.\n
+
+4.3 O usuário concorda em utilizar a plataforma de forma ética, legal, respeitosa e em conformidade com a legislação vigente.\n
+
+4.4 O MiriAPP poderá criar, modificar, limitar ou encerrar funcionalidades, categorias, recursos gratuitos ou serviços da plataforma a qualquer momento.\n
+
+4.5 Estes termos aplicam-se a todos os usuários da plataforma.\n
+</string>
 </resources>

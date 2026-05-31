@@ -282,7 +282,7 @@ public class MainActivity extends AppCompatActivity implements CustomListener.on
 
     private void configurarUsuarioLogado(){
 
-        toolbar.setSubtitle("Usuário");
+        toolbar.setSubtitle("Compras e Vendas em HC");
         if(ParseUser.getCurrentUser()
                 .getParseFile("foto") != null){
 

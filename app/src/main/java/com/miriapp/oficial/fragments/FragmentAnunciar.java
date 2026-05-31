@@ -388,12 +388,14 @@ public class FragmentAnunciar extends Fragment {
                   //  getActivity().finish();
                 }else {
                     new AlertDialog.Builder(getActivity()).setTitle("Parabéns").
-                            setIcon(R.drawable.ic_sucess_24dp).
-                            setMessage( MONETIZACAO_ATIVA
+                            setIcon(R.drawable.ic_sucess_24dp)
+                           .setMessage(
+                            MONETIZACAO_ATIVA
                                     ? "Seu anúncio foi enviado para análise. Este mês você ainda pode fazer "
                                     + (2 - messagemInserirAnuncio.getAnuncios_restantes())
                                     + " anúncios gratuitos"
-                                    : "Seu anúncio foi enviado para análise.").setPositiveButton("Adicionar fotos", new DialogInterface.OnClickListener() {
+                                    : "Seu anúncio foi publicado com sucesso!"
+                    ).setPositiveButton("Adicionar fotos", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
 

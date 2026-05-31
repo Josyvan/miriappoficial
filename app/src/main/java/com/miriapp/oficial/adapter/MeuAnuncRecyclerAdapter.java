@@ -3,6 +3,7 @@ package com.miriapp.oficial.adapter;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -121,30 +122,32 @@ public class MeuAnuncRecyclerAdapter extends  RecyclerView.Adapter<RecyclerView.
                         i.putExtra("produto", (produto.getObjectId()));
                         i.putExtra("titulo", produto.getString("titulo"));
                         i.putExtra("descricao", produto.getString("descricao"));
-                        i.putExtra("status",
-                                produto.getString("status"));
-
-                        i.putExtra(
-                                "visualizacao",
-                                produto.getInt("visualizacao")
+                        i.putExtra("status", produto.getString("status"));
+                        i.putExtra("visualizacao", produto.getInt("visualizacao")
                         );
-
                         if(produto.getCreatedAt() != null){
-
                             i.putExtra(
                                     "createdAt",
                                     produto.getCreatedAt().getTime()
                             );
                         }
-
                         NumberFormat format=NumberFormat.getCurrencyInstance(new Locale("pt","BR"));
                         double  preco = produto.getDouble("preco");
                         i.putExtra("preco", format.format(preco/100));
                         String  idProduto = produto.getObjectId();
 
                         i.putExtra("idProdutoImagem", idProduto);
-                        i.putExtra("idAnuncio",  listaProdutos.get(position).getString("anuncio"));
-
+                      /*  i.putExtra("idAnuncio",  listaProdutos.get(position).getString("anuncio"));*/
+                        ParseObject anuncio =
+                                listaProdutos
+                                        .get(position)
+                                        .getParseObject("anuncio");
+                        if(anuncio != null){
+                            i.putExtra(
+                                    "idAnuncio",
+                                    anuncio.getObjectId()
+                            );
+                        }
                         ParseFile fileImg1 = listaProdutos.get(position).getParseFile("img1");
                         if(fileImg1 != null){
                             String img1 = fileImg1.getUrl();

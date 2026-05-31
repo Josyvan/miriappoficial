@@ -59,8 +59,8 @@ dependencies {
     implementation 'com.facebook.fresco:fresco:2.6.0'
     implementation 'com.facebook.soloader:soloader:0.10.5'
 
-    implementation 'com.github.parse-community.Parse-SDK-Android:parse:1.26.0'
-    implementation 'com.github.parse-community.Parse-SDK-Android:fcm:1.26.0'
+    implementation 'com.github.parse-community.Parse-SDK-Android:parse:4.2.0'
+    implementation 'com.github.parse-community.Parse-SDK-Android:fcm:4.2.0'
 
     implementation 'com.parse.bolts:bolts-android:1.4.0'
 

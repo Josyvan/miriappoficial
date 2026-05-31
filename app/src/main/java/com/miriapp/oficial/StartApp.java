@@ -64,7 +64,7 @@ public class StartApp extends Application {
 
         Fresco.initialize(this, config);
 
-        new MyFirebaseMessagingService();
+     //   new MyFirebaseMessagingService();
         // Codigo de configuração do App
      /*   Parse.initialize(new Parse.Configuration.Builder(getApplicationContext())
                 .applicationId(Key.APP_ID)
@@ -80,15 +80,18 @@ public class StartApp extends Application {
         );
 
 
-        ParseInstallation installation = ParseInstallation.getCurrentInstallation();
-        installation.put("GCMSenderId", "394371559708");
-        ;
+        ParseInstallation installation =
+                ParseInstallation.getCurrentInstallation();
+
         installation.saveInBackground();
-        FirebaseMessaging.getInstance().getToken()
+
+        FirebaseMessaging.getInstance()
+                .getToken()
                 .addOnCompleteListener(task -> {
 
-
                     if (!task.isSuccessful()) {
+                        Log.e("TOKEN_FIREBASE",
+                                "Falha ao gerar token");
                         return;
                     }
 

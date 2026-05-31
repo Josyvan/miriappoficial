@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 
+import android.util.Log;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -41,7 +42,6 @@ import java.util.Date;
 import java.util.List;
 
 public class MeuDetalheAnuncioActivity extends AppCompatActivity {
-    private AdapterCircleIndicator mAdapterIndicator;
     ViewPager viewPager;
     Toolbar toolbar;
     private TextView txtTitulo, txtDexcricao, txtPreco , txtVendedor , txtbairro, txtRua, txtTelefone, txt_numero_visualizacao;
@@ -98,7 +98,7 @@ public class MeuDetalheAnuncioActivity extends AppCompatActivity {
         txt_numero_visualizacao = findViewById(R.id.txt_numero_visualizacao);
         //  scrollView.setVerticalScrollBarEnabled(false);
         //  scrollView.setHorizontalScrollBarEnabled(false);
-        final String[] idUser = new String[1];
+      //  final String[] idUser = new String[1];
 
         dialogProgress = new ProgressDialog(this);
         dialogProgress.setCancelable(false);
@@ -155,9 +155,6 @@ public class MeuDetalheAnuncioActivity extends AppCompatActivity {
             String titulo = extras.getString("titulo");
             String descricao = extras.getString("descricao");
             final String preco = extras.getString("preco");
-            String img1 = extras.getString("img1");
-            String img2 = extras.getString("img2");
-            String img3 = extras.getString("img3");
             txtTitulo.setText(titulo);
             txtDexcricao.setText(descricao);
             txtPreco.setText(preco);
@@ -171,53 +168,135 @@ public class MeuDetalheAnuncioActivity extends AppCompatActivity {
             c.setTime(dtCriacao);
             c.add(Calendar.DATE, +10);
             txtDataExpiracao.setText(dt.format(c.getTime()));
-            getAnuncio(idUser);
-            AdapterCircleIndicator viewPagerAdapter = new AdapterCircleIndicator(getSupportFragmentManager());
-            if(img1 != null && !img1.isEmpty()){
-                url1 = img1;
-                Bundle bundleIm1 = new Bundle();
-                bundleIm1.putString("img1", img1);
-                FragmentImagem1 fragobj1 = new FragmentImagem1();
-                fragobj1.setArguments(bundleIm1);
-                viewPagerAdapter.addFragment(fragobj1);}
-            if(img2 != null && !img2.isEmpty()){
-                url2 = img2;
-                Bundle bundleIm2 = new Bundle();
-                bundleIm2.putString("img2", img2);
-                FragmentImagem2 fragobj2 = new FragmentImagem2();
-                fragobj2.setArguments(bundleIm2);
-                viewPagerAdapter.addFragment(fragobj2);}
-            if(img3 != null && !img3.isEmpty()){
-                url3 = img3;
-                Bundle bundleIm3 = new Bundle();
-                bundleIm3.putString("img3", img3);
-                FragmentImagem3 fragobj3 = new FragmentImagem3();
-                fragobj3.setArguments(bundleIm3);
-                viewPagerAdapter.addFragment(fragobj3);
-            }
-            viewPager.setAdapter(viewPagerAdapter);
+            getAnuncio();
+            carregarImagens(produto);
         }
     }
 
-    private void getAnuncio( final String[] idUser) {
+    private void carregarImagens(String produto){
+
+        ParseQuery<ParseObject> queryImagens =
+                ParseQuery.getQuery("ImagemProduto");
+
+        queryImagens.whereEqualTo(
+                "produto",
+                produto
+        );
+
+        queryImagens.getFirstInBackground(
+                new GetCallback<ParseObject>() {
+
+                    @Override
+                    public void done(
+                            ParseObject object,
+                            ParseException e
+                    ) {
+
+                        if(e == null && object != null){
+
+                            AdapterCircleIndicator
+                                    viewPagerAdapter =
+                                    new AdapterCircleIndicator(
+                                            getSupportFragmentManager()
+                                    );
+
+                            ParseFile file1 =
+                                    object.getParseFile("img1");
+
+                            if(file1 != null){
+
+                                url1 = file1.getUrl();
+
+                                Bundle bundleIm1 =
+                                        new Bundle();
+
+                                bundleIm1.putString(
+                                        "img1",
+                                        url1
+                                );
+
+                                FragmentImagem1 fragobj1 =
+                                        new FragmentImagem1();
+
+                                fragobj1.setArguments(bundleIm1);
+
+                                viewPagerAdapter.addFragment(
+                                        fragobj1
+                                );
+                            }
+
+                            ParseFile file2 =
+                                    object.getParseFile("img2");
+
+                            if(file2 != null){
+
+                                url2 = file2.getUrl();
+
+                                Bundle bundleIm2 =
+                                        new Bundle();
+
+                                bundleIm2.putString(
+                                        "img2",
+                                        url2
+                                );
+
+                                FragmentImagem2 fragobj2 =
+                                        new FragmentImagem2();
+
+                                fragobj2.setArguments(bundleIm2);
+
+                                viewPagerAdapter.addFragment(
+                                        fragobj2
+                                );
+                            }
+
+                            ParseFile file3 =
+                                    object.getParseFile("img3");
+
+                            if(file3 != null){
+
+                                url3 = file3.getUrl();
+
+                                Bundle bundleIm3 =
+                                        new Bundle();
+
+                                bundleIm3.putString(
+                                        "img3",
+                                        url3
+                                );
+
+                                FragmentImagem3 fragobj3 =
+                                        new FragmentImagem3();
+
+                                fragobj3.setArguments(bundleIm3);
+
+                                viewPagerAdapter.addFragment(
+                                        fragobj3
+                                );
+                            }
+
+                            viewPager.setAdapter(
+                                    viewPagerAdapter
+                            );
+                        }
+                    }
+                });
+    }
+
+    private void getAnuncio() {
         ParseQuery<ParseObject> anuncioQuery = ParseQuery.getQuery("anuncio");
         anuncioQuery.whereEqualTo("objectId", objectIdAnuncio.toString());
         anuncioQuery.getFirstInBackground(new GetCallback<ParseObject>() {
             @Override
             public void done(ParseObject o, ParseException e) {
                 if(e == null && o != null){
-
-                    txt_numero_visualizacao.setText(
-                            String.valueOf(
-                                    o.getInt("visualizacao")
-                            )
-                    );
-
-                    idUser[0] = o.getString("usuario");
-
-                    getAnunciante(idUser);
-
-                    getEndereco(idUser);
+                    txt_numero_visualizacao.setText(String.valueOf(o.getInt("visualizacao")));
+                    String idUser = o.getString("usuario");
+                    Log.i("TESTE_USUARIO", "idUser = " + idUser);
+                    if(idUser != null && !idUser.isEmpty()){
+                        getAnunciante(idUser);
+                        getEndereco(idUser);
+                    }
                 }else if(e != null){
                     e.printStackTrace();
                 }
@@ -225,12 +304,12 @@ public class MeuDetalheAnuncioActivity extends AppCompatActivity {
         });
     }
 
-    private void getEndereco(String[] idUser) {
+    private void getEndereco(String idUser) {
      /*   if(!dialogProgress.isShowing()){
             dialogProgress.show();
         }*/
         ParseQuery<ParseObject> endrecoQuery = ParseQuery.getQuery("Endereco");
-        endrecoQuery.whereEqualTo("usuario",idUser[0].toString());
+        endrecoQuery.whereEqualTo("usuario",idUser);
         endrecoQuery.getFirstInBackground(new GetCallback<ParseObject>() {
             @Override
             public void done(ParseObject p, ParseException e) {
@@ -275,9 +354,9 @@ public class MeuDetalheAnuncioActivity extends AppCompatActivity {
         });
     }
 
-    private void getAnunciante(String[] idUser) {
+    private void getAnunciante(String idUser) {
         ParseQuery<ParseUser> query = ParseUser.getQuery();
-        query.whereEqualTo("objectId", idUser[0].toString());
+        query.whereEqualTo("objectId", idUser);
         query.getFirstInBackground(new GetCallback<ParseUser>() {
             @Override
             public void done(ParseUser o, ParseException e) {

@@ -13,6 +13,7 @@ import android.graphics.Matrix;
 import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
 
@@ -207,7 +208,7 @@ public class MinhaContaActivity extends AppCompatActivity implements View.OnTouc
         return  2;
     }
 
-    private void abrirGaleria( int codSelecionarImagem) {
+ /*   private void abrirGaleria( int codSelecionarImagem) {
 
         if (ActivityCompat.checkSelfPermission(MinhaContaActivity.this, Manifest.permission.READ_EXTERNAL_STORAGE)== PackageManager.PERMISSION_GRANTED) {
             Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
@@ -217,6 +218,47 @@ public class MinhaContaActivity extends AppCompatActivity implements View.OnTouc
             final String[] PERMISSIONS_STORAGE = {Manifest.permission.READ_EXTERNAL_STORAGE ,Manifest.permission.WRITE_EXTERNAL_STORAGE};
             //Asking request Permissions
             ActivityCompat.requestPermissions(MinhaContaActivity.this, PERMISSIONS_STORAGE, 9);
+        }
+    }*/
+
+    private void abrirGaleria(int codSelecionarImagem) {
+
+        String permissao;
+
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
+
+            permissao =
+                    Manifest.permission.READ_MEDIA_IMAGES;
+
+        } else {
+
+            permissao =
+                    Manifest.permission.READ_EXTERNAL_STORAGE;
+        }
+
+        if(ActivityCompat.checkSelfPermission(
+                MinhaContaActivity.this,
+                permissao) == PackageManager.PERMISSION_GRANTED){
+
+            Intent intent =
+                    new Intent(
+                            Intent.ACTION_PICK,
+                            MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+
+            intent.setType("image/*");
+
+            startActivityForResult(
+                    Intent.createChooser(
+                            intent,
+                            "Selecione uma foto"),
+                    codSelecionarImagem);
+
+        } else {
+
+            ActivityCompat.requestPermissions(
+                    MinhaContaActivity.this,
+                    new String[]{permissao},
+                    9);
         }
     }
 
@@ -257,77 +299,43 @@ public class MinhaContaActivity extends AppCompatActivity implements View.OnTouc
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-
-        if (requestCode == COD_IMAGEM
-                && resultCode == RESULT_OK
-                && data != null) {
-
+        if (requestCode == COD_IMAGEM && resultCode == RESULT_OK && data != null) {
             Uri selectedImageUri = data.getData();
-
-            Glide.with(this)
-                    .load(selectedImageUri)
-                    .apply(RequestOptions.circleCropTransform())
-                    .into(imgPerfil);
-
+            Glide.with(this).load(selectedImageUri).apply(RequestOptions.circleCropTransform()).into(imgPerfil);
             try {
+                String[] filePathColumn = {MediaStore.Images.Media.DATA};
+                android.database.Cursor cursor = getContentResolver().query(selectedImageUri, filePathColumn, null, null, null);
+                String picturePath = "";
+                if(cursor != null && cursor.moveToFirst()){
+                    int columnIndex = cursor.getColumnIndex(filePathColumn[0]);
+                    if(columnIndex >= 0){picturePath = cursor.getString(columnIndex);
+                    }
+                    cursor.close();
+                }
 
-                Bitmap bitmap = MediaStore.Images.Media.getBitmap(
-                        this.getContentResolver(),
-                        selectedImageUri
-                );
+                Bitmap bitmap = bitmapReduzido(picturePath, 600, 600);
 
-                int largura = bitmap.getWidth();
-                int altura = bitmap.getHeight();
-
-                int novaLargura = 1024;
-                int novaAltura = (altura * novaLargura) / largura;
-
-                Bitmap bitmapReduzido = Bitmap.createScaledBitmap(
-                        bitmap,
-                        novaLargura,
-                        novaAltura,
-                        true
-                );
-
-                ByteArrayOutputStream stream1 =
-                        new ByteArrayOutputStream();
-
-                bitmapReduzido.compress(
-                        Bitmap.CompressFormat.JPEG,
-                        70,
-                        stream1
-                );
-
+                if(bitmap == null){
+                    Toast.makeText(this, "Erro ao processar imagem", Toast.LENGTH_SHORT
+                    ).show();
+                    return;
+                }
+                ByteArrayOutputStream stream1 = new ByteArrayOutputStream();
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 70, stream1);
                 byte[] byteArray = stream1.toByteArray();
-
-                SimpleDateFormat dateFormat =
-                        new SimpleDateFormat("ddmmaaaahhmmss");
-
-                String nomeImagem =
-                        dateFormat.format(new Date());
-
-                ParseFile f =
-                        new ParseFile(nomeImagem + "Imagem.jpg", byteArray);
-
+                SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.getDefault());
+                String nomeImagem = dateFormat.format(new Date());
+                ParseFile f = new ParseFile(nomeImagem + "_imagem.jpg", byteArray);
                 atualizarFoto(f);
 
-                bitmap.recycle();
-                bitmapReduzido.recycle();
+            //    bitmap.recycle();
 
             } catch (Exception e) {
-
                 e.printStackTrace();
-
-                Toast.makeText(
-                        this,
-                        "Erro ao processar imagem",
-                        Toast.LENGTH_SHORT
-                ).show();
+                Toast.makeText(this, "Erro ao processar imagem", Toast.LENGTH_SHORT).show();
             }
         }
-
     }
-
 
     public Bitmap bitmapReduzido(String  file, int width, int height) {
 
@@ -349,21 +357,36 @@ public class MinhaContaActivity extends AppCompatActivity implements View.OnTouc
         }
 
         bmpFactoryOptions.inJustDecodeBounds = false;
+        bmpFactoryOptions.inPreferredConfig = Bitmap.Config.RGB_565;
         bitmap = BitmapFactory.decodeFile(file, bmpFactoryOptions);
+        if(bitmap == null){
+            return null;
+        }
 
         Bitmap bitMapRotationado =  null;
 
         ExifInterface exif = null;
-        if(file.contains(".png")){
+        if(file == null){
+            return bitmap;
+        }
+        if(file.toLowerCase().contains(".png")){
             return bitmap;
         }else{
             try {
                 exif = new ExifInterface(file);
                 String orientacao = exif.getAttribute(ExifInterface.TAG_ORIENTATION);
-                int codigoOrientacao = Integer.parseInt(orientacao);
+                if(orientacao == null){
+                    orientacao = String.valueOf(ExifInterface.ORIENTATION_NORMAL);}
+                int codigoOrientacao;
+                try {
+                    codigoOrientacao = Integer.parseInt(orientacao);
+                } catch (Exception e){
+                    codigoOrientacao = ExifInterface.ORIENTATION_NORMAL;
+                }
+              //  int codigoOrientacao = Integer.parseInt(orientacao);
                 switch (codigoOrientacao) {
                     case ExifInterface.ORIENTATION_NORMAL:
-                        bitMapRotationado = rotateImage(bitmap, 0);
+                        bitMapRotationado = bitmap;
                         break;
                     case ExifInterface.ORIENTATION_ROTATE_90:
                         bitMapRotationado = rotateImage(bitmap, 90);
@@ -382,8 +405,9 @@ public class MinhaContaActivity extends AppCompatActivity implements View.OnTouc
 
         }
 
-
-        return bitMapRotationado;
+        return bitMapRotationado != null
+                ? bitMapRotationado
+                : bitmap;
     }
     private Bitmap rotateImage(Bitmap src, float degree) {
         Matrix matrix = new Matrix();
@@ -393,12 +417,12 @@ public class MinhaContaActivity extends AppCompatActivity implements View.OnTouc
 
     private  boolean validaCampos(){
         String confirmaEmail = edt_confirma_atualiza_email.getText().toString().trim();
-        if (edtNome.getText().toString().trim() == null || edtNome.getText().toString().trim().isEmpty()) {
+        if (edtNome.getText().toString().trim().isEmpty()) {
          //   edtNome.setError("Cammpo nome vazio");
             lytTxtNome.setError("campo nome vazio");
             return false;
         }
-        if (edtEmail.getText().toString().trim() == null || edtEmail.getText().toString().trim().isEmpty()) {
+        if (edtEmail.getText().toString().trim().isEmpty()) {
           //  edtEmail.setError("Campo email Vazio");
             lytTxtEmail.setError("campo email vazio");
             return false;

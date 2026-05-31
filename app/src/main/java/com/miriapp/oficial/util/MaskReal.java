@@ -40,26 +40,85 @@ public class MaskReal implements TextWatcher {
 
     @Override
     public void afterTextChanged(Editable editable) {
+
         EditText editText = editTextWeakReference.get();
+
         if (editText == null) return;
-        editText.removeTextChangedListener(this);
 
-             BigDecimal parsed = parseToBigDecimal(editable.toString(), locale);
+        try {
 
-             String formatted = NumberFormat.getCurrencyInstance(locale).format(parsed);
-             editText.setText(formatted);
-             editText.setSelection(formatted.length());
-             editText.addTextChangedListener(this);
+            editText.removeTextChangedListener(this);
 
+            String valor = editable.toString();
+
+            if(valor.isEmpty()){
+
+                editText.setText("0,00");
+                editText.setSelection(editText.getText().length());
+
+                return;
+            }
+
+            BigDecimal parsed =
+                    parseToBigDecimal(valor, locale);
+
+            String formatted =
+                    NumberFormat
+                            .getCurrencyInstance(locale)
+                            .format(parsed);
+
+            editText.setText(formatted);
+
+            int posicao = formatted.length();
+
+            if(posicao > editText.getText().length()){
+
+                posicao = editText.getText().length();
+            }
+
+            editText.setSelection(posicao);
+
+        } catch (Exception e){
+
+            e.printStackTrace();
+
+        } finally {
+
+            editText.addTextChangedListener(this);
+        }
     }
+    private BigDecimal parseToBigDecimal(
+            String value,
+            Locale locale) {
 
-    private BigDecimal parseToBigDecimal(String value, Locale locale) {
-        String replaceable = String.format("[%s,.\\s]", NumberFormat.getCurrencyInstance(locale).getCurrency().getSymbol());
+        try {
 
-        String cleanString = value.replaceAll(replaceable, "");
+            String replaceable =
+                    String.format(
+                            "[%s,.\\s]",
+                            NumberFormat
+                                    .getCurrencyInstance(locale)
+                                    .getCurrency()
+                                    .getSymbol());
 
-        return new BigDecimal(cleanString).setScale(2, BigDecimal.ROUND_FLOOR).divide(new BigDecimal(100), BigDecimal.ROUND_FLOOR
-        );
+            String cleanString =
+                    value.replaceAll(replaceable, "");
+
+            if(cleanString.isEmpty()){
+
+                cleanString = "0";
+            }
+
+            return new BigDecimal(cleanString)
+                    .setScale(2, BigDecimal.ROUND_FLOOR)
+                    .divide(
+                            new BigDecimal(100),
+                            BigDecimal.ROUND_FLOOR);
+
+        } catch (Exception e){
+
+            return BigDecimal.ZERO;
+        }
     }
 
 }

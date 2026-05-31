@@ -7,7 +7,7 @@ package com.miriapp.oficial.util;
 public enum CategoriaEnum {
    SELECION_CIDADE (1,"Selecione a  categoria.."), IMOVEIS(2,"Imovéis"), ELETRONICOS(3,"Eletrônicos"),PARA_SUA_CASA(4,"Para a sua casa")
     , MODA_BELEZA(5,"Moda e Beleza"), VEICULOS(6,"Veículos") ,  GENERO_ALIMENTICIO(7,"Gêneros Alimentícios"), ESPORTE_LAZER(8,"Esporte e Lazer"),AGRO_INDUSTRIA(9,"Agro e indústria")
-    , COMERCIO_ESCRITORIO(10,"Comércio e Escritório"), ARTIGO_INFANTIL(11,"Artigo Infantil");
+    , COMERCIO_ESCRITORIO(10,"Comércio e Escritório"), ARTIGO_INFANTIL(11,"Artigo Infantil"), SERVICOS(12,"Serviços");
 
 
     private int cod;

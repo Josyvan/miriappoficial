@@ -44,7 +44,7 @@ import java.util.List;
 public class MeuDetalheAnuncioActivity extends AppCompatActivity {
     ViewPager viewPager;
     Toolbar toolbar;
-    private TextView txtTitulo, txtDexcricao, txtPreco , txtVendedor , txtbairro, txtRua, txtTelefone, txt_numero_visualizacao;
+    private TextView txtTitulo, txtDexcricao, txtPreco , txtVendedor , txtbairro, txtRua, txtTelefone, txt_numero_visualizacao, txt_numero_whatsapp;
     private TextView txtDataCriacao,txtDataExpiracao;
     Button btnExcluirParcial;
     public   StringBuilder objectIdproduto , objectIdAnuncio,objectIdUser, telefone;
@@ -96,6 +96,7 @@ public class MeuDetalheAnuncioActivity extends AppCompatActivity {
         txtTelefone = findViewById(R.id.txtTelefone);
         // scrollView =  findViewById(R.id.scrollDetalhe);
         txt_numero_visualizacao = findViewById(R.id.txt_numero_visualizacao);
+        txt_numero_whatsapp = findViewById(R.id.txt_numero_whatsapp);
         //  scrollView.setVerticalScrollBarEnabled(false);
         //  scrollView.setHorizontalScrollBarEnabled(false);
       //  final String[] idUser = new String[1];
@@ -291,6 +292,7 @@ public class MeuDetalheAnuncioActivity extends AppCompatActivity {
             public void done(ParseObject o, ParseException e) {
                 if(e == null && o != null){
                     txt_numero_visualizacao.setText(String.valueOf(o.getInt("visualizacao")));
+                    txt_numero_whatsapp.setText(String.valueOf(o.getInt("contatosWhatsapp")));
                     String idUser = o.getString("usuario");
                     Log.i("TESTE_USUARIO", "idUser = " + idUser);
                     if(idUser != null && !idUser.isEmpty()){

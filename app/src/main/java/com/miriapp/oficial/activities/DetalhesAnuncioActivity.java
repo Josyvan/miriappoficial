@@ -128,15 +128,35 @@ public class DetalhesAnuncioActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
 
+                if (objectIdAnuncio.length() > 0) {
+
+                    ParseObject anuncio = ParseObject.createWithoutData(
+                            "anuncio",
+                            objectIdAnuncio.toString()
+                    );
+
+                    anuncio.increment("contatosWhatsapp");
+                    anuncio.saveEventually();
+                }
+
                 String numero = telefone.toString()
                         .replace("(", "")
                         .replace(")", "")
                         .replace("-", "")
                         .replace(" ", "");
 
-             //   String url = "https://wa.me/55" + numero;
-                String url = "https://wa.me/55" + numero
-                        + "?text=Olá,%20tenho%20interesse%20no%20anúncio";
+                String mensagem =
+                        "Olá " + txtVendedor.getText().toString() + "! 👋\n\n" +
+                                "Vi seu anúncio no MiriApp:\n\n" +
+                                "📌 " + txtTitulo.getText().toString() +
+                                "\n💰 " + txtPreco.getText().toString() +
+                                "\n📍 " + txtbairro.getText().toString() +
+                                "\n\nEle ainda está disponível?";
+
+                String url = "https://wa.me/55" +
+                        numero +
+                        "?text=" +
+                        Uri.encode(mensagem);
 
                 Intent intent = new Intent(Intent.ACTION_VIEW);
                 intent.setData(Uri.parse(url));

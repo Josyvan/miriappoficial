@@ -282,15 +282,33 @@
                     android:layout_marginBottom="10dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:layout_marginBottom="15dp"
-                        android:id="@+id/btn_excluir_anuncio"
-                        android:layout_width="wrap_content"
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:background="@color/red"
-                        android:textColor="@color/white"
-                        android:text="Excluir anuncio"/>
+                        android:orientation="vertical"
+                        android:padding="12dp"
+                        android:gravity="center">
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btn_republicar_anuncio"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:text="Republicar anúncio"
+                            android:textColor="@color/white"
+                            android:background="@color/primarygreen"
+                            android:visibility="gone"/>
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btn_excluir_anuncio"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Excluir anuncio"
+                            android:background="@color/red"
+                            android:textColor="@color/white"/>
+
+                    </LinearLayout>
 
                 </com.google.android.material.card.MaterialCardView>
 

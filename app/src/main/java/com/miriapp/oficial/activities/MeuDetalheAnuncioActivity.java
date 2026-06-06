@@ -27,6 +27,7 @@ import com.miriapp.oficial.adapter.AdapterCircleIndicator;
 import com.miriapp.oficial.fragments.FragmentImagem1;
 import com.miriapp.oficial.fragments.FragmentImagem2;
 import com.miriapp.oficial.fragments.FragmentImagem3;
+import com.miriapp.oficial.util.TimeUtils;
 import com.parse.FindCallback;
 import com.parse.GetCallback;
 import com.parse.ParseException;
@@ -47,6 +48,7 @@ public class MeuDetalheAnuncioActivity extends AppCompatActivity {
     private TextView txtTitulo, txtDexcricao, txtPreco , txtVendedor , txtbairro, txtRua, txtTelefone, txt_numero_visualizacao, txt_numero_whatsapp;
     private TextView txtDataCriacao,txtDataExpiracao;
     Button btnExcluirParcial;
+    Button btnRepublicar;
     public   StringBuilder objectIdproduto , objectIdAnuncio,objectIdUser, telefone;
     private ProgressDialog dialogProgress;
     public String url1, url2, url3;
@@ -94,6 +96,7 @@ public class MeuDetalheAnuncioActivity extends AppCompatActivity {
         txtDataCriacao = findViewById(R.id.txt_data_criacao);
         txtDataExpiracao = findViewById(R.id.txt_data_expiracao);
         txtTelefone = findViewById(R.id.txtTelefone);
+        btnRepublicar = findViewById(R.id.btn_republicar_anuncio);
         // scrollView =  findViewById(R.id.scrollDetalhe);
         txt_numero_visualizacao = findViewById(R.id.txt_numero_visualizacao);
         txt_numero_whatsapp = findViewById(R.id.txt_numero_whatsapp);
@@ -148,6 +151,48 @@ public class MeuDetalheAnuncioActivity extends AppCompatActivity {
             }
         });
 
+        btnRepublicar.setOnClickListener(
+                new View.OnClickListener() {
+
+                    @Override
+                    public void onClick(View v) {
+                        dialogProgress.show();
+                        ParseObject produto = ParseObject.createWithoutData("produto", objectIdproduto.toString());
+                        produto.put("status", "veiculando");
+                        produto.put("dataExpiracao", TimeUtils.adicionarDias(30));
+                        produto.saveInBackground(new SaveCallback() {
+                                    @Override
+                                    public void done(ParseException e) {
+
+                                        if(dialogProgress.isShowing()){
+                                            dialogProgress.dismiss();
+                                        }
+
+                                        if(e == null){
+
+                                            Toast.makeText(
+                                                    MeuDetalheAnuncioActivity.this,
+                                                    "Anúncio republicado com sucesso!",
+                                                    Toast.LENGTH_LONG
+                                            ).show();
+
+                                            setResult(
+                                                    RESULT_OK
+                                            );
+
+                                            finish();
+
+                                        } else {
+                                            new AlertDialog.Builder(MeuDetalheAnuncioActivity.this)
+                                                    .setMessage("Falha ao republicar anúncio.")
+                                                    .setPositiveButton("OK", null)
+                                                    .show();
+                                        }
+                                    }
+                                });
+                    }
+                });
+
 
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
@@ -159,16 +204,22 @@ public class MeuDetalheAnuncioActivity extends AppCompatActivity {
             txtTitulo.setText(titulo);
             txtDexcricao.setText(descricao);
             txtPreco.setText(preco);
+            String status = extras.getString("status");
+            if ("expirado".equals(status)) {
+                btnRepublicar.setVisibility(View.VISIBLE);}
             String idAnuncio = extras.getString("idAnuncio");
             objectIdAnuncio.append(idAnuncio);
             long createdAt = extras.getLong("createdAt");
             Date dtCriacao = new Date(createdAt);
             SimpleDateFormat dt = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
             txtDataCriacao.setText(dt.format(dtCriacao));
-            Calendar c = Calendar.getInstance();
-            c.setTime(dtCriacao);
-            c.add(Calendar.DATE, +10);
-            txtDataExpiracao.setText(dt.format(c.getTime()));
+            long dataExpiracaoMillis = extras.getLong("dataExpiracao", 0);
+            if(dataExpiracaoMillis > 0){
+                Date dataExpiracao = new Date(dataExpiracaoMillis);
+                txtDataExpiracao.setText(dt.format(dataExpiracao));
+            } else {
+                txtDataExpiracao.setText("-");
+            }
             getAnuncio();
             carregarImagens(produto);
         }

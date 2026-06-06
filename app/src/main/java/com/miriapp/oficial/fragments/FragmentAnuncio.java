@@ -250,7 +250,7 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         queryProduto.setLimit(LIMITE_CARREGAMENTO);
         Calendar c = Calendar.getInstance();
         c.setTime(TimeUtils.agora());
-        c.add(Calendar.DAY_OF_MONTH, -10);
+        c.add(Calendar.DAY_OF_MONTH, -30);
         queryProduto.whereGreaterThanOrEqualTo("createdAt",c.getTime());
         queryProduto.findInBackground(new FindCallback<ParseObject>() {
 
@@ -300,7 +300,7 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         queryProduto.setLimit(LIMITE_CARREGAMENTO);
         Calendar c = Calendar.getInstance();
         c.setTime(TimeUtils.agora());
-        c.add(Calendar.DAY_OF_MONTH, -10);
+        c.add(Calendar.DAY_OF_MONTH, -30);
         queryProduto.whereGreaterThanOrEqualTo("createdAt",c.getTime());
         queryProduto.findInBackground(new FindCallback<ParseObject>() {
             @Override
@@ -366,7 +366,7 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         queryProdut.setLimit(20);
         Calendar c = Calendar.getInstance();
         c.setTime(date);
-        c.add(Calendar.DAY_OF_MONTH, -10);
+        c.add(Calendar.DAY_OF_MONTH, -30);
         queryProdut.whereGreaterThanOrEqualTo("createdAt",c.getTime());
 
       /**
@@ -431,20 +431,13 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
                         getActivity().isFinishing()){
                     return false;
                 }
-
                 mSearchView.display();
-
                 openKeyboard();
-
                 return false;
             }
         });
-        if(searchActive &&
-                isAdded() &&
-                getActivity() != null &&
-                !getActivity().isFinishing() &&
+        if(searchActive && isAdded() && getActivity() != null && !getActivity().isFinishing() &&
                 mSearchView != null){
-
             mSearchView.display();
         }
 
@@ -456,14 +449,8 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
     @Override
     public void onPause() {
         is_start =false;
-        CustomListener
-                .getInstance()
-                .setListener(null);
-
-        super.onPause();
-
-
-    }
+        CustomListener.getInstance().setListener(null);
+        super.onPause();}
 
     @Override
     public void onStop() {
@@ -471,9 +458,7 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         is_start =false;
         searchActive = false;
         if(mSearchView != null){
-
             mSearchView.hide();
-
             searchActive = false;
         }
     }

@@ -131,35 +131,6 @@ public class MeuAnuncioActivity extends AppCompatActivity implements PaginationA
                 primeiraPagina();
             }
         });
-        /**
-        ParseQuery<ParseObject> query = ParseQuery.getQuery("dataHora");
-        query.getInBackground(KEY_ATUALIZA_HORA, new GetCallback<ParseObject>() {
-            @Override
-            public void done(final ParseObject object, ParseException e) {
-                if(e == null){
-                    object.put("a","a");
-                    object.saveInBackground(new SaveCallback() {
-                        @Override
-                        public void done(ParseException e) {
-                            if(e== null){;
-                                mostrarMeuAnuncio(object.getUpdatedAt());
-                                relativeLayoutLoading.setVisibility(View.GONE);
-                            }else {
-                                relativeLayoutLoading.setVisibility(View.GONE);
-                            }
-                        }
-                    });
-                }else{
-                    if(relativeLayoutLoading.isShown()){
-                        relativeLayoutLoading.setVisibility(View.GONE);
-                        relativeLayoutErro.setVisibility(View.VISIBLE);
-                    }
-
-                }
-
-            }
-        });
-      */
 
     }
 
@@ -190,10 +161,10 @@ public class MeuAnuncioActivity extends AppCompatActivity implements PaginationA
         //linha de teste
      //   queryProdutos.whereEqualTo("excluido", "s");
         queryProdutos.whereNotEqualTo("excluido", "s");
-        Calendar c = Calendar.getInstance();
+        /*Calendar c = Calendar.getInstance();
         c.setTime(date);
         c.add(Calendar.DATE, -30);
-        queryProdutos.whereGreaterThanOrEqualTo("createdAt",c.getTime());
+        queryProdutos.whereGreaterThanOrEqualTo("createdAt",c.getTime());*/
         queryProdutos.whereMatchesQuery("anuncio", anuncioQuery);
         queryProdutos.setLimit(LIMITE_CARREGAMENTO);
         queryProdutos.findInBackground(new FindCallback<ParseObject>() {
@@ -248,10 +219,10 @@ public class MeuAnuncioActivity extends AppCompatActivity implements PaginationA
         queryProdutos.addDescendingOrder("createdAt");
         queryProdutos.whereNotEqualTo("excluido", "s");
         queryProdutos.setSkip(meuAnuncRecyclerAdapter.getItemCount());
-        Calendar c = Calendar.getInstance();
+      /*  Calendar c = Calendar.getInstance();
         c.setTime(date);
         c.add(Calendar.DATE, -30);
-        queryProdutos.whereGreaterThanOrEqualTo("createdAt",c.getTime());
+        queryProdutos.whereGreaterThanOrEqualTo("createdAt",c.getTime());*/
         queryProdutos.whereMatchesQuery("anuncio", anuncioQuery);
         queryProdutos.setLimit(LIMITE_CARREGAMENTO);
         queryProdutos.findInBackground(new FindCallback<ParseObject>() {

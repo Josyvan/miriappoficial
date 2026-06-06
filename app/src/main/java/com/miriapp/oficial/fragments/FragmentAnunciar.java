@@ -113,6 +113,8 @@ public class FragmentAnunciar extends Fragment {
         // inserir produtos sem analisar
        // produtoObject.put("status","analisar");
         produtoObject.put("status","veiculando");
+        produtoObject.put("dataExpiracao", TimeUtils.adicionarDias(30));
+
       // Linha de teste deproduto
        // produtoObject.put("excluido", "s");
         produtoObject.put("Categoria", categoria_selecionada);
@@ -631,60 +633,24 @@ public class FragmentAnunciar extends Fragment {
         ParseQuery<ParseObject> anuncio =
                 ParseQuery.getQuery("anuncio");
 
-        anuncio.whereEqualTo(
-                "usuario",
-                ParseUser.getCurrentUser().getObjectId()
-        );
-
-        java.util.Calendar calendar =
-                java.util.Calendar.getInstance();
-
-        calendar.set(
-                java.util.Calendar.HOUR_OF_DAY,
-                0
-        );
-
-        calendar.set(
-                java.util.Calendar.MINUTE,
-                0
-        );
-
-        calendar.set(
-                java.util.Calendar.SECOND,
-                0
-        );
-
-        calendar.set(
-                java.util.Calendar.MILLISECOND,
-                0
-        );
-
-        anuncio.whereGreaterThanOrEqualTo(
-                "createdAt",
-                calendar.getTime()
-        );
-
+        anuncio.whereEqualTo("usuario", ParseUser.getCurrentUser().getObjectId());
+        java.util.Calendar calendar = java.util.Calendar.getInstance();
+        calendar.set(java.util.Calendar.HOUR_OF_DAY, 0);
+        calendar.set(java.util.Calendar.MINUTE, 0);
+        calendar.set(java.util.Calendar.SECOND, 0);
+        calendar.set(java.util.Calendar.MILLISECOND, 0);
+        anuncio.whereGreaterThanOrEqualTo("createdAt", calendar.getTime());
         return anuncio.count();
     }
 
     @Override
-    public void onActivityResult(
-            int requestCode,
-            int resultCode,
-            Intent data) {
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
 
-        super.onActivityResult(
-                requestCode,
-                resultCode,
-                data);
-
-        if(requestCode == 500 &&
-                resultCode == getActivity().RESULT_OK){
-
+        if(requestCode == 500 && resultCode == getActivity().RESULT_OK){
             if(getActivity() == null){
                 return;
             }
-
             Toast.makeText(
                     getContext(),
                     "Anúncio publicado com sucesso!",

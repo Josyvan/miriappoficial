@@ -29,6 +29,7 @@ import com.squareup.picasso.Picasso;
 import java.io.Serializable;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
@@ -90,27 +91,55 @@ public class MeuAnuncRecyclerAdapter extends  RecyclerView.Adapter<RecyclerView.
                 NumberFormat format=NumberFormat.getCurrencyInstance(new Locale("pt","BR"));
                 double  preco = produto.getDouble("preco");
                 produtoVH.txtPreco.setText(format.format(preco/100));
-                //produtoVH.txt_status.setText(produto.getString("status").equals("analisar") ?"Analisando": "");
-                String status = produto.getString("status");
-             //   produtoVH.txt_status.setText(status.equals("analisar") ?"Analisando": "");
+             /*   String status = produto.getString("status");
                 produtoVH.txt_status.setText(status.equals("analisar") ?"Em análise": status.equals("veiculando")?"Veiculando":"Pausado");
                 produtoVH.txt_status.setTextColor(status.equals("analisar") ?context.getResources().getColor(R.color.placeholder_grey):
-                        status.equals("veiculando")?context.getResources().getColor(R.color.primarygreen):context.getResources().getColor(R.color.placeholder_grey));
-              //  produtoVH.txt_status.setTextColor(context.getResources().getColor(R.color.white));
-                ParseFile parseFile = produto.getParseFile("avatar");
-                if(parseFile != null){
-                    String url  =parseFile.getUrl();
-                  //  Glide.with(context).load(url).apply(new RequestOptions().override(72,72).centerCrop()).into(produtoVH.imgProduto);
-                    //Glide.with(context).load(url).apply(new RequestOptions().override(72,72).centerCrop()).into(produtoVH.imgProduto);
+                        status.equals("veiculando")?context.getResources().getColor(R.color.primarygreen):context.getResources().getColor(R.color.placeholder_grey));*/
 
-                     Picasso.get().load(url).resize(72,72).placeholder(R.color.placeholder_grey)
-                           .into(produtoVH.imgProduto);
-                    //    Glide.with(context).load(caminhoImagem).into(produtoVH.imgProduto);
-                    if(url != null || !url.isEmpty()){
-                        //   Picasso.with(context).load(url).resize(72,72)
-                        //          .placeholder(R.drawable.custom_placeholder).into((produtoVH.imgProduto));
-                    }else{
-                        //   Picasso.with(produtoVH.imgProduto.getContext()).load(R.drawable.ic_img).resize(40,40).placeholder(R.drawable.ic_camera).into(produtoVH.imgProduto);
+                String status = produto.getString("status");
+
+                if ("analisar".equals(status)) {
+
+                    produtoVH.txt_status.setText("Em análise");
+                    produtoVH.txt_status.setTextColor(
+                            context.getResources().getColor(
+                                    R.color.placeholder_grey));
+
+                } else if ("veiculando".equals(status)) {
+
+                    produtoVH.txt_status.setText("Veiculando");
+                    produtoVH.txt_status.setTextColor(
+                            context.getResources().getColor(
+                                    R.color.primarygreen));
+
+                } else if ("expirado".equals(status)) {
+
+                    produtoVH.txt_status.setText("Expirado");
+                    produtoVH.txt_status.setTextColor(
+                            context.getResources().getColor(
+                                    android.R.color.holo_red_dark));
+
+                } else {
+
+                    produtoVH.txt_status.setText("Pausado");
+                    produtoVH.txt_status.setTextColor(
+                            context.getResources().getColor(
+                                    R.color.placeholder_grey));
+                }
+                ParseFile parseFile = produto.getParseFile("avatar");
+
+                if (parseFile != null) {
+
+                    String url = parseFile.getUrl();
+
+                    if (url != null && !url.trim().isEmpty()) {
+
+                        Picasso.get()
+                                .load(url)
+                                .resize(72,72)
+                                .centerCrop()
+                                .placeholder(R.color.placeholder_grey)
+                                .into(produtoVH.imgProduto);
                     }
                 }
 
@@ -123,14 +152,14 @@ public class MeuAnuncRecyclerAdapter extends  RecyclerView.Adapter<RecyclerView.
                         i.putExtra("titulo", produto.getString("titulo"));
                         i.putExtra("descricao", produto.getString("descricao"));
                         i.putExtra("status", produto.getString("status"));
-                        i.putExtra("visualizacao", produto.getInt("visualizacao")
-                        );
+                        i.putExtra("visualizacao", produto.getInt("visualizacao"));
+                        Date dataExpiracao = produto.getDate("dataExpiracao");
+                        if(dataExpiracao != null){
+                            i.putExtra("dataExpiracao", dataExpiracao.getTime());}
                         if(produto.getCreatedAt() != null){
-                            i.putExtra(
-                                    "createdAt",
-                                    produto.getCreatedAt().getTime()
-                            );
+                            i.putExtra("createdAt", produto.getCreatedAt().getTime());
                         }
+
                         NumberFormat format=NumberFormat.getCurrencyInstance(new Locale("pt","BR"));
                         double  preco = produto.getDouble("preco");
                         i.putExtra("preco", format.format(preco/100));
@@ -138,16 +167,8 @@ public class MeuAnuncRecyclerAdapter extends  RecyclerView.Adapter<RecyclerView.
 
                         i.putExtra("idProdutoImagem", idProduto);
                       /*  i.putExtra("idAnuncio",  listaProdutos.get(position).getString("anuncio"));*/
-                        ParseObject anuncio =
-                                listaProdutos
-                                        .get(position)
-                                        .getParseObject("anuncio");
-                        if(anuncio != null){
-                            i.putExtra(
-                                    "idAnuncio",
-                                    anuncio.getObjectId()
-                            );
-                        }
+                        ParseObject anuncio = listaProdutos.get(position).getParseObject("anuncio");
+                        if(anuncio != null){i.putExtra("idAnuncio", anuncio.getObjectId());}
                         ParseFile fileImg1 = listaProdutos.get(position).getParseFile("img1");
                         if(fileImg1 != null){
                             String img1 = fileImg1.getUrl();

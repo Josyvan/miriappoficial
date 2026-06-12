@@ -165,13 +165,16 @@ public class FragmentAnunciar extends Fragment {
     }
 
     public boolean validarCampoCategora(){
-        if(categoria_selecionada.equals("Selecione a  categoria..")){
+        if(categoria_selecionada == null
+                || categoria_selecionada.isEmpty()
+                || categoria_selecionada.equals("Selecione a  categoria..")){
+
             Toast.makeText(getContext(), "Por Favor Selecione a Categoria", Toast.LENGTH_SHORT).show();
             return false;
-        }else{
-            return true;
         }
+        return true;
     }
+
 
     private void selcionaCategoriaSpinner() {
 
@@ -320,9 +323,8 @@ public class FragmentAnunciar extends Fragment {
                 messagemInserirAnuncio.setAnuncios_restantes(quantos_anuncios);
                 int anunciosHoje = pegar_quanto_anuncio_hoje();
 
-                if((!MONETIZACAO_ATIVA && anunciosHoje < 5)
-                        || (MONETIZACAO_ATIVA && quantos_anuncios < 3)
-                        && temEndereco){
+                if( (!MONETIZACAO_ATIVA && anunciosHoje < 5 && temEndereco)
+                        || (MONETIZACAO_ATIVA && quantos_anuncios < 3 && temEndereco) ){
                     String idAnuncio = inserirAnucio(true);
                     messagemInserirAnuncio.setIdAnuncio(idAnuncio);
                     messagemInserirAnuncio.setAnuncios_restantes(quantos_anuncios);
@@ -444,8 +446,10 @@ public class FragmentAnunciar extends Fragment {
 
         spnCategoria.setSelection(0);
 
+        // ✅ Resetar para vazio — a validação cuidará do resto
         categoria_selecionada = "";
     }
+
 
     private  class TarefaAtualizarSaldo extends AsyncTask<Date, Void, Void> {
 

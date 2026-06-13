@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Com foco → cor primária -->
+    <item
+        android:color="@color/verde_primario"
+        android:state_focused="true"/>
+
+    <!-- Padrão (sem foco) -->
+    <item
+        android:color="@color/cinza_borda"/>
+
+</selector>

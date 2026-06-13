@@ -4,207 +4,185 @@ import android.app.ProgressDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
-
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.EditText;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.miriapp.oficial.MainActivity;
 import com.miriapp.oficial.R;
-import com.parse.LogInCallback;
-import com.parse.ParseException;
+
 import com.parse.ParseUser;
+import com.parse.ParseException;
 
 public class LoginActivity extends AppCompatActivity implements View.OnTouchListener {
 
-    private TextView txtActioCadastrarUsuario, txtActionRecupearSenha;
-    EditText edtLogin , edtSenha;
-    String userName, pasaword;
-    private ProgressDialog progressDialog;
-    private MaterialButton btnLogar;
-    TextInputLayout lytTxtLoginEmail, lytTxtLoginSenha;
+    // ── Views ──────────────────────────────────────────────
+    private TextInputLayout   lytEmail, lytSenha;
+    private TextInputEditText edtEmail, edtSenha;
 
+    private MaterialButton btnEntrar;
+    private MaterialButton btnGoogle;   // login social (futuro)
+
+    private TextView txtEsqueci, txtCadastrar;
+
+    private ProgressDialog progressDialog;
+
+    // ──────────────────────────────────────────────────────
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
-        Toolbar toolbar = findViewById(R.id.toolbar_login);
-        setSupportActionBar(toolbar);
-        getSupportActionBar().setTitle("Faça seu login");
-        btnLogar = findViewById(R.id.btnLogar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        toolbar.setNavigationIcon(R.drawable.ic_arrow_back_black_24dp);
-        // toolbar.setNavigationIcon(R.drawable.ic_code_holo_dark);
-      //  loginListener  = (LoginListener) getApplication();
-        toolbar.setNavigationOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                finish();
-            }
-        });
 
-
-
-
-        /**
-         * Verrifiva se o usuario ja estar logado , se tiver ele passa direto!!
-         */
-        if(ParseUser.getCurrentUser() != null){
-            irDashbboard();
+        // Se já está logado, vai direto para o Main
+        if (ParseUser.getCurrentUser() != null) {
+            irParaMain();
+            return;
         }
-        /**
-         * pega as  views  pelo os id
-         */
-        edtLogin =  findViewById(R.id.txtLoginEmail);
-        edtSenha =  findViewById(R.id.txtLoginSenha);
-        userName = edtLogin.getText().toString();
-        pasaword = edtSenha.getText().toString().trim();
 
-        lytTxtLoginSenha = findViewById(R.id.lytTxtLoginSenha);
-        lytTxtLoginEmail = findViewById(R.id.lytTxtLoginEmail);
+        bindViews();
+        configurarListeners();
+    }
 
-        edtLogin.setOnTouchListener(this);
+    // ── Bind ───────────────────────────────────────────────
+    private void bindViews() {
+        lytEmail    = findViewById(R.id.lyt_email);
+        lytSenha    = findViewById(R.id.lyt_senha);
+        edtEmail    = findViewById(R.id.edt_email);
+        edtSenha    = findViewById(R.id.edt_senha);
+        btnEntrar   = findViewById(R.id.btn_entrar);
+        btnGoogle   = findViewById(R.id.btn_google);
+        txtEsqueci  = findViewById(R.id.txt_esqueci_senha);
+        txtCadastrar = findViewById(R.id.txt_cadastrar);
+
+        // limpa erro ao tocar
+        edtEmail.setOnTouchListener(this);
         edtSenha.setOnTouchListener(this);
+    }
 
-        txtActioCadastrarUsuario= findViewById(R.id.textViewNaoTemConta);
-        txtActionRecupearSenha= findViewById(R.id.textViewEsqueciSenha);
+    // ── Listeners ──────────────────────────────────────────
+    private void configurarListeners() {
 
-        txtActioCadastrarUsuario.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-              /**
-                Bundle bundle  = ActivityOptionsCompat.makeSceneTransitionAnimation(LoginActivity.this).toBundle();
-                Intent intent = new Intent(LoginActivity.this, CadastroUsuarioActivity.class);
-                if (Build.VERSION.SDK_INT < 23) {
-                    startActivity(intent);
-                    finish();
-                }else {
-                    startActivity(intent, bundle);
-                    finish();
-                }
-               */
-                Intent intent = new Intent(LoginActivity.this, CadastroUsuarioActivity.class);
-                startActivity(intent);
-                finish();
-            }
-        });
-        txtActionRecupearSenha.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent i = new Intent(LoginActivity.this, EsqueciMinhaSenhaActivity.class);
-                startActivity(i);
-                finish();
-            }
+        btnEntrar.setOnClickListener(v -> efetuarLogin());
+
+        txtEsqueci.setOnClickListener(v -> {
+            startActivity(new Intent(this, EsqueciMinhaSenhaActivity.class));
         });
 
-        btnLogar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                //btnLogar.setEnabled(false);
-                efetuarLogin();
-
-            }
+        txtCadastrar.setOnClickListener(v -> {
+            startActivity(new Intent(this, CadastroUsuarioActivity.class));
+            finish();
         });
+
+        // ── Social login (placeholders) ─────────────────────
+        btnGoogle.setOnClickListener(v ->
+                mostrarInfo("Login com Google em breve!"));
 
     }
-    /**
-     * Efetua o login
-     */
-    private void efetuarLogin(){
-      if(!isEmpty()){
-          return;
-      }
-          progressDialog = new ProgressDialog(LoginActivity.this);
-          progressDialog.setMessage("Aguarde");
-          progressDialog.show();
-          ParseUser.logInInBackground(edtLogin.getText().toString().trim(),edtSenha.getText().toString().trim(), new LogInCallback() {
-              @Override
-              public void done(ParseUser user, ParseException e) {
-                  if(e == null){
-                      if(user.getBoolean("emailVerified")){
-                          // Toast.makeText(LoginActivity.this, "Login efetuado  com Sucesso",Toast.LENGTH_SHORT).show();
-                          btnLogar.setEnabled(false);
-                         irDashbboard();
 
+    // ── Login ──────────────────────────────────────────────
+    private void efetuarLogin() {
+        if (!validarCampos()) return;
 
-                      }else{
-                          new AlertDialog.Builder(LoginActivity.this).setMessage("Você precisa confirmar seu email!Por favor, acesse a caixa de entrada ou spam da sua conta de email  ")
-                                  .setPositiveButton("ok", new DialogInterface.OnClickListener() {
-                                      @Override
-                                      public void onClick(DialogInterface dialog, int which) {
-                                         // finish();
-                                      }
-                                  }).show();
-                          if(ParseUser.getCurrentUser() != null){
-                              ParseUser.logOut();
-                          }
-                      }
+        String email = edtEmail.getText().toString().trim();
+        String senha = edtSenha.getText().toString().trim();
 
-                  }
-                  else{
-                      if( ParseUser.getCurrentUser() != null){
-                          ParseUser.logOut();
-                      }
-                      btnLogar.setEnabled(true);
-                      new AlertDialog.Builder(LoginActivity.this).setMessage("Falha ao efetuar o login "+e.getMessage())
-                              .setPositiveButton("ok",null).show();
+        progressDialog = new ProgressDialog(this);
+        progressDialog.setMessage("Aguarde…");
+        progressDialog.setCancelable(false);
+        progressDialog.show();
 
-                  }
-                  if(progressDialog != null &&
-                          progressDialog.isShowing()){
+        ParseUser.logInInBackground(email, senha, (user, e) -> {
+            dispensarProgress();
 
-                      progressDialog.dismiss();
-                  }
-              }
-          });
-      }
+            if (e == null) {
+                // Login OK — verifica e-mail confirmado
+                if (user.getBoolean("emailVerified")) {
+                    btnEntrar.setEnabled(false);
+                    irParaMain();
+                } else {
+                    fazerLogout();
+                    new MaterialAlertDialogBuilder(this)
+                            .setTitle("E-mail não confirmado")
+                            .setMessage("Confirme seu e-mail na caixa de entrada ou spam antes de continuar.")
+                            .setPositiveButton("OK", null)
+                            .show();
+                }
+            } else {
+                fazerLogout();
+                btnEntrar.setEnabled(true);
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle("Falha no login")
+                        .setMessage(mensagemErro(e))
+                        .setPositiveButton("OK", null)
+                        .show();
+            }
+        });
+    }
 
+    // ── Validação ──────────────────────────────────────────
+    private boolean validarCampos() {
+        boolean ok = true;
 
+        if (edtEmail.getText().toString().trim().isEmpty()) {
+            lytEmail.setError("Preencha seu e-mail ou telefone");
+            ok = false;
+        }
+        if (edtSenha.getText().toString().trim().isEmpty()) {
+            lytSenha.setError("Preencha sua senha");
+            ok = false;
+        }
+        return ok;
+    }
 
-
-    private void irDashbboard() {
-
-        Intent intent =
-                new Intent(LoginActivity.this,
-                        MainActivity.class);
-
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
-
+    // ── Helpers ────────────────────────────────────────────
+    private void irParaMain() {
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP
+                | Intent.FLAG_ACTIVITY_NEW_TASK
+                | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
-
         finish();
     }
 
-    public boolean isEmpty(){
-        if(edtLogin.getText().toString().isEmpty()){
-            lytTxtLoginEmail.setError("Ops! você não preencheu esse campo");
-            return false;
-        }
-        if(edtSenha.getText().toString().isEmpty()){
-            lytTxtLoginSenha.setError("Ops! você não precisa colocar a senha");
-            return false;
-        }
-        return true;
+    private void fazerLogout() {
+        if (ParseUser.getCurrentUser() != null) ParseUser.logOut();
     }
 
+    private void dispensarProgress() {
+        if (progressDialog != null && progressDialog.isShowing())
+            progressDialog.dismiss();
+    }
+
+    private void mostrarInfo(String msg) {
+        new MaterialAlertDialogBuilder(this)
+                .setMessage(msg)
+                .setPositiveButton("OK", null)
+                .show();
+    }
+
+    /** Traduz os códigos de erro mais comuns do Parse */
+    private String mensagemErro(ParseException e) {
+        switch (e.getCode()) {
+            case ParseException.OBJECT_NOT_FOUND:
+                return "E-mail ou senha incorretos. Verifique e tente novamente.";
+            case ParseException.CONNECTION_FAILED:
+                return "Sem conexão com a internet. Verifique sua rede.";
+            default:
+                return "Erro inesperado: " + e.getMessage();
+        }
+    }
+
+    // ── OnTouchListener — limpa erros ao digitar ───────────
     @Override
     public boolean onTouch(View v, MotionEvent event) {
-        int id = v.getId();
-        if(id == R.id.txtLoginEmail){
-            lytTxtLoginEmail.setErrorEnabled(false);
-        }
-        if(id ==R.id.txtLoginSenha){
-            lytTxtLoginSenha.setErrorEnabled(false);
-        }
+        if (v.getId() == R.id.edt_email) lytEmail.setErrorEnabled(false);
+        if (v.getId() == R.id.edt_senha) lytSenha.setErrorEnabled(false);
         return false;
     }
 }

@@ -34,6 +34,15 @@
     <color name="textColorPrimary">#212121</color>
     <color name="textColorSecondary">#757575</color>
     <color name="background_grey">#F5F5F5</color>
+    <color name="verde_primario">#1A7A3C</color>
+    <color name="verde_escuro">#145E2E</color>
+    <color name="verde_claro">#E8F5E9</color>
+    <color name="branco">#FFFFFF</color>
+    <color name="cinza_texto">#757575</color>
+    <color name="cinza_fundo">#F5F5F5</color>
+    <color name="cinza_borda">#E0E0E0</color>
+    <color name="preto_texto">#212121</color>
+    <color name="laranja_destaque">#FF6B35</color>
   <!--  <color name="placeholder_grey">#BDBDBD</color>-->
 
 

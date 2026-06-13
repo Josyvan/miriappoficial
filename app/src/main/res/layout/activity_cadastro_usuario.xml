@@ -4,181 +4,278 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
+    android:background="@color/white"
     tools:context=".activities.CadastroUsuarioActivity">
-    <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/ly_barr"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-        <include layout="@layout/toolbar"
-            android:id="@+id/toolbar_cadastro_usuario"/>
-    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- ProgressBar centralizado -->
     <ProgressBar
         android:id="@+id/progress_cadastro"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
-        android:visibility="gone"/>
+        android:indeterminateTint="@color/colorPrimary"
+        android:visibility="gone"
+        android:elevation="10dp" />
 
     <androidx.core.widget.NestedScrollView
-        android:layout_below="@+id/ly_barr"
+        android:id="@+id/nestedScroll"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:id="@+id/id_container_cadastro"
-                android:padding="@dimen/fab_margin"
-                android:orientation="vertical"
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/id_container_cadastro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingTop="40dp"
+            android:paddingBottom="32dp">
+
+            <!-- Título -->
+            <androidx.appcompat.widget.AppCompatTextView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:text="Criar conta"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#1A1A1A"
+                android:layout_marginBottom="4dp" />
 
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Miriapp.TextInputLayout"
-                    android:id="@+id/lytTxtNome"
+            <!-- Subtítulo -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="É rápido e fácil"
+                android:textSize="14sp"
+                android:textColor="#888888"
+                android:layout_marginBottom="28dp" />
+
+            <!-- Nome completo -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/lytTxtNome"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxStrokeColor="@color/colorPrimary"
+                app:hintTextColor="@color/colorPrimary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtNome"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="15dp">
+                    android:inputType="textPersonName|textCapWords"
+                    android:maxLines="1"
+                    android:hint="Digite seu nome" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- CPF -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/lytTxtCpf"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxStrokeColor="@color/colorPrimary"
+                app:hintTextColor="@color/colorPrimary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtCpf"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:maxLines="1"
+                    android:hint="CPF" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- E-mail -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/lytTxtEmail"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxStrokeColor="@color/colorPrimary"
+                app:hintTextColor="@color/colorPrimary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1"
+                    android:hint="Digite seu e-mail" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Confirmar e-mail -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/lytConfirmaEmail"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxStrokeColor="@color/colorPrimary"
+                app:hintTextColor="@color/colorPrimary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtConfirmaEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1"
+                    android:hint="Confirme seu e-mail" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Telefone -->
+           <!-- <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/lytTxtTelefone"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxStrokeColor="@color/colorPrimary"
+                app:hintTextColor="@color/colorPrimary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtTelefone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="phone"
+                    android:maxLines="1"
+                    android:hint="(19) 99999-9999" />
+
+            </com.google.android.material.textfield.TextInputLayout>-->
+
+            <!-- Senha + Confirmar Senha lado a lado -->
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="28dp">
+
+                <!-- Senha -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/lytTxtSenha"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    app:endIconMode="password_toggle"
+                    app:counterEnabled="true"
+                    app:counterMaxLength="8"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxStrokeColor="@color/colorPrimary"
+                    app:hintTextColor="@color/colorPrimary">
+
                     <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/txtSenha"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:id="@+id/txtNome"
-                        android:inputType="text"
-                        android:padding="16dp"
-                        android:hint="@string/txt_nome"/>
+                        android:inputType="numberPassword"
+                        android:maxLines="1"
+                        android:maxLength="8"
+                        android:hint="Crie uma senha" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Confirmar Senha -->
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Miriapp.TextInputLayout"
-                    android:layout_width="match_parent"
+                    android:id="@+id/lytTxtConfirmaSenha"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:id="@+id/lytTxtCpf">
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    app:endIconMode="password_toggle"
+                    app:counterEnabled="true"
+                    app:counterMaxLength="8"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxStrokeColor="@color/colorPrimary"
+                    app:hintTextColor="@color/colorPrimary">
 
                     <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/txtConfirmaSenha"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:id="@+id/txtCpf"
-                        android:singleLine="true"
-                        android:inputType="number"
-                        android:hint="@string/txt_cpf"/>
+                        android:inputType="numberPassword"
+                        android:maxLines="1"
+                        android:maxLength="8"
+                        android:hint="Confirme a senha" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Miriapp.TextInputLayout"
-                    android:layout_width="match_parent"
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <!-- Botão Criar Conta -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCadastrar"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Criar conta"
+                android:textSize="16sp"
+                android:textColor="@color/white"
+                android:textAllCaps="false"
+                app:backgroundTint="@color/colorPrimary"
+                app:cornerRadius="12dp"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Já tem uma conta? Entrar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:id="@+id/lytTxtEmail">
+                    android:text="Já tem uma conta? "
+                    android:textSize="14sp"
+                    android:textColor="#666666" />
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:id="@+id/txtEmail"
-                        android:singleLine="true"
-                        android:inputType="textEmailAddress"
-                        android:padding="16dp"
-                        android:hint="@string/txt_email"/>
-
-                </com.google.android.material.textfield.TextInputLayout>
-
-
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Miriapp.TextInputLayout"
-                    android:layout_width="match_parent"
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/txtActionLogin"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:id="@+id/lytConfirmaEmail">
+                    android:text="Entrar"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/colorPrimary" />
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:id="@+id/txtConfirmaEmail"
-                        android:singleLine="true"
-                        android:inputType="textEmailAddress"
-                        android:padding="16dp"
-                        android:hint="@string/txtconfirma_email"/>
-
-                </com.google.android.material.textfield.TextInputLayout>
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:orientation="horizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-                    <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.Miriapp.TextInputLayout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:id="@+id/lytTxtSenha"
-                        android:layout_weight=".5"
-                        app:passwordToggleEnabled="true"
-                        app:counterEnabled="true"
-                        app:counterMaxLength="8">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/txtSenha"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:singleLine="true"
-                            android:padding="16dp"
-                            android:inputType="numberPassword"
-                            android:maxLength="8"
-                            android:layout_marginRight="2dp"
-                            android:hint="@string/txt_senha"/>
-
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.Miriapp.TextInputLayout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:id="@+id/lytTxtConfirmaSenha"
-                        android:layout_weight=".5"
-                        app:passwordToggleEnabled="true"
-                        app:counterEnabled="true"
-                        app:counterMaxLength="8">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:id="@+id/txtConfirmaSenha"
-                            android:singleLine="true"
-                            android:inputType="numberPassword"
-                            android:layout_marginLeft="2dp"
-                            android:textAllCaps="true"
-                            android:maxLength="8"
-                            android:hint="@string/txt_confirma_senha"/>
-
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                </androidx.appcompat.widget.LinearLayoutCompat>
-
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:layout_marginTop="15dp"
-                    android:orientation="horizontal"
-                    android:layout_width="match_parent"
-                    android:gravity="center_vertical|center_horizontal"
-                    android:layout_height="wrap_content">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:id="@+id/txtActionLogin"
-                        android:text="@string/tenho_conta"
-                        android:textSize="15sp"
-                        android:gravity="center_horizontal|center_vertical"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:textColor="@color/colorPrimary" />
-
-                    <androidx.appcompat.widget.AppCompatButton
-                        style="@style/Widget.Miriapp.Button"
-                        android:id="@+id/btnCadastrar"
-                        android:text="@string/txt_btn_cadastrar"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/material_dynamic_primary30"
-                        android:gravity="center"
-                        android:layout_weight="1"
-                        android:textAllCaps="true" />
-
-                </androidx.appcompat.widget.LinearLayoutCompat>
+            </LinearLayout>
 
         </androidx.appcompat.widget.LinearLayoutCompat>
 

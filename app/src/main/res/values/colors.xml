@@ -30,4 +30,11 @@
     <color name="placeholder_grey_20">#33AAADC4</color>
 
     <color name="search_layover_bg">#50000000</color>
+    <color name="divider_color">#E0E0E0</color>
+    <color name="textColorPrimary">#212121</color>
+    <color name="textColorSecondary">#757575</color>
+    <color name="background_grey">#F5F5F5</color>
+  <!--  <color name="placeholder_grey">#BDBDBD</color>-->
+
+
 </resources>

@@ -1,15 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_height="match_parent"
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    android:layout_height="match_parent">
+
     <androidx.appcompat.widget.LinearLayoutCompat
+        android:orientation="vertical"
         android:padding="@dimen/fab_margin"
         android:layout_marginBottom="@android:dimen/app_icon_size"
-        android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <!-- ✅ TOGGLE PRODUTO / SERVIÇO -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:strokeColor="@color/primaryLightColor"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <!-- Ícone + Título -->
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:text="📣"
+                        android:textSize="26sp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_marginStart="10dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="O que você vai anunciar? "
+                            android:textColor="@color/primaryLightColor"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="#E0E0E0"/>
+
+                <!-- Radio Buttons -->
+                <RadioGroup
+                    android:id="@+id/rgTipoAnuncio"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rbProduto"
+                        android:text="🛒  Produto"
+                        android:checked="true"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:paddingStart="8dp"
+                        android:layout_weight="1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"/>
+
+                    <com.google.android.material.radiobutton.MaterialRadioButton
+                        android:id="@+id/rbServico"
+                        android:text="🔧  Serviço"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:paddingStart="8dp"
+                        android:layout_weight="1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"/>
+
+                </RadioGroup>
+
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- TÍTULO -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Miriapp.TextInputLayout"
             android:id="@+id/lytTxtTitulo"
@@ -18,7 +110,6 @@
             android:layout_marginTop="15dp"
             app:counterEnabled="true"
             app:counterMaxLength="60">
-
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/txtTitulo"
                 android:layout_width="match_parent"
@@ -27,9 +118,9 @@
                 android:padding="16dp"
                 android:maxLength="60"
                 android:hint="@string/txt_titulo"/>
-
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- DESCRIÇÃO -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Miriapp.TextInputLayout"
             android:id="@+id/lytTxtDescricao"
@@ -37,7 +128,6 @@
             android:layout_height="wrap_content"
             app:counterEnabled="true"
             app:counterMaxLength="250">
-
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/txtDescricao"
                 android:layout_width="match_parent"
@@ -46,55 +136,102 @@
                 android:padding="16dp"
                 android:maxLength="250"
                 android:hint="@string/txt_descricao"/>
-
         </com.google.android.material.textfield.TextInputLayout>
-        <androidx.appcompat.widget.LinearLayoutCompat
+
+        <!-- PREÇO -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Miriapp.TextInputLayout"
+            android:id="@+id/lytTxtPreco"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:counterEnabled="true"
+            app:counterMaxLength="14">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/txtPreco"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:padding="16dp"
+                android:maxLength="14"
+                android:hint="@string/txt_preco"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- CAMPOS EXCLUSIVOS DE SERVIÇO -->
+        <LinearLayout
+            android:id="@+id/layoutCamposServico"
             android:orientation="vertical"
+            android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <!--    style="@style/Widget.Miriapp.TextInputLayout" -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:id="@+id/lytModalidade"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Modalidade de atendimento">
+                <AutoCompleteTextView
+                    android:id="@+id/actvModalidade"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:focusable="false"
+                    android:inputType="none"/>
+            </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.Miriapp.TextInputLayout"
-                android:id="@+id/lytTxtPreco"
+                android:id="@+id/lytTempoEstimado"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/md_black_1000"
-                app:counterEnabled="true"
-                app:counterMaxLength="14"
-                android:layout_weight="1"
-                android:layout_marginTop="12dp">
-
+                android:layout_marginTop="12dp"
+                android:hint="Tempo estimado (ex: 2 horas, 1 dia)">
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/txtPreco"
+                    android:id="@+id/txtTempoEstimado"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="number"
                     android:padding="16dp"
-                    android:maxLength="14"
-                    android:hint="@string/txt_preco"/>
-
+                    android:inputType="text"/>
             </com.google.android.material.textfield.TextInputLayout>
-            <Spinner
-                android:layout_marginTop="10dp"
-                android:id="@+id/spnCategoria"
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Miriapp.TextInputLayout"
+                android:id="@+id/lytDisponibilidade"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Disponibilidade (ex: Seg a Sex, 8h–18h)">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/txtDisponibilidade"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:inputType="text"/>
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnInserirAnuncio"
-                android:layout_marginBottom="20dp"
-                android:layout_width="200dp"
-                android:layout_height="60dp"
-                android:layout_gravity="center"
-                android:textColor="@color/white"
-                android:backgroundTint="@color/primaryLightColor"
-                android:text="Proxima"/>
+        </LinearLayout>
 
-        </androidx.appcompat.widget.LinearLayoutCompat>
+        <!-- CATEGORIA -->
+        <Spinner
+            android:layout_marginTop="10dp"
+            android:id="@+id/spnCategoria"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
 
-        </androidx.appcompat.widget.LinearLayoutCompat>
+        <!-- BOTÃO -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnInserirAnuncio"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp"
+            android:layout_width="200dp"
+            android:layout_height="60dp"
+            android:layout_gravity="center"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/primaryLightColor"
+            android:text="Próximo"/>
 
+    </androidx.appcompat.widget.LinearLayoutCompat>
 
 </androidx.core.widget.NestedScrollView>

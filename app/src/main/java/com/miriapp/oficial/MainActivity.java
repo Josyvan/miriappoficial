@@ -455,6 +455,10 @@ public class MainActivity extends AppCompatActivity implements CustomListener.on
                     }
                 });
                 break;
+            case (int) ID_INSERIR_ANUNCIO:       // ← aqui
+                drawer.closeDrawer();
+                viewPager.setCurrentItem(2);     // ← aba Anunciar é a posição 2
+                break;
 
             case (int) ID_MEU_ANUNCIO:
 

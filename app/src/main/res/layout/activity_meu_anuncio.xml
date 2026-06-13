@@ -1,44 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context="com.miriapp.oficial.activities.MeuAnuncioActivity">
+
+    <!-- ── AppBar + Toolbar + TabLayout ────────────── -->
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarMeuAnuncio"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fitsSystemWindows="true">
-        <include layout="@layout/toolbar"
-            android:id="@+id/toolbarAnuncio"/>
+
+        <include
+            layout="@layout/toolbar"
+            android:id="@+id/toolbarAnuncio" />
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabLayoutMeuAnuncio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:tabMode="fixed"
+            app:tabGravity="fill"
+            app:tabSelectedTextColor="@color/primaryDarkColor"
+            app:tabIndicatorColor="@color/primaryDarkColor" />
+
     </com.google.android.material.appbar.AppBarLayout>
 
-    <RelativeLayout
-        android:layout_gravity="center"
-        android:id="@+id/rl_sem_anuncio"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/msg_vc_nao_tem_anuncio"/>
-    </RelativeLayout>
-    <ProgressBar
-        android:id="@+id/main_progress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"/>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:layout_marginTop="?attr/actionBarSize"
-        android:id="@+id/rv_meu_anuncio"
+    <!-- ── Conteúdo principal ───────────────────────── -->
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fadeScrollbars="true"
-        android:scrollbars="vertical">
-    </androidx.recyclerview.widget.RecyclerView>
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
-    <include layout="@layout/error_layout"/>
+            <!-- RecyclerView -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_meu_anuncio"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fadeScrollbars="true"
+                android:scrollbars="vertical" />
 
-</FrameLayout>
+            <!-- Tela vazia -->
+            <RelativeLayout
+                android:id="@+id/rl_sem_anuncio"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:text="@string/msg_vc_nao_tem_anuncio"
+                    android:textSize="16sp"
+                    android:textColor="#888888" />
+            </RelativeLayout>
+
+            <!-- ProgressBar -->
+            <ProgressBar
+                android:id="@+id/main_progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="visible" />
+
+        </FrameLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Error layout (fora do scroll, sobrepõe tudo) -->
+    <include layout="@layout/error_layout" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

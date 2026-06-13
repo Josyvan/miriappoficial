@@ -3,7 +3,6 @@ package com.miriapp.oficial.adapter;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,6 +20,7 @@ import com.bumptech.glide.Glide;
 import com.google.android.material.card.MaterialCardView;
 import com.miriapp.oficial.R;
 import com.miriapp.oficial.activities.MeuDetalheAnuncioActivity;
+import com.miriapp.oficial.activities.MeuDetalheServicoActivity;
 import com.miriapp.oficial.util.PaginationAdapterCallback;
 import com.parse.ParseFile;
 import com.parse.ParseObject;
@@ -33,198 +33,179 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
+public class MeuAnuncRecyclerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> implements Serializable {
 
-/**
- * Created by josivan-nt on 03/01/2018.
- */
-public class MeuAnuncRecyclerAdapter extends  RecyclerView.Adapter<RecyclerView.ViewHolder> implements Serializable {
-
-    private static final int ITEM = 0;
+    private static final int ITEM    = 0;
     private static final int LOADING = 1;
-    private final List<ParseObject> listaProdutos;
-    private PaginationAdapterCallback mCallback;
-    private String errorMsg;
-    private boolean retryPageLoad_tent = false;
-    private boolean isLoadingAdded = false;
-    private Context context;
 
+    private final List<ParseObject> listaProdutos;
+    private final PaginationAdapterCallback mCallback;
+    private String  errorMsg;
+    private boolean retryPageLoad_tent = false;
+    private boolean isLoadingAdded     = false;
+    private final Context context;
 
     public MeuAnuncRecyclerAdapter(Context context, AppCompatActivity compatActivity) {
-        this.context = context;
-        this.mCallback = (PaginationAdapterCallback) compatActivity;
+        this.context      = context;
+        this.mCallback    = (PaginationAdapterCallback) compatActivity;
         this.listaProdutos = new ArrayList<>();
     }
 
+    // ─── showRetry ───────────────────────────────────
     public void showRetry(boolean show, @Nullable String errorMsg) {
         retryPageLoad_tent = show;
         notifyItemChanged(listaProdutos.size() - 1);
         if (errorMsg != null) this.errorMsg = errorMsg;
     }
 
+    // ─── onCreateViewHolder ──────────────────────────
     @Override
-    public RecyclerView.ViewHolder onCreateViewHolder(final ViewGroup parent, int viewType) {
-        RecyclerView.ViewHolder viewHolder = null;
+    public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         LayoutInflater inflater = LayoutInflater.from(parent.getContext());
-        switch (viewType) {
-            case ITEM:
-                View v = inflater.inflate(R.layout.linha_produto_meu_anuncio, parent, false);
-                viewHolder = new MeuAnuncioViewHolder(v);
-                break;
-            case LOADING:
-                View v2 = inflater.inflate(R.layout.my_item_progreess, parent, false);
-                viewHolder = new LoadingVH(v2);
-                break;
+        if (viewType == ITEM) {
+            View v = inflater.inflate(R.layout.linha_produto_meu_anuncio, parent, false);
+            return new MeuAnuncioViewHolder(v);
+        } else {
+            View v = inflater.inflate(R.layout.my_item_progreess, parent, false);
+            return new LoadingVH(v);
         }
-        return viewHolder;
     }
 
+    // ─── onBindViewHolder ────────────────────────────
     @Override
     public void onBindViewHolder(RecyclerView.ViewHolder holder, @SuppressLint("RecyclerView") int position) {
-     //   final ParseObject produto = listaProdutos.get(position);
-        switch (getItemViewType(position)){
+        switch (getItemViewType(position)) {
+
             case ITEM:
                 final ParseObject produto = listaProdutos.get(position);
                 MeuAnuncioViewHolder produtoVH = (MeuAnuncioViewHolder) holder;
+
                 Glide.with(context).clear(produtoVH.imgProduto);
-                produtoVH.txtTitulo.setText((produto.getString("titulo")));
+
+                // ── Textos básicos ────────────────────
+                produtoVH.txtTitulo.setText(produto.getString("titulo"));
                 produtoVH.txtDescricao.setText(produto.getString("descricao"));
-                NumberFormat format=NumberFormat.getCurrencyInstance(new Locale("pt","BR"));
-                double  preco = produto.getDouble("preco");
-                produtoVH.txtPreco.setText(format.format(preco/100));
-             /*   String status = produto.getString("status");
-                produtoVH.txt_status.setText(status.equals("analisar") ?"Em análise": status.equals("veiculando")?"Veiculando":"Pausado");
-                produtoVH.txt_status.setTextColor(status.equals("analisar") ?context.getResources().getColor(R.color.placeholder_grey):
-                        status.equals("veiculando")?context.getResources().getColor(R.color.primarygreen):context.getResources().getColor(R.color.placeholder_grey));*/
 
+                NumberFormat format = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
+                double preco = produto.getDouble("preco");
+                produtoVH.txtPreco.setText(format.format(preco / 100));
+
+                // ── Status ────────────────────────────
                 String status = produto.getString("status");
-
                 if ("analisar".equals(status)) {
-
                     produtoVH.txt_status.setText("Em análise");
                     produtoVH.txt_status.setTextColor(
-                            context.getResources().getColor(
-                                    R.color.placeholder_grey));
-
+                            context.getResources().getColor(R.color.placeholder_grey));
                 } else if ("veiculando".equals(status)) {
-
                     produtoVH.txt_status.setText("Veiculando");
                     produtoVH.txt_status.setTextColor(
-                            context.getResources().getColor(
-                                    R.color.primarygreen));
-
+                            context.getResources().getColor(R.color.primarygreen));
                 } else if ("expirado".equals(status)) {
-
                     produtoVH.txt_status.setText("Expirado");
                     produtoVH.txt_status.setTextColor(
-                            context.getResources().getColor(
-                                    android.R.color.holo_red_dark));
-
+                            context.getResources().getColor(android.R.color.holo_red_dark));
                 } else {
-
                     produtoVH.txt_status.setText("Pausado");
                     produtoVH.txt_status.setTextColor(
-                            context.getResources().getColor(
-                                    R.color.placeholder_grey));
+                            context.getResources().getColor(R.color.placeholder_grey));
                 }
-                ParseFile parseFile = produto.getParseFile("avatar");
 
-                if (parseFile != null) {
-
-                    String url = parseFile.getUrl();
-
+                // ── Avatar (thumbnail) ────────────────
+                ParseFile avatar = produto.getParseFile("avatar");
+                if (avatar != null) {
+                    String url = avatar.getUrl();
                     if (url != null && !url.trim().isEmpty()) {
-
                         Picasso.get()
                                 .load(url)
-                                .resize(72,72)
+                                .resize(72, 72)
                                 .centerCrop()
                                 .placeholder(R.color.placeholder_grey)
                                 .into(produtoVH.imgProduto);
                     }
                 }
 
-                produtoVH.card_view.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
+                // ── Click ─────────────────────────────
+                produtoVH.card_view.setOnClickListener(view -> {
 
-                        Intent i = new Intent(context, MeuDetalheAnuncioActivity.class);
-                        i.putExtra("produto", (produto.getObjectId()));
-                        i.putExtra("titulo", produto.getString("titulo"));
-                        i.putExtra("descricao", produto.getString("descricao"));
-                        i.putExtra("status", produto.getString("status"));
-                        i.putExtra("visualizacao", produto.getInt("visualizacao"));
-                        Date dataExpiracao = produto.getDate("dataExpiracao");
-                        if(dataExpiracao != null){
-                            i.putExtra("dataExpiracao", dataExpiracao.getTime());}
-                        if(produto.getCreatedAt() != null){
-                            i.putExtra("createdAt", produto.getCreatedAt().getTime());
-                        }
+                    ParseObject anuncio = produto.getParseObject("anuncio");
 
-                        NumberFormat format=NumberFormat.getCurrencyInstance(new Locale("pt","BR"));
-                        double  preco = produto.getDouble("preco");
-                        i.putExtra("preco", format.format(preco/100));
-                        String  idProduto = produto.getObjectId();
-
-                        i.putExtra("idProdutoImagem", idProduto);
-                      /*  i.putExtra("idAnuncio",  listaProdutos.get(position).getString("anuncio"));*/
-                        ParseObject anuncio = listaProdutos.get(position).getParseObject("anuncio");
-                        if(anuncio != null){i.putExtra("idAnuncio", anuncio.getObjectId());}
-                        ParseFile fileImg1 = listaProdutos.get(position).getParseFile("img1");
-                        if(fileImg1 != null){
-                            String img1 = fileImg1.getUrl();
-                            i.putExtra("img1", img1);
-                        }
-                        ParseFile fileImg2 = listaProdutos.get(position).getParseFile("img2");
-                        if(fileImg2 != null){
-                            String img2 = fileImg2.getUrl();
-                            i.putExtra("img2", img2);
-                        }
-
-                        ParseFile fileImg3 = listaProdutos.get(position).getParseFile("img3");
-                        if(fileImg3 != null){
-                            String img3 = fileImg3.getUrl();
-                            i.putExtra("img3", img3);
-                        }
-                      //  context.startActivity(i);
-                        ((AppCompatActivity) context)
-                                .startActivityForResult(i, 1001);
+                    String tipo = "produto";
+                    if (anuncio != null && anuncio.getString("tipo") != null) {
+                        tipo = anuncio.getString("tipo");
                     }
+
+                    Class<?> targetActivity = "servico".equals(tipo)
+                            ? MeuDetalheServicoActivity.class
+                            : MeuDetalheAnuncioActivity.class;
+
+                    Intent i = new Intent(context, targetActivity);
+
+                    // ── Dados básicos ─────────────────
+                    i.putExtra("titulo",    produto.getString("titulo"));
+                    i.putExtra("descricao", produto.getString("descricao"));
+                    i.putExtra("status",    produto.getString("status"));
+                    i.putExtra("tipo",      tipo);
+
+                    NumberFormat fmt = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
+                    double p = produto.getDouble("preco");
+                    i.putExtra("preco", fmt.format(p / 100));
+
+                    // ── Datas ─────────────────────────
+                    if (produto.getCreatedAt() != null)
+                        i.putExtra("createdAt", produto.getCreatedAt().getTime());
+
+                    Date dataExpiracao = produto.getDate("dataExpiracao");
+                    if (dataExpiracao != null)
+                        i.putExtra("dataExpiracao", dataExpiracao.getTime());
+
+                    // ── ID do anúncio ─────────────────
+                    if (anuncio != null)
+                        i.putExtra("idAnuncio", anuncio.getObjectId());
+
+                    // ✅ CORREÇÃO: "produto" é a chave lida por AMBAS as Activities
+                    i.putExtra("produto", produto.getObjectId());
+                    if (!"servico".equals(tipo)) {
+                        i.putExtra("idProdutoImagem", produto.getObjectId());
+                    }
+
+                    // ── Imagens ───────────────────────
+                    ParseFile f1 = produto.getParseFile("img1");
+                    if (f1 != null) i.putExtra("img1", f1.getUrl());
+                    ParseFile f2 = produto.getParseFile("img2");
+                    if (f2 != null) i.putExtra("img2", f2.getUrl());
+                    ParseFile f3 = produto.getParseFile("img3");
+                    if (f3 != null) i.putExtra("img3", f3.getUrl());
+
+                    ((AppCompatActivity) context).startActivityForResult(i, 1001);
                 });
-                 break;
+
+                break;
+
             case LOADING:
                 LoadingVH loadingVH = (LoadingVH) holder;
                 if (retryPageLoad_tent) {
                     loadingVH.mErrorLayout.setVisibility(View.VISIBLE);
                     loadingVH.mProgressBar.setVisibility(View.GONE);
-
                     loadingVH.mErrorTxt.setText(
-                            errorMsg != null ?
-                                    errorMsg :
-                                    context.getString(R.string.error_msg_unknown));
-
+                            errorMsg != null ? errorMsg : context.getString(R.string.error_msg_unknown));
                 } else {
                     loadingVH.mErrorLayout.setVisibility(View.GONE);
                     loadingVH.mProgressBar.setVisibility(View.VISIBLE);
                 }
                 break;
-
-
         }
-
     }
 
+    // ─── Helpers ─────────────────────────────────────
     @Override
     public int getItemCount() {
         return listaProdutos == null ? 0 : listaProdutos.size();
-
     }
 
     @Override
     public int getItemViewType(int position) {
-       // Log.i("MeuLoading",""+position);
         return (position == listaProdutos.size() - 1 && isLoadingAdded) ? LOADING : ITEM;
     }
-
 
     public void add(ParseObject produto) {
         listaProdutos.add(produto);
@@ -232,12 +213,8 @@ public class MeuAnuncRecyclerAdapter extends  RecyclerView.Adapter<RecyclerView.
     }
 
     public void addAll(List<ParseObject> parseList) {
-        if(parseList.size() ==1){
-            add(parseList.get(0));
-        }else {
-            for (ParseObject parseObject : parseList) {
-                add(parseObject);
-            }
+        for (ParseObject parseObject : parseList) {
+            add(parseObject);
         }
     }
 
@@ -249,9 +226,7 @@ public class MeuAnuncRecyclerAdapter extends  RecyclerView.Adapter<RecyclerView.
     public void removeLoadingFooter() {
         isLoadingAdded = false;
         int position = listaProdutos.size() - 1;
-        ParseObject item = getItem(position);
-
-        if (item != null) {
+        if (position >= 0) {
             listaProdutos.remove(position);
             notifyItemRemoved(position);
         }
@@ -261,20 +236,10 @@ public class MeuAnuncRecyclerAdapter extends  RecyclerView.Adapter<RecyclerView.
         return listaProdutos.get(position);
     }
 
-    /*public void clear() {
-        isLoadingAdded = false;
-        while (getItemCount() > 0) {
-            remove(getItem(0));
-        }
-    }*/
-
     @SuppressLint("NotifyDataSetChanged")
     public void clear() {
-
         isLoadingAdded = false;
-
         listaProdutos.clear();
-
         notifyDataSetChanged();
     }
 
@@ -286,57 +251,47 @@ public class MeuAnuncRecyclerAdapter extends  RecyclerView.Adapter<RecyclerView.
         }
     }
 
+    // ─── ViewHolders ─────────────────────────────────
+    public class MeuAnuncioViewHolder extends RecyclerView.ViewHolder {
+        MaterialCardView    card_view;
+        AppCompatImageView  imgProduto;
+        AppCompatTextView   txtTitulo, txtDescricao, txtPreco, txt_status;
 
-
-    public class MeuAnuncioViewHolder extends RecyclerView.ViewHolder{
-        MaterialCardView card_view;
-        AppCompatImageView imgProduto;
-        AppCompatTextView txtTitulo,txtDescricao,txtPreco,txt_status ;
-        public MeuAnuncioViewHolder(final View itemView) {
+        public MeuAnuncioViewHolder(View itemView) {
             super(itemView);
-            card_view =  itemView.findViewById(R.id.card_view);
-            imgProduto =  itemView.findViewById(R.id.imgProduto);
-            txtTitulo=  itemView.findViewById(R.id.txtTitulo);
-            txtDescricao=  itemView.findViewById(R.id.txtDescricao_meu_anuncio);
-            txtPreco =  itemView.findViewById(R.id.txtPreco);
-            txt_status =  itemView.findViewById(R.id.txt_status);
+            card_view    = itemView.findViewById(R.id.card_view);
+            imgProduto   = itemView.findViewById(R.id.imgProduto);
+            txtTitulo    = itemView.findViewById(R.id.txtTitulo);
+            txtDescricao = itemView.findViewById(R.id.txtDescricao_meu_anuncio);
+            txtPreco     = itemView.findViewById(R.id.txtPreco);
+            txt_status   = itemView.findViewById(R.id.txt_status);
         }
     }
 
-    public  class LoadingVH extends RecyclerView.ViewHolder implements View.OnClickListener {
-        private ProgressBar mProgressBar;
-        private AppCompatImageButton mRetryBtn;
-        private AppCompatTextView mErrorTxt;
-        private LinearLayoutCompat mErrorLayout;
+    public class LoadingVH extends RecyclerView.ViewHolder implements View.OnClickListener {
+        private final ProgressBar          mProgressBar;
+        private final AppCompatImageButton mRetryBtn;
+        private final AppCompatTextView    mErrorTxt;
+        private final LinearLayoutCompat   mErrorLayout;
 
-        public LoadingVH(final View itemView) {
+        public LoadingVH(View itemView) {
             super(itemView);
+            mProgressBar = itemView.findViewById(R.id.my_loadmore_progress);
+            mRetryBtn    = itemView.findViewById(R.id.my_loadmore_retry);
+            mErrorTxt    = itemView.findViewById(R.id.my_loadmore_errortxt);
+            mErrorLayout = itemView.findViewById(R.id.my_loadmore_errorlayout);
 
-            mProgressBar =  itemView.findViewById(R.id.my_loadmore_progress);
-            mRetryBtn =  itemView.findViewById(R.id.my_loadmore_retry);
-            mErrorTxt = itemView.findViewById(R.id.my_loadmore_errortxt);
-            mErrorLayout =  itemView.findViewById(R.id.my_loadmore_errorlayout);
-
-             mRetryBtn.setOnClickListener(this);
-             mErrorLayout.setOnClickListener(this);
-
-
+            mRetryBtn.setOnClickListener(this);
+            mErrorLayout.setOnClickListener(this);
         }
 
-         @Override
-         public void onClick(View view) {
-         switch (view.getId()) {
-         case R.id.loadmore_retry:
-         case R.id.loadmore_errorlayout:
-
-         showRetry(false, null);
-         mCallback.retryPageLoad();
-
-         break;
-         }
-
-         }
-
+        @Override
+        public void onClick(View view) {
+            int id = view.getId();
+            if (id == R.id.my_loadmore_retry || id == R.id.my_loadmore_errorlayout) {
+                showRetry(false, null);
+                mCallback.retryPageLoad();
+            }
+        }
     }
-
 }

@@ -246,7 +246,7 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         queryProduto.addDescendingOrder("createdAt");
         queryProduto.whereEqualTo("status","veiculando" );
         queryProduto.whereNotEqualTo("excluido", "s");
-      //  queryProduto.whereEqualTo("excluido", "s");
+        queryProduto.include("anuncio");
         queryProduto.setLimit(LIMITE_CARREGAMENTO);
         Calendar c = Calendar.getInstance();
         c.setTime(TimeUtils.agora());
@@ -297,6 +297,7 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         queryProduto.whereEqualTo("status","veiculando" );
         queryProduto.whereNotEqualTo("excluido", "s");
         queryProduto.whereLessThan("createdAt", ultimaData);
+        queryProduto.include("anuncio");
         queryProduto.setLimit(LIMITE_CARREGAMENTO);
         Calendar c = Calendar.getInstance();
         c.setTime(TimeUtils.agora());
@@ -363,30 +364,12 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
          queryProdut.addDescendingOrder("createdAt");
         queryProdut.whereContains("titulo", query);
         queryProdut.whereNotEqualTo("excluido", "s");
+        queryProdut.include("anuncio");
         queryProdut.setLimit(20);
         Calendar c = Calendar.getInstance();
         c.setTime(date);
         c.add(Calendar.DAY_OF_MONTH, -30);
         queryProdut.whereGreaterThanOrEqualTo("createdAt",c.getTime());
-
-      /**
-        ParseQuery<ParseObject> queryProduto = ParseQuery.getQuery("produto");
-        queryProduto.whereContains("titulo", query);
-        Calendar c = Calendar.getInstance();
-        c.setTime(date);
-        c.add(Calendar.DAY_OF_MONTH, -10);
-     //   queryProduto.whereGreaterThanOrEqualTo("createdAt",c.getTime());
-        List<ParseQuery<ParseObject>> queries = new ArrayList<ParseQuery<ParseObject>>();
-        queries.add(queryProdut);
-        queries.add(queryProduto);
-        SimpleDateFormat dt = new SimpleDateFormat("dd/MM/yyyy  HH:mm:ss");
-        Log.i("josi", ""+dt.format(c.getTime()));
-        Log.i("josiv", ""+dt.format(date));
-     /**   ParseQuery<ParseObject> mainQuery = ParseQuery.or(queries);
-        mainQuery.orderByDescending("createdAt");
-        mainQuery.whereGreaterThanOrEqualTo("createdAt",c.getTime());
-        mainQuery.setLimit(20);  */
-
         queryProdut.findInBackground(new FindCallback<ParseObject>() {
             @Override
             public void done(List<ParseObject> listaProdutos, ParseException e) {

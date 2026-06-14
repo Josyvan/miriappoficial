@@ -13,16 +13,12 @@ import android.widget.ImageView;
 import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
-import com.facebook.cache.disk.DiskCacheConfig;
-import com.facebook.drawee.backends.pipeline.Fresco;
-import com.facebook.imagepipeline.core.ImagePipelineConfig;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.instacart.library.truetime.TrueTimeRx;
 import com.mikepenz.materialdrawer.util.AbstractDrawerImageLoader;
 import com.mikepenz.materialdrawer.util.DrawerImageLoader;
 import com.miriapp.oficial.activities.AtualizarAppActivity;
 import com.miriapp.oficial.util.Key;
-import com.miriapp.oficial.util.MyFirebaseMessagingService;
 import com.parse.FindCallback;
 import com.parse.Parse;
 import com.parse.ParseACL;
@@ -53,16 +49,7 @@ public class StartApp extends Application {
      //   LimparDados.deleteCache(getApplicationContext());
         // Habilite armazenamento local.
         Parse.enableLocalDatastore(this);
-        // configuração do fresco
-        DiskCacheConfig diskCacheConfig = DiskCacheConfig.newBuilder(this)
-                .setMaxCacheSize(100 * 1024 * 1024)
-                .build();
-        ImagePipelineConfig config = ImagePipelineConfig.newBuilder(this).setBitmapsConfig(Bitmap.Config.RGB_565)
-                .setMainDiskCacheConfig(diskCacheConfig)
-                .setDownsampleEnabled(true).build();
 
-
-        Fresco.initialize(this, config);
 
      //   new MyFirebaseMessagingService();
         // Codigo de configuração do App

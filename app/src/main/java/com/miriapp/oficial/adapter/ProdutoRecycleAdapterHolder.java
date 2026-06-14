@@ -8,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -17,7 +18,7 @@ import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.facebook.drawee.view.SimpleDraweeView;
+import com.bumptech.glide.Glide;
 import com.miriapp.oficial.R;
 import com.miriapp.oficial.activities.DetalhesAnuncioActivity;
 import com.miriapp.oficial.activities.DetalhesServicoActivity;
@@ -138,10 +139,20 @@ public class ProdutoRecycleAdapterHolder extends RecyclerView.Adapter<RecyclerVi
                 );
 
                 ParseFile fotoProduto = item.getParseFile("avatar");
+
                 if (fotoProduto != null) {
-                    produtoVH.imgProduto.setImageURI(Uri.parse(fotoProduto.getUrl()));
+
+                    Glide.with(context)
+                            .load(fotoProduto.getUrl())
+                            .placeholder(R.drawable.fundo_avatar_2)
+                            .error(R.drawable.fundo_avatar_2)
+                            .centerCrop()
+                            .into(produtoVH.imgProduto);
+
                 } else {
+
                     produtoVH.imgProduto.setImageResource(R.drawable.fundo_avatar_2);
+
                 }
 
                 produtoVH.card.setOnClickListener(v -> enviarDadosProduto(item));
@@ -152,8 +163,6 @@ public class ProdutoRecycleAdapterHolder extends RecyclerView.Adapter<RecyclerVi
             // ────────────────────────
             case ITEM_SERVICO:
                 ViewHolderServico servicoVH = (ViewHolderServico) holder;
-
-                servicoVH.imgServico.setImageURI((Uri) null);
                 servicoVH.txtTituloServico.setText(item.getString("titulo"));
 
                 String categoria = item.getString("categoria");
@@ -173,10 +182,20 @@ public class ProdutoRecycleAdapterHolder extends RecyclerView.Adapter<RecyclerVi
                 );
 
                 ParseFile fotoServico = item.getParseFile("avatar");
+
                 if (fotoServico != null) {
-                    servicoVH.imgServico.setImageURI(Uri.parse(fotoServico.getUrl()));
+
+                    Glide.with(context)
+                            .load(fotoServico.getUrl())
+                            .placeholder(R.drawable.fundo_avatar_2)
+                            .error(R.drawable.fundo_avatar_2)
+                            .centerCrop()
+                            .into(servicoVH.imgServico);
+
                 } else {
+
                     servicoVH.imgServico.setImageResource(R.drawable.fundo_avatar_2);
+
                 }
 
                 servicoVH.cardServico.setOnClickListener(v -> enviarDadosServico(item));
@@ -330,7 +349,7 @@ public class ProdutoRecycleAdapterHolder extends RecyclerView.Adapter<RecyclerVi
     // ViewHolder — Produto
     // ──────────────────────────────────────────────────
     public class ViewHolderProduto extends RecyclerView.ViewHolder {
-        SimpleDraweeView imgProduto;
+        ImageView imgProduto;
         TextView         txtTitulo, txtDateTime, txtPreco;
         CardView         card;
 
@@ -348,7 +367,7 @@ public class ProdutoRecycleAdapterHolder extends RecyclerView.Adapter<RecyclerVi
     // ViewHolder — Serviço
     // ──────────────────────────────────────────────────
     public class ViewHolderServico extends RecyclerView.ViewHolder {
-        SimpleDraweeView imgServico;
+        ImageView imgServico;
         TextView         txtTituloServico, txtCategoriaServico,
                 txtModalidade, txtPrecoServico, txtDataServico;
         CardView         cardServico;

@@ -11,6 +11,12 @@ public final class Key {
         public static String CONTROL_MSG ="msg";
         public static String CONTROL_VERSAO ="versao";
         public static String CONTROL_ERRO ="Aconteceu um erro";
+
+        // ── Login com Google ──────────────────────────────
+        // Web Client ID gerado no Google Cloud Console (tipo "Aplicativo da Web").
+        // NÃO é o Client ID tipo Android — é o que o Back4App/Parse precisa
+        // pra validar o idToken. Formato: 123456789-abc...apps.googleusercontent.com
+        public static String GOOGLE_WEB_CLIENT_ID = "1038689461713-2399g8uk4krupp0ppipfjesvnmiu8c4h.apps.googleusercontent.com";
     }
 
     private static char[] A1 = {

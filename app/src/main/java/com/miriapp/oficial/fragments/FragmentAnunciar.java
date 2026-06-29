@@ -44,6 +44,12 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
+import com.google.android.material.textfield.TextInputLayout;
+import com.miriapp.oficial.util.CriptoUtil;
+import com.miriapp.oficial.util.ValidaCPF;
+import com.parse.FindCallback;
+import java.security.NoSuchAlgorithmException;
+
 public class FragmentAnunciar extends Fragment {
 
     // Campos comuns
@@ -70,7 +76,8 @@ public class FragmentAnunciar extends Fragment {
             "Presencial",
             "Online",
             "Presencial e Online",
-            "A domicílio"
+            "A domicílio",
+            "Presencial e a Domicílio"
     );
 
     @Override
@@ -91,6 +98,7 @@ public class FragmentAnunciar extends Fragment {
         configurarSpinnerListener();
         configurarToggleTipo();
         configurarModalidadeDropdown();
+        configurarAberturaManualDropdown(); // ✅ NOVO — fix do dropdown
         configurarBotao();
 
         Locale mLocale = new Locale("pt", "BR");
@@ -139,6 +147,12 @@ public class FragmentAnunciar extends Fragment {
                 layoutCamposServico.setVisibility(View.VISIBLE);
                 layoutCamposServico.setAlpha(0f);
                 layoutCamposServico.animate().alpha(1f).setDuration(300).start();
+
+                // ✅ FIX: reconfigura o adapter/anchor do dropdown SOMENTE
+                // depois que o layout terminou de medir/posicionar a view.
+                // Isso resolve o bug de "às vezes a lista de modalidade não abre".
+                layoutCamposServico.post(this::configurarModalidadeDropdown);
+
                 carregarCategorias(false);
             } else {
                 tipoSelecionado = TipoAnuncioEnum.PRODUTO;
@@ -173,6 +187,10 @@ public class FragmentAnunciar extends Fragment {
     }
 
     private void configurarModalidadeDropdown() {
+        // ✅ Fecha qualquer popup pendente antes de trocar o adapter,
+        // evitando estado "fantasma" ancorado nas coordenadas antigas.
+        actvModalidade.dismissDropDown();
+
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 requireContext(),
                 android.R.layout.simple_dropdown_item_1line,
@@ -180,21 +198,127 @@ public class FragmentAnunciar extends Fragment {
         );
         actvModalidade.setAdapter(adapter);
         actvModalidade.setText(MODALIDADES.get(0), false);
+
+        // ✅ threshold 0 = mostra a lista completa com 1 toque,
+        // mesmo sem digitar nada
+        actvModalidade.setThreshold(0);
+    }
+
+    // ✅ NOVO — força a abertura do dropdown ao tocar/focar no campo.
+    // Necessário porque, em alguns dispositivos, o comportamento padrão
+    // do AutoCompleteTextView não reabre o popup de forma confiável
+    // depois que o container pai voltou de GONE para VISIBLE.
+    private void configurarAberturaManualDropdown() {
+        actvModalidade.setOnClickListener(v -> actvModalidade.showDropDown());
+        actvModalidade.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) actvModalidade.showDropDown();
+        });
     }
 
     private void configurarBotao() {
         btnAnuncio.setEnabled(true);
         btnAnuncio.setText("Próximo");
         btnAnuncio.setOnClickListener(v -> {
-            if (validarCampos()) {
-                btnAnuncio.setEnabled(false);
-                btnAnuncio.setText("Enviando...");
-                if (MONETIZACAO_ATIVA) {
-                    new TarefaAtualizarSaldo().execute(TimeUtils.agora());
-                } else {
-                    new TarefaInserirAnuncio().execute();
-                }
+            if (ParseUser.getCurrentUser().getString("cpf") == null) {
+                mostrarDialogCpf();
+                return;
             }
+            prosseguirComAnuncio();
+        });
+    }
+
+    private void prosseguirComAnuncio() {
+        if (validarCampos()) {
+            btnAnuncio.setEnabled(false);
+            btnAnuncio.setText("Enviando...");
+            if (MONETIZACAO_ATIVA) {
+                new TarefaAtualizarSaldo().execute(TimeUtils.agora());
+            } else {
+                new TarefaInserirAnuncio().execute();
+            }
+        }
+    }
+
+    /** Usuários que entraram via login social (Google) não têm CPF cadastrado.
+     *  Como o CPF é obrigatório e único por anunciante, pedimos aqui, no momento
+     *  de anunciar, em vez de bloquear o cadastro/login inicial. */
+    private void mostrarDialogCpf() {
+        View viewDialog = LayoutInflater.from(getContext())
+                .inflate(R.layout.dialog_completar_cpf, null);
+
+        TextInputLayout lytCpf = viewDialog.findViewById(R.id.lyt_dialog_cpf);
+        TextInputEditText edtCpfDialog = viewDialog.findViewById(R.id.edt_dialog_cpf);
+        edtCpfDialog.addTextChangedListener(Mask.insert("###.###.###-##", edtCpfDialog));
+
+        AlertDialog dialog = new MaterialAlertDialogBuilder(getContext())
+                .setTitle("Complete seu cadastro")
+                .setMessage("Para anunciar é necessário informar seu CPF. Essa informação é criptografada e usada apenas para evitar contas duplicadas.")
+                .setView(viewDialog)
+                .setCancelable(false)
+                .setPositiveButton("Confirmar", null) // listener customizado abaixo, para controlar o dismiss
+                .setNegativeButton("Cancelar", (d, w) -> d.dismiss())
+                .create();
+
+        dialog.setOnShowListener(dialogInterface -> {
+            Button btnConfirmar = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+            btnConfirmar.setOnClickListener(v -> {
+                String cpf = Mask.unmask(edtCpfDialog.getText().toString());
+
+                if (cpf.isEmpty()) {
+                    lytCpf.setError("Campo obrigatório");
+                    return;
+                }
+                if (!ValidaCPF.isCPF(cpf)) {
+                    lytCpf.setError("CPF inválido!");
+                    return;
+                }
+
+                lytCpf.setErrorEnabled(false);
+                btnConfirmar.setEnabled(false);
+                validarESalvarCpf(cpf, dialog, btnConfirmar);
+            });
+        });
+
+        dialog.show();
+    }
+
+    private void validarESalvarCpf(String cpfLimpo, AlertDialog dialog, Button btnConfirmar) {
+        String cpfHash;
+        try {
+            cpfHash = CriptoUtil.criptarUtilMD5(cpfLimpo);
+        } catch (NoSuchAlgorithmException e) {
+            btnConfirmar.setEnabled(true);
+            Toast.makeText(getContext(), "Erro inesperado. Tente novamente.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        ParseQuery<ParseUser> query = ParseUser.getQuery();
+        query.whereEqualTo("cpf", cpfHash);
+        query.findInBackground((List<ParseUser> usuariosComMesmoCpf, ParseException e) -> {
+            if (e != null) {
+                btnConfirmar.setEnabled(true);
+                Toast.makeText(getContext(), "Sem conexão. Verifique sua internet e tente novamente.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (!usuariosComMesmoCpf.isEmpty()) {
+                btnConfirmar.setEnabled(true);
+                Toast.makeText(getContext(), "Este CPF já está cadastrado em outra conta.", Toast.LENGTH_LONG).show();
+                return;
+            }
+
+            ParseUser.getCurrentUser().put("cpf", cpfHash);
+            ParseUser.getCurrentUser().saveInBackground(saveErro -> {
+                btnConfirmar.setEnabled(true);
+
+                if (saveErro != null) {
+                    Toast.makeText(getContext(), "Não foi possível salvar seu CPF. Tente novamente.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                dialog.dismiss();
+                prosseguirComAnuncio();
+            });
         });
     }
 

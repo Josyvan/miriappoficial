@@ -15,7 +15,7 @@
     <string name="txt_val_produto">Digite o Valor do Produto</string>
     <string name="txt_esqueci_senha">Esqueci Minha Senha</string>
     <string name="txt_titulo">Digite aqui o Titulo</string>
-    <string name="txt_preco">Digite aqui Preço  do seu Produto em R$ </string>
+    <string name="txt_preco">Digite aqui Preço do seu Produto ou Serviço em R$ </string>
     <string name="txt_cpf">CPF</string>
     <string name="title_activity_cadastro_usuario">CadastroUsuario</string>
     <string name="parse_app_id">YOUR_APPLICATION_ID</string>
@@ -23,7 +23,7 @@
     <string name="txt_btn_cadastrar">Cadastrar</string>
     <string name="title_activity_endereco">EnderecoActivity</string>
     <string name="txt_selecione_imagem">Adicione as imagens do produto clicando no icone das cameras</string>
-    <string name="txt_pagar_anuncio">Você pagará  apenas R$ 0,99 </string>
+    <string name="txt_pagar_anuncio">Você pagará apenas R$ 0,99 </string>
     <string name="txt_rua">Rua</string>
     <string name="txt_bairro_pov">Bairro/Povoado</string>
     <string name="txt_telefone">NºWhatsApp</string>
@@ -69,7 +69,7 @@
     <string name="ajuda_app_resposta2">O prazo de validade de sua recarga é de 30 dias. Se Não for anunciar muito, recarregue pouco!</string>
     <string name="pergunta2_ajuda_app_body">Porque meus creditos expiraram ?</string>
     <string name="ajuda_app_contato">Não encontrei uma opção para resolver meu problema.</string>
-    <string name="ajuda_app_contato_feedback">Não se preocupe , entre em contato com o suporte nos horarios comerciais e resolveremos seu problema. Email: josyvanmiriapp@gmail.com. WhatsApp (98)992353550</string>
+    <string name="ajuda_app_contato_feedback">Não se preocupe , entre em contato com o suporte nos horarios comerciais e resolveremos seu problema. Email: josyvanmiriapp@gmail.com. WhatsApp (98)992005342</string>
 
 
     <string name="bem_vindo_app_cabecalho">Olá , Seja Bem Vindo ao MiriAPP</string>
@@ -207,4 +207,16 @@ O MiriAPP é uma plataforma digital de anúncios e intermediação entre usuári
 
 4.5 Estes termos aplicam-se a todos os usuários da plataforma.\n
 </string>
+    <!-- ════════════════════════════════════════════════════════════
+     NOVAS STRINGS — adicione estas dentro do seu strings.xml
+     existente (dentro da tag <resources>...</resources>)
+     ════════════════════════════════════════════════════════════ -->
+
+    <string name="txt_voltar">Voltar</string>
+    <string name="txt_informacoes">Informações</string>
+    <string name="txt_info_categoria">Categoria</string>
+    <string name="txt_info_publicado">Publicado em</string>
+    <string name="txt_info_horario">Horário</string>
+    <string name="txt_btn_chat">Chat</string>
+    <string name="txt_btn_ligar">Ligar</string>
 </resources>

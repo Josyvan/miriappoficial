@@ -13,6 +13,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.miriapp.oficial.R;
+import com.squareup.picasso.Callback;
 import com.squareup.picasso.Picasso;
 
 public class FragmentImagem1 extends Fragment {
@@ -25,18 +26,31 @@ public class FragmentImagem1 extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
 
-        final String img1 =getArguments().getString("img1");
-        View viewRoot =  inflater.inflate(R.layout.img1_fragment, container,false);
+        final String img1 = getArguments().getString("img1");
+        View viewRoot = inflater.inflate(R.layout.img1_fragment, container, false);
         final RelativeLayout lytLoading = viewRoot.findViewById(R.id.lytLoadingImg1);
         lytLoading.setVisibility(View.VISIBLE);
-        final AppCompatImageView image1 =viewRoot.findViewById(R.id.img1);
-        if(img1 != null && !img1.isEmpty()){
-     //   Glide.with(getContext()).load(img1).apply(new RequestOptions().override(720,700).placeholder(R.color.placeholder_grey_20).centerCrop()).into(image1);
-          Picasso.get()
+        final AppCompatImageView image1 = viewRoot.findViewById(R.id.img1);
+        if (img1 != null && !img1.isEmpty()) {
+            Picasso.get()
                     .load(img1)
-                    .placeholder(R.color.placeholder_grey_20).resize(720,700)
-                    .into(image1);
-          //  Log.i("Lendo", "lendo ac 1"+img1);
+                    .placeholder(R.color.placeholder_grey_20)
+                    .resize(720, 700)
+                    .into(image1, new Callback() {
+                        @Override
+                        public void onSuccess() {
+                            // ✅ Imagem carregada com sucesso — esconde o loading
+                            lytLoading.setVisibility(View.GONE);
+                        }
+
+                        @Override
+                        public void onError(Exception e) {
+                            // ✅ Falhou ao carregar — esconde o loading mesmo assim,
+                            // pra não ficar girando pra sempre
+                            lytLoading.setVisibility(View.GONE);
+                        }
+                    });
+
             image1.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -50,14 +64,11 @@ public class FragmentImagem1 extends Fragment {
                 }
             });
 
-        }else{
+        } else {
             lytLoading.setVisibility(View.GONE);
         }
 
         return viewRoot;
     }
-
-
-
 
 }

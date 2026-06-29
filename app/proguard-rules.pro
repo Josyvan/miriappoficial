@@ -98,3 +98,24 @@
 
 -keepnames class * extends androidx.appcompat.app.AppCompatActivity
 -keepnames class * extends androidx.fragment.app.Fragment
+
+# ---------------------------------
+# LOGIN COM GOOGLE (Credential Manager / Google Identity Services)
+# ---------------------------------
+# Sem essas regras o app builda normal em debug, mas pode falhar
+# em release (minifyEnabled true) com ClassNotFoundException ou
+# falha silenciosa no fluxo de login social.
+
+-keep class androidx.credentials.** { *; }
+-dontwarn androidx.credentials.**
+
+-keep class com.google.android.libraries.identity.googleid.** { *; }
+-dontwarn com.google.android.libraries.identity.googleid.**
+
+-keep class com.google.android.gms.auth.** { *; }
+-dontwarn com.google.android.gms.auth.**
+
+# Necessário pois o Credential Manager resolve providers via
+# reflection/serviços do sistema em tempo de execução
+-keep class * extends androidx.credentials.provider.CredentialProviderService
+-keepclassmembers class androidx.credentials.playservices.** { *; }

@@ -5,6 +5,11 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/img2"
+        android:layout_width="match_parent"
+        android:layout_height="335dp"
+        android:scaleType="fitXY" />
 
     <RelativeLayout
         android:id="@+id/lytLoadingImg2"
@@ -19,10 +24,5 @@
             android:indeterminate="true"/>
 
     </RelativeLayout>
-
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/img2"
-        android:layout_width="match_parent"
-        android:layout_height="335dp" />
 
 </RelativeLayout>

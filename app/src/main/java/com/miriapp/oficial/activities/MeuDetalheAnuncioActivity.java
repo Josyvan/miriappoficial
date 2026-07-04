@@ -139,11 +139,6 @@ public class MeuDetalheAnuncioActivity extends AppCompatActivity {
         txtDescricao.setText(extras.getString("descricao", ""));
         txtPreco.setText(extras.getString("preco", ""));
 
-        // Status → republicar
-        String status = extras.getString("status", "");
-        btnRepublicar.setVisibility(
-                "expirado".equals(status) ? View.VISIBLE : View.GONE);
-
         // Datas
         SimpleDateFormat dt =
                 new SimpleDateFormat("dd/MM/yyyy HH:mm", new Locale("pt", "BR"));
@@ -154,6 +149,17 @@ public class MeuDetalheAnuncioActivity extends AppCompatActivity {
         long dataExp = extras.getLong("dataExpiracao", 0);
         txtDataExpiracao.setText(
                 dataExp > 0 ? dt.format(new Date(dataExp)) : "-");
+
+        // Status → republicar
+        // 🐛 CORREÇÃO: não confiar só no texto "status" vindo do banco — se a
+        // data de expiração já passou, tratamos como expirado mesmo que o
+        // campo "status" ainda esteja como "veiculando" (ex.: quando o job
+        // que atualiza esse campo no servidor não rodou). Isso é o que fazia
+        // o botão "Republicar" não aparecer para anúncios já expirados.
+        String status = extras.getString("status", "");
+        boolean expirado = "expirado".equals(status)
+                || (dataExp > 0 && dataExp < TimeUtils.agora().getTime());
+        btnRepublicar.setVisibility(expirado ? View.VISIBLE : View.GONE);
 
         // Ações
         configurarBotaoExcluir();

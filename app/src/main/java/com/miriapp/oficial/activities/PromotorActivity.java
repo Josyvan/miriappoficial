@@ -335,7 +335,7 @@ public Date getControleDatasRecargas(int dias){
 
     @Override
     public void setParseObjetct(ParseObject e) {
-        Log.i("doneMet", "chamado do Cal ");
+
     }
 
     interface  SaqueEfetuado{

@@ -8,9 +8,7 @@ import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Handler;
-import android.util.Log;
 import android.widget.ImageView;
-import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.google.firebase.messaging.FirebaseMessaging;
@@ -37,7 +35,6 @@ import io.reactivex.observers.DisposableSingleObserver;
 import io.reactivex.schedulers.Schedulers;
 
 public class StartApp extends Application {
-    private static final String TAG = StartApp.class.getSimpleName();
 
     @Override
     public void onCreate() {
@@ -46,12 +43,12 @@ public class StartApp extends Application {
             initRxTrueTime();
         }, 3000); // atualizando o horario
         // esse codigo só limpa o cache
-     //   LimparDados.deleteCache(getApplicationContext());
+        //   LimparDados.deleteCache(getApplicationContext());
         // Habilite armazenamento local.
         Parse.enableLocalDatastore(this);
 
 
-     //   new MyFirebaseMessagingService();
+        //   new MyFirebaseMessagingService();
         // Codigo de configuração do App
      /*   Parse.initialize(new Parse.Configuration.Builder(getApplicationContext())
                 .applicationId(Key.APP_ID)
@@ -75,16 +72,7 @@ public class StartApp extends Application {
         FirebaseMessaging.getInstance()
                 .getToken()
                 .addOnCompleteListener(task -> {
-
-                    if (!task.isSuccessful()) {
-                        Log.e("TOKEN_FIREBASE",
-                                "Falha ao gerar token");
-                        return;
-                    }
-
-                    String token = task.getResult();
-
-                    Log.d("TOKEN_FIREBASE", token);
+                    // token do Firebase disponível em task.getResult() se necessário
                 });
 
         ParseACL defaultACL = new ParseACL();
@@ -111,10 +99,13 @@ public class StartApp extends Application {
 
                     }
 
-                } else {
-                    Toast.makeText(getBaseContext(), Key.Constante.CONTROL_ERRO, Toast.LENGTH_SHORT).show();
                 }
-
+                // ⚠️ Esse callback roda dentro de Application.onCreate(), que é
+                // chamado sempre que o processo do app é criado — inclusive em
+                // segundo plano (ex.: recebendo push do Firebase), sem nenhuma
+                // Activity visível. Por isso, em caso de erro (e != null),
+                // não mostramos Toast nem logamos — apenas ignoramos, já que
+                // essa verificação de versão não é crítica pro usuário.
             }
         });
 
@@ -166,7 +157,6 @@ public class StartApp extends Application {
             for (String s : children) {
                 if (!s.equals("lib")) {
                     deleteDir(new File(appDir, s));
-                    Log.i("TAG", "**************** File /data/data/APP_PACKAGE/" + s + " DELETED *******************");
                 }
             }
         }
@@ -197,19 +187,21 @@ public class StartApp extends Application {
                 .withConnectionTimeout(5000)
                 .withRetryCount(5)
                 .withSharedPreferencesCache(this)
-                .withLoggingEnabled(true)
+                .withLoggingEnabled(false)
                 .initializeRx("pool.ntp.org")
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeWith(new DisposableSingleObserver<Date>() {
                     @Override
                     public void onSuccess(Date date) {
-                        Log.d(TAG, "Success initialized TrueTime :" + date.toString());
+                        // TrueTime inicializado com sucesso
                     }
 
                     @Override
                     public void onError(Throwable e) {
-                        Log.e(TAG, "something went wrong when trying to initializeRx TrueTime", e);
+                        // Falha ao inicializar TrueTime; TimeUtils.agora() já
+                        // cai automaticamente para a hora local do device
+                        // nesse caso, então não é necessário tratar aqui.
                     }
                 });
     }

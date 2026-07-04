@@ -21,31 +21,11 @@ public abstract  class PaginationScrollListener_promotor extends RecyclerView.On
         super.onScrolled(recyclerView, dx, dy);
 
         int visibleItemCount = layoutManager.getChildCount(); // quantidades de itens visiveis
-     //   Log.i("VisibleItemCount", ""+visibleItemCount);
         int totalItemCount = layoutManager.getItemCount();//quantidades total de itens nele
-      //  Log.i("TotaltemCount", ""+totalItemCount);
-      //  int firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition();// itens que ja foram visualizados
-       // Log.i("FisrtVisibleCount", ""+firstVisibleItemPosition);
-       // Log.i("isLoading", ""+isLoading());
-       // Log.i("isLastPage", ""+isLastPage());
-        /**
-         if (!isLoading() && !isLastPage()) {
-         if ((visibleItemCount + firstVisibleItemPosition) >= totalItemCount
-         && firstVisibleItemPosition >= 0 ) {
-         loadMoreItems();
-         }
-         }
-         */
 
-
-      /***  System.out.println("Fora quantidade" + visibleItemCount);
-        System.out.println("Fora total " + totalItemCount);
-        System.out.println("Fora metodoIsLoadins  ==" + isLoading());
-        System.out.println("Fora metodoIsLastPagina ==" + isLastPage());  */
         if(!isLoading() &&  !isLastPage()){
          if(totalItemCount >0){
             loadMoreItems();
-           //  System.out.println("Fora dentro" + totalItemCount);
          }
 
         }

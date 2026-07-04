@@ -2,7 +2,6 @@ package com.miriapp.oficial.activities;
 
 import android.app.ProgressDialog;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -29,13 +28,9 @@ import com.parse.ParseUser;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.List;
 import java.util.Locale;
 
 public class MeuDetalheServicoActivity extends AppCompatActivity {
-
-    private static final String TAG     = "MeuDetalheServico";
-    private static final String TAG_IMG = "MeuDetalheServico_IMG";
 
     // ─── Views ───────────────────────────────────────
     private ViewPager  viewPager;
@@ -127,19 +122,10 @@ public class MeuDetalheServicoActivity extends AppCompatActivity {
         objectIdServico = extras.getString("produto",   "");
         objectIdAnuncio = extras.getString("idAnuncio", "");
 
-        Log.d(TAG, "objectIdServico = " + objectIdServico);
-        Log.d(TAG, "objectIdAnuncio = " + objectIdAnuncio);
-
         // ── campos que já vieram no Intent ────────────
         txtTitulo.setText(extras.getString("titulo",    ""));
         txtDescricao.setText(extras.getString("descricao", ""));
         txtPreco.setText(extras.getString("preco",      ""));
-
-        // ── Status ────────────────────────────────────
-        String status = extras.getString("status", "");
-        txtStatus.setText(status);
-        btnRepublicar.setVisibility(
-                "expirado".equalsIgnoreCase(status) ? View.VISIBLE : View.GONE);
 
         // ── Datas ─────────────────────────────────────
         SimpleDateFormat dt =
@@ -151,6 +137,18 @@ public class MeuDetalheServicoActivity extends AppCompatActivity {
 
         long dataExp = extras.getLong("dataExpiracao", 0);
         txtDataExpiracao.setText(dataExp > 0 ? dt.format(new Date(dataExp)) : "-");
+
+        // ── Status ────────────────────────────────────
+        // 🐛 CORREÇÃO: não confiar só no texto "status" vindo do banco — se a
+        // data de expiração já passou, tratamos como expirado mesmo que o
+        // campo "status" ainda esteja como "veiculando" (ex.: quando o job
+        // que atualiza esse campo no servidor não rodou). Isso é o que fazia
+        // o botão "Republicar" não aparecer para serviços já expirados.
+        String status = extras.getString("status", "");
+        boolean expirado = "expirado".equalsIgnoreCase(status)
+                || (dataExp > 0 && dataExp < TimeUtils.agora().getTime());
+        txtStatus.setText(expirado ? "expirado" : status);
+        btnRepublicar.setVisibility(expirado ? View.VISIBLE : View.GONE);
 
         // ── Ações ─────────────────────────────────────
         configurarBotaoExcluir();
@@ -219,30 +217,18 @@ public class MeuDetalheServicoActivity extends AppCompatActivity {
     // ─── Buscar Anúncio (visualizações / whatsapp / idUser) ──
     private void buscarAnuncio(String idAnuncio) {
         if (idAnuncio == null || idAnuncio.isEmpty()) {
-            Log.e(TAG, "⚠️ idAnuncio está vazio — pulando busca");
             return;
         }
 
-        Log.d(TAG, "🔍 Buscando anuncio id: " + idAnuncio);
-
         ParseQuery<ParseObject> query = ParseQuery.getQuery("anuncio");
         query.getInBackground(idAnuncio, (anuncio, e) -> {
-            if (e != null) {
-                Log.e(TAG, "❌ Erro ao buscar anuncio: " + e.getMessage());
+            if (e != null || anuncio == null) {
                 return;
             }
-            if (anuncio == null) {
-                Log.e(TAG, "❌ anuncio veio NULL");
-                return;
-            }
-
-            Log.d(TAG, "✅ anuncio encontrado!");
 
             int visualizacao     = anuncio.getInt("visualizacao");
             int contatosWhatsapp = anuncio.getInt("contatosWhatsapp");
             String idUser        = anuncio.getString("usuario");
-
-            Log.d(TAG, "idUser = " + idUser);
 
             runOnUiThread(() -> {
                 txtNumVisualizacao.setText(String.valueOf(visualizacao));
@@ -259,57 +245,44 @@ public class MeuDetalheServicoActivity extends AppCompatActivity {
     // ─── Buscar dados do produto (categoria, modalidade, etc.) ──
     private void buscarDadosProduto(String idServico) {
         if (idServico == null || idServico.isEmpty()) {
-            Log.e(TAG, "⚠️ idServico vazio — pulando buscarDadosProduto");
             return;
         }
 
-        Log.d(TAG, "🔍 Buscando dados do produto: " + idServico);
-
         ParseQuery<ParseObject> query = ParseQuery.getQuery("produto");
         query.getInBackground(idServico, (produto, e) -> {
-            if (e != null) {
-                Log.e(TAG, "❌ Erro ao buscar produto: " + e.getMessage());
-                return;
-            }
-            if (produto == null) {
-                Log.e(TAG, "❌ produto veio NULL");
+            if (e != null || produto == null) {
                 return;
             }
 
-            String categoria  = produto.getString("categoria");
+            // 🐛 CORREÇÃO: tenta "Categoria" (padrão novo), cai pra
+            // "categoria" (registros antigos) se vier vazio.
+            String categoria  = produto.getString("Categoria");
+            if (categoria == null || categoria.isEmpty()) {
+                categoria = produto.getString("categoria");
+            }
             String modalidade = produto.getString("modalidade");
-            String tempo      = produto.getString("tempoEstimado");
-            String disponib   = produto.getString("disponibilidade");
 
-            Log.d(TAG, "categoria     = " + categoria);
-            Log.d(TAG, "modalidade    = " + modalidade);
-            Log.d(TAG, "tempoEstimado = " + tempo);
-            Log.d(TAG, "disponib      = " + disponib);
+            final String categoriaFinal  = categoria;
+            final String modalidadeFinal = modalidade;
 
             runOnUiThread(() -> {
                 txtCategoria.setText(
-                        categoria != null && !categoria.isEmpty()
-                                ? categoria : "Não informado");
+                        categoriaFinal != null && !categoriaFinal.isEmpty()
+                                ? categoriaFinal : "Não informado");
                 txtModalidade.setText(
-                        modalidade != null && !modalidade.isEmpty()
-                                ? modalidade : "Não informado");
+                        modalidadeFinal != null && !modalidadeFinal.isEmpty()
+                                ? modalidadeFinal : "Não informado");
             });
         });
     }
 
     // ─── Prestador ───────────────────────────────────
     private void buscarPrestador(String idUser) {
-        Log.d(TAG, "🔍 Buscando prestador id: " + idUser);
         ParseUser.getQuery().getInBackground(idUser, (user, e) -> {
-            if (e != null) {
-                Log.e(TAG, "❌ Erro ao buscar prestador: " + e.getMessage());
-                return;
-            }
-            if (user == null) return;
+            if (e != null || user == null) return;
 
             String nome   = user.getString("nome");
             String exibir = (nome != null && !nome.isEmpty()) ? nome : user.getUsername();
-            Log.d(TAG, "✅ Prestador: " + exibir);
 
             runOnUiThread(() -> txtPrestador.setText(exibir));
         });
@@ -317,15 +290,10 @@ public class MeuDetalheServicoActivity extends AppCompatActivity {
 
     // ─── Endereço ────────────────────────────────────
     private void buscarEndereco(String idUser) {
-        Log.d(TAG, "🔍 Buscando endereço do user: " + idUser);
         ParseQuery<ParseObject> query = ParseQuery.getQuery("Endereco");
         query.whereEqualTo("usuario", idUser);
         query.getFirstInBackground((end, e) -> {
-            if (e != null) {
-                Log.e(TAG, "❌ Erro ao buscar endereço: " + e.getMessage());
-                return;
-            }
-            if (end == null) return;
+            if (e != null || end == null) return;
 
             String rua    = end.getString("rua")    != null ? end.getString("rua")    : "";
             String bairro = end.getString("bairro") != null ? end.getString("bairro") : "";
@@ -354,32 +322,21 @@ public class MeuDetalheServicoActivity extends AppCompatActivity {
     //    parseObject.put("produto", extras.getString("idproduto")); ← String simples!
     private void carregarImagens(String idServico) {
         if (idServico == null || idServico.isEmpty()) {
-            Log.e(TAG_IMG, "⚠️ idServico vazio");
             carregarImagensViaIntent();
             return;
         }
-
-        Log.d(TAG_IMG, "🔍 Buscando ImagemProduto para produto: " + idServico);
 
         // ✅ Mesma chave usada ao salvar: "produto" = String (não pointer!)
         ParseQuery<ParseObject> query = ParseQuery.getQuery("ImagemProduto");
         query.whereEqualTo("produto", idServico);
         query.findInBackground((objects, e) -> {
-            if (e != null) {
-                Log.e(TAG_IMG, "❌ Erro na query ImagemProduto: " + e.getMessage());
-                carregarImagensViaIntent();
-                return;
-            }
-
-            if (objects == null || objects.isEmpty()) {
-                Log.w(TAG_IMG, "⚠️ Nenhum registro em ImagemProduto");
+            if (e != null || objects == null || objects.isEmpty()) {
                 carregarImagensViaIntent();
                 return;
             }
 
             // ✅ Pega o registro mais recente
             ParseObject object = objects.get(0);
-            Log.d(TAG_IMG, "✅ ImagemProduto encontrado: " + object.getObjectId());
             montarViewPager(object);
         });
     }
@@ -389,10 +346,6 @@ public class MeuDetalheServicoActivity extends AppCompatActivity {
         ParseFile f1 = object.getParseFile("img1");
         ParseFile f2 = object.getParseFile("img2");
         ParseFile f3 = object.getParseFile("img3");
-
-        Log.d(TAG_IMG, "img1 = " + (f1 != null ? f1.getUrl() : "NULL"));
-        Log.d(TAG_IMG, "img2 = " + (f2 != null ? f2.getUrl() : "NULL"));
-        Log.d(TAG_IMG, "img3 = " + (f3 != null ? f3.getUrl() : "NULL"));
 
         final ParseFile fi1 = f1, fi2 = f2, fi3 = f3;
 
@@ -406,9 +359,7 @@ public class MeuDetalheServicoActivity extends AppCompatActivity {
 
             if (vpAdapter.getCount() > 0) {
                 viewPager.setAdapter(vpAdapter);
-                Log.d(TAG_IMG, "✅ ViewPager OK com " + vpAdapter.getCount() + " imagens");
             } else {
-                Log.w(TAG_IMG, "⚠️ Sem imagens válidas — usando fallback Intent");
                 carregarImagensViaIntent();
             }
         });
@@ -418,17 +369,12 @@ public class MeuDetalheServicoActivity extends AppCompatActivity {
     private void carregarImagensViaIntent() {
         Bundle extras = getIntent().getExtras();
         if (extras == null) {
-            Log.e(TAG_IMG, "❌ Extras NULL — sem imagens");
             return;
         }
 
         String img1 = extras.getString("img1", "");
         String img2 = extras.getString("img2", "");
         String img3 = extras.getString("img3", "");
-
-        Log.d(TAG_IMG, "📦 Fallback img1=" + img1);
-        Log.d(TAG_IMG, "📦 Fallback img2=" + img2);
-        Log.d(TAG_IMG, "📦 Fallback img3=" + img3);
 
         AdapterCircleIndicator vpAdapter =
                 new AdapterCircleIndicator(getSupportFragmentManager());
@@ -439,9 +385,6 @@ public class MeuDetalheServicoActivity extends AppCompatActivity {
 
         if (vpAdapter.getCount() > 0) {
             viewPager.setAdapter(vpAdapter);
-            Log.d(TAG_IMG, "✅ Fallback OK: " + vpAdapter.getCount() + " imagens");
-        } else {
-            Log.e(TAG_IMG, "❌ Nenhuma imagem disponível");
         }
     }
 

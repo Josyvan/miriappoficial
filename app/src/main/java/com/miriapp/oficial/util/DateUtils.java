@@ -51,7 +51,13 @@ public class DateUtils {
         if (semanas == 1)   return "Há 1 semana";
         if (semanas == 2)   return "Há 2 semanas";
         if (semanas == 3)   return "Há 3 semanas";
-        if (semanas < 4)    return "Há " + semanas + " semanas";
+        // 🐛 CORREÇÃO: dias 28-29 caem em semanas==4, e "semanas < 4" era
+        // falso pra esse caso — o código pulava o bucket de semanas sem
+        // retornar nada e caía no fallback de meses (meses=0, que também
+        // satisfazia "meses < 12"), mostrando "Há quase 1 ano" pra um
+        // anúncio de só 4 semanas. Agora cobrimos tudo que ainda não
+        // completou 30 dias aqui mesmo, sem lacuna.
+        if (dias < 30)       return "Há " + semanas + " semanas";
 
         // ── Meses ─────────────────────────────────────
         if (meses == 1)     return "Há 1 mês";
@@ -65,7 +71,12 @@ public class DateUtils {
         if (meses == 9)     return "Há 9 meses";
         if (meses == 10)    return "Há 10 meses";
         if (meses == 11)    return "Há 11 meses";
-        if (meses < 12)     return "Há quase 1 ano";
+        // 🐛 CORREÇÃO: como meses=0 agora nunca chega até aqui (já
+        // retornou no bloco de semanas acima), esse "meses < 12" só
+        // sobraria pra valores 1-11 — mas esses já são tratados nas
+        // linhas acima, então na prática esse branch nunca deveria
+        // disparar "quase 1 ano" incorretamente de novo.
+        if (meses < 12)     return "Há " + meses + " meses";
 
         // ── Anos ──────────────────────────────────────
         if (anos == 1)      return "Há 1 ano";

@@ -208,9 +208,6 @@ public class PesquisarActivity extends AppCompatActivity implements PaginationAd
             @Override
             public void done(List<ParseObject> litaProdutos, ParseException e) {
                 if(e== null){
-                    for(ParseObject o : litaProdutos){
-                        Log.i("Nome", ""+ o.get("titulo"));
-                    }
                     adapter.removeLoadingFooter();
                     isLoading = false;
                     adapter.notifyDataSetChanged();
@@ -249,7 +246,6 @@ public class PesquisarActivity extends AppCompatActivity implements PaginationAd
         ParseQuery<ParseObject> queryProduto = ParseQuery.getQuery("produto");
         Calendar c = Calendar.getInstance();
         c.setTime(date);
-        Log.i("dataAtualFirst", ""+c.getTime());
         c.add(Calendar.DATE, -10);
         queryProduto.whereGreaterThanOrEqualTo("createdAt",c.getTime());
         queryProduto.addDescendingOrder("createdAt");

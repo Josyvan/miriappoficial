@@ -16,12 +16,12 @@ import androidx.appcompat.widget.AppCompatTextView;
 import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
 import com.google.android.material.card.MaterialCardView;
 import com.miriapp.oficial.R;
 import com.miriapp.oficial.activities.MeuDetalheAnuncioActivity;
 import com.miriapp.oficial.activities.MeuDetalheServicoActivity;
 import com.miriapp.oficial.util.PaginationAdapterCallback;
+import com.miriapp.oficial.util.TimeUtils;
 import com.parse.ParseFile;
 import com.parse.ParseObject;
 import com.squareup.picasso.Picasso;
@@ -80,8 +80,6 @@ public class MeuAnuncRecyclerAdapter extends RecyclerView.Adapter<RecyclerView.V
                 final ParseObject produto = listaProdutos.get(position);
                 MeuAnuncioViewHolder produtoVH = (MeuAnuncioViewHolder) holder;
 
-                Glide.with(context).clear(produtoVH.imgProduto);
-
                 // ── Textos básicos ────────────────────
                 produtoVH.txtTitulo.setText(produto.getString("titulo"));
                 produtoVH.txtDescricao.setText(produto.getString("descricao"));
@@ -91,7 +89,21 @@ public class MeuAnuncRecyclerAdapter extends RecyclerView.Adapter<RecyclerView.V
                 produtoVH.txtPreco.setText(format.format(preco / 100));
 
                 // ── Status ────────────────────────────
-                String status = produto.getString("status");
+                // 🐛 CORREÇÃO: o campo "status" só vira "expirado" quando algo no
+                // servidor atualiza esse valor. Se essa atualização não rodar (ou
+                // atrasar), o anúncio já passou da data de expiração mas continua
+                // marcado como "veiculando" — e por isso o botão "Republicar"
+                // nunca aparecia. Agora calculamos a expiração comparando a data
+                // atual com "dataExpiracao", em vez de confiar só no texto salvo.
+                String statusSalvo = produto.getString("status");
+                Date dataExpiracaoProduto = produto.getDate("dataExpiracao");
+                boolean statusExpirado = "expirado".equals(statusSalvo)
+                        || ("veiculando".equals(statusSalvo)
+                        && dataExpiracaoProduto != null
+                        && dataExpiracaoProduto.before(TimeUtils.agora()));
+                final String status = statusExpirado ? "expirado" : statusSalvo;
+                // 🔍 LOG TEMPORÁRIO — remover depois de confirmar a causa.
+
                 if ("analisar".equals(status)) {
                     produtoVH.txt_status.setText("Em análise");
                     produtoVH.txt_status.setTextColor(
@@ -111,17 +123,29 @@ public class MeuAnuncRecyclerAdapter extends RecyclerView.Adapter<RecyclerView.V
                 }
 
                 // ── Avatar (thumbnail) ────────────────
+                // 🐛 CORREÇÃO: o RecyclerView reaproveita (recicla) as views dos
+                // cards. Antes, quando o item não tinha "avatar" (caso comum de
+                // serviços sem foto), o código simplesmente não fazia nada com a
+                // ImageView — que ficava com a foto do item anterior que estava
+                // reciclado nessa mesma view. É por isso que a foto de um produto
+                // "vazava" para o card de outro, e por isso apareciam fotos de
+                // produto na aba de serviços sem foto.
+                // Agora SEMPRE cancelamos qualquer carregamento pendente da view e
+                // definimos explicitamente um placeholder quando não há avatar.
+                Picasso.get().cancelRequest(produtoVH.imgProduto);
                 ParseFile avatar = produto.getParseFile("avatar");
-                if (avatar != null) {
-                    String url = avatar.getUrl();
-                    if (url != null && !url.trim().isEmpty()) {
-                        Picasso.get()
-                                .load(url)
-                                .resize(72, 72)
-                                .centerCrop()
-                                .placeholder(R.color.placeholder_grey)
-                                .into(produtoVH.imgProduto);
-                    }
+                String url = (avatar != null) ? avatar.getUrl() : null;
+                if (url != null && !url.trim().isEmpty()) {
+                    Picasso.get()
+                            .load(url)
+                            .resize(72, 72)
+                            .centerCrop()
+                            .placeholder(R.color.placeholder_grey)
+                            .into(produtoVH.imgProduto);
+                } else {
+                    // Sem foto: limpa a view e mostra o placeholder, em vez de
+                    // deixar a imagem reciclada do item anterior.
+                    produtoVH.imgProduto.setImageResource(R.color.placeholder_grey);
                 }
 
                 // ── Click ─────────────────────────────
@@ -143,7 +167,10 @@ public class MeuAnuncRecyclerAdapter extends RecyclerView.Adapter<RecyclerView.V
                     // ── Dados básicos ─────────────────
                     i.putExtra("titulo",    produto.getString("titulo"));
                     i.putExtra("descricao", produto.getString("descricao"));
-                    i.putExtra("status",    produto.getString("status"));
+                    // usa o status já corrigido (considera dataExpiracao), não o
+                    // valor bruto salvo no banco, para o botão "Republicar"
+                    // aparecer corretamente na tela de detalhes.
+                    i.putExtra("status",    status);
                     i.putExtra("tipo",      tipo);
 
                     NumberFormat fmt = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));

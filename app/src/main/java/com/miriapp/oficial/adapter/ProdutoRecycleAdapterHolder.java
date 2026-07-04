@@ -165,7 +165,13 @@ public class ProdutoRecycleAdapterHolder extends RecyclerView.Adapter<RecyclerVi
                 ViewHolderServico servicoVH = (ViewHolderServico) holder;
                 servicoVH.txtTituloServico.setText(item.getString("titulo"));
 
-                String categoria = item.getString("categoria");
+                // 🐛 CORREÇÃO: o campo é salvo como "Categoria" (C maiúsculo,
+                // ver FragmentAnunciar.java), mas aqui líamos "categoria"
+                // minúsculo. Parse é case-sensitive nos nomes de campo, então
+                // isso sempre voltava null — só o(s) anúncio(s) antigo(s),
+                // salvos antes dessa padronização, ainda tinham o campo em
+                // minúsculo e por isso mostravam a badge.
+                String categoria = item.getString("Categoria");
                 servicoVH.txtCategoriaServico.setText(categoria != null ? categoria : "");
 
                 String modalidade = item.getString("modalidade");
@@ -249,7 +255,7 @@ public class ProdutoRecycleAdapterHolder extends RecyclerView.Adapter<RecyclerVi
         i.putExtra("idServico",       servico.getObjectId());
         i.putExtra("titulo",          servico.getString("titulo"));
         i.putExtra("descricao",       servico.getString("descricao"));
-        i.putExtra("categoria",       servico.getString("categoria"));
+        i.putExtra("categoria",       servico.getString("Categoria")); // 🐛 campo é "Categoria" (C maiúsculo)
         i.putExtra("modalidade",      servico.getString("modalidade"));
         i.putExtra("tempoEstimado",   servico.getString("tempoEstimado"));
         i.putExtra("disponibilidade", servico.getString("disponibilidade"));

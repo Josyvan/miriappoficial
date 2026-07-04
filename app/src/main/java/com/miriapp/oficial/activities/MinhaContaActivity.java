@@ -510,7 +510,6 @@ public class MinhaContaActivity extends AppCompatActivity implements View.OnTouc
             @Override
             public void done(ParseException e) {
                 if(e ==null){ Toast.makeText(MinhaContaActivity.this, "Sua foto foi atualizada!", Toast.LENGTH_SHORT).show();
-                Log.i("Url_direto_sal", f.getUrl());
                     SharedPreferences.Editor editor = preferences.edit();
                     editor.putString("nova_url", f.getUrl());
                     editor.commit();

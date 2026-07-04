@@ -97,7 +97,6 @@ public class MovimentacaoFinanceiraActivity extends AppCompatActivity {
         card_saldo.getLayoutParams().width = (int) largura;
 
         //  float dp = getResources().getDisplayMetrics().density;
-        //  Log.i("DEnsidade", "de =="+dp);
         //  estes codegos camão o botão home Botao Home
         getSupportActionBar().setHomeButtonEnabled(true);
         //deletarGasto();

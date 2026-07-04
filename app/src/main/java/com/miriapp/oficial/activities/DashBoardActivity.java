@@ -433,7 +433,6 @@ public class DashBoardActivity extends AppCompatActivity implements
         protected void onPostExecute(final byte[] s) {
             if(s != null ){
              //  final Bitmap bitmapImage = BitmapFactory.decodeByteArray(s, 0, s.length);
-                Log.i("tetBitema", "Antes");
                 bitmap_fora= BitmapFactory.decodeByteArray(s, 0, s.length);
                 runOnUiThread(new Runnable() {
                     @Override

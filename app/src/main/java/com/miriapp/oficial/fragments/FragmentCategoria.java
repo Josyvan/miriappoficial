@@ -36,14 +36,20 @@ public class FragmentCategoria extends Fragment {
 
         for(CategoriaEnum categoriaEnum : CategoriaEnum.values()){
             /**
-            Categoria c = new Categoria();
-            c.setNome(categoriaEnum.getDescricao());  */
-            if(!categoriaEnum.getDescricao().equals("Selecione a  categoria..")){
+             Categoria c = new Categoria();
+             c.setNome(categoriaEnum.getDescricao());  */
+            // 🐛 CORREÇÃO: antes comparava com a string "Selecione a  categoria.."
+            // (sem emoji, espaço duplo, só 2 pontos) contra a descrição real do
+            // enum "📋 Selecione a categoria..." — nunca batia, então o item
+            // "placeholder" nunca era filtrado e aparecia na lista como se
+            // fosse uma categoria de verdade. Agora comparamos pelo próprio
+            // enum, que é à prova de erro de digitação no texto.
+            if (categoriaEnum != CategoriaEnum.SELECIONAR) {
                 listaCategoria.add(categoriaEnum.getDescricao());
             }
 
         }
-         categoriaAdapter = new CategoriaAdapter(listaCategoria,getContext());
+        categoriaAdapter = new CategoriaAdapter(listaCategoria,getContext());
         recyclerViewCategoria.setAdapter(categoriaAdapter);
         recyclerViewCategoria.setLayoutManager(new LinearLayoutManager(getContext(),RecyclerView.VERTICAL,false));
         recyclerViewCategoria.setItemAnimator( new DefaultItemAnimator());

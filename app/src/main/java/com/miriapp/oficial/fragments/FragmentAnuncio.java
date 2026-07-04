@@ -48,6 +48,7 @@ import com.parse.ParseQuery;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -95,7 +96,7 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         final View viewRoot = inflater.inflate(R.layout.fragment_anuncio, container, false);
-         CustomListener.getInstance().setListener(this);
+        CustomListener.getInstance().setListener(this);
         rv = viewRoot.findViewById(R.id.rv);
         rv.setHasFixedSize(true);
         progressBar =  viewRoot.findViewById(R.id.main_progress);
@@ -105,15 +106,15 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         txtError =  viewRoot.findViewById(R.id.error_txt_cause);
         progressDialog = new ProgressDialog(getContext());
         progressDialog.setMessage("Buscando resultados");
-       // linearLayoutManager = new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false);
+        // linearLayoutManager = new LinearLayoutManager(getContext(), LinearLayoutManager.VERTICAL, false);
         linearLayoutManager = new LinearLayoutManager(getContext(),RecyclerView.VERTICAL,false);
         relativeLayoutEstarVazio.setVisibility(View.GONE);
-         if(!is_start){
-             progressBar.setVisibility(viewRoot.GONE);
-         }
+        if(!is_start){
+            progressBar.setVisibility(viewRoot.GONE);
+        }
         rv.setLayoutManager(linearLayoutManager);
 
-         adapter = new ProdutoRecycleAdapterHolder(getContext(), this);
+        adapter = new ProdutoRecycleAdapterHolder(getContext(), this);
 
 
         rv.setItemAnimator(new DefaultItemAnimator());
@@ -151,12 +152,12 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         });
 
 
-         loadFirstPage();
+        loadFirstPage();
 
         btnRetry.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                 loadFirstPage( );
+                loadFirstPage( );
             }
         });
 
@@ -170,7 +171,7 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         mWindowManager = (WindowManager) getActivity().getSystemService(Context.WINDOW_SERVICE);
         mSearchView = new MaterialSearchViewJ(getContext());
         mSearchView.setOnSearchListener(this);
-      //  mSearchView.setSearchResultsListener(this);
+        //  mSearchView.setSearchResultsListener(this);
         mSearchView.setHintText("Pesquisar");
         Toolbar mtoolbar =TransfereToobarListener.getInstance().getToolbar();
         if (mtoolbar != null) {
@@ -242,16 +243,34 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
 
     private void loadFirstPage() {
         hideErrorView();
-        ParseQuery<ParseObject> queryProduto = ParseQuery.getQuery("produto");
-        queryProduto.addDescendingOrder("createdAt");
-        queryProduto.whereEqualTo("status","veiculando" );
-        queryProduto.whereNotEqualTo("excluido", "s");
-        queryProduto.include("anuncio");
-        queryProduto.setLimit(LIMITE_CARREGAMENTO);
+        // 🐛 CORREÇÃO: antes filtrávamos por "createdAt >= agora-30dias", que
+        // é a data de CRIAÇÃO do anúncio. Isso funcionava enquanto nada
+        // podia ser republicado — mas agora que o botão "Republicar" está
+        // funcionando, um anúncio republicado ganha uma NOVA dataExpiracao,
+        // porém o "createdAt" original (imutável no Parse) continua sendo o
+        // da criação. Resultado: anúncios republicados, mesmo válidos,
+        // ficavam de fora do feed porque o createdAt original já passava
+        // dos 30 dias. Agora filtramos pela validade real (dataExpiracao),
+        // com um fallback pros poucos registros antigos que ainda não têm
+        // esse campo preenchido.
         Calendar c = Calendar.getInstance();
         c.setTime(TimeUtils.agora());
         c.add(Calendar.DAY_OF_MONTH, -30);
-        queryProduto.whereGreaterThanOrEqualTo("createdAt",c.getTime());
+
+        ParseQuery<ParseObject> queryValidoPorExpiracao = ParseQuery.getQuery("produto");
+        queryValidoPorExpiracao.whereGreaterThanOrEqualTo("dataExpiracao", TimeUtils.agora());
+
+        ParseQuery<ParseObject> queryValidoSemExpiracao = ParseQuery.getQuery("produto");
+        queryValidoSemExpiracao.whereDoesNotExist("dataExpiracao");
+        queryValidoSemExpiracao.whereGreaterThanOrEqualTo("createdAt", c.getTime());
+
+        ParseQuery<ParseObject> queryProduto =
+                ParseQuery.or(Arrays.asList(queryValidoPorExpiracao, queryValidoSemExpiracao));
+        queryProduto.whereEqualTo("status", "veiculando");
+        queryProduto.whereNotEqualTo("excluido", "s");
+        queryProduto.include("anuncio");
+        queryProduto.addDescendingOrder("createdAt");
+        queryProduto.setLimit(LIMITE_CARREGAMENTO);
         queryProduto.findInBackground(new FindCallback<ParseObject>() {
 
             @Override
@@ -264,8 +283,8 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
                         relativeLayoutEstarVazio.setVisibility(View.VISIBLE);
                     }else {
                         progressBar.setVisibility(View.GONE);
-                         adapter.clear();
-                         adapter.addAll(litaProdutos);
+                        adapter.clear();
+                        adapter.addAll(litaProdutos);
                         ultimaData = litaProdutos.get(litaProdutos.size() - 1).getCreatedAt();
 
                         if(litaProdutos.size() < LIMITE_CARREGAMENTO){
@@ -281,8 +300,8 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
                         }
                     }
                 }else{
-                     Toast.makeText(getContext(),"Você precisa sair e voltar novamente ", Toast.LENGTH_SHORT).show();
-                 //   e.printStackTrace();
+                    Toast.makeText(getContext(),"Você precisa sair e voltar novamente ", Toast.LENGTH_SHORT).show();
+                    //   e.printStackTrace();
                     showErrorView(e);
 
                 }
@@ -291,18 +310,28 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
     }
 
     private void loadNextPage() {
-    Log.i("Titulo", "proxima pagina");
-        ParseQuery<ParseObject> queryProduto = ParseQuery.getQuery("produto");
+        // 🐛 Mesma correção de loadFirstPage: usa dataExpiracao (validade real)
+        // em vez de createdAt (data de criação), pra não esconder anúncios
+        // republicados do feed.
+        Calendar c = Calendar.getInstance();
+        c.setTime(TimeUtils.agora());
+        c.add(Calendar.DAY_OF_MONTH, -30);
+
+        ParseQuery<ParseObject> queryValidoPorExpiracao = ParseQuery.getQuery("produto");
+        queryValidoPorExpiracao.whereGreaterThanOrEqualTo("dataExpiracao", TimeUtils.agora());
+
+        ParseQuery<ParseObject> queryValidoSemExpiracao = ParseQuery.getQuery("produto");
+        queryValidoSemExpiracao.whereDoesNotExist("dataExpiracao");
+        queryValidoSemExpiracao.whereGreaterThanOrEqualTo("createdAt", c.getTime());
+
+        ParseQuery<ParseObject> queryProduto =
+                ParseQuery.or(Arrays.asList(queryValidoPorExpiracao, queryValidoSemExpiracao));
         queryProduto.addDescendingOrder("createdAt");
         queryProduto.whereEqualTo("status","veiculando" );
         queryProduto.whereNotEqualTo("excluido", "s");
         queryProduto.whereLessThan("createdAt", ultimaData);
         queryProduto.include("anuncio");
         queryProduto.setLimit(LIMITE_CARREGAMENTO);
-        Calendar c = Calendar.getInstance();
-        c.setTime(TimeUtils.agora());
-        c.add(Calendar.DAY_OF_MONTH, -30);
-        queryProduto.whereGreaterThanOrEqualTo("createdAt",c.getTime());
         queryProduto.findInBackground(new FindCallback<ParseObject>() {
             @Override
             public void done(List<ParseObject> litaProdutos, ParseException e) {
@@ -360,16 +389,29 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         }
     }
     private void buscarProduto( Date date , String query) {
-        ParseQuery<ParseObject> queryProdut = ParseQuery.getQuery("produto");
-         queryProdut.addDescendingOrder("createdAt");
-        queryProdut.whereContains("titulo", query);
-        queryProdut.whereNotEqualTo("excluido", "s");
-        queryProdut.include("anuncio");
-        queryProdut.setLimit(20);
+        // 🐛 CORREÇÃO: essa busca não filtrava por status="veiculando" (podia
+        // devolver anúncio expirado) e usava a mesma janela fixa de
+        // "createdAt >= 30 dias atrás", que escondia anúncios republicados
+        // válidos com createdAt antigo. Mesmo ajuste aplicado no feed.
         Calendar c = Calendar.getInstance();
         c.setTime(date);
         c.add(Calendar.DAY_OF_MONTH, -30);
-        queryProdut.whereGreaterThanOrEqualTo("createdAt",c.getTime());
+
+        ParseQuery<ParseObject> queryValidoPorExpiracao = ParseQuery.getQuery("produto");
+        queryValidoPorExpiracao.whereGreaterThanOrEqualTo("dataExpiracao", date);
+
+        ParseQuery<ParseObject> queryValidoSemExpiracao = ParseQuery.getQuery("produto");
+        queryValidoSemExpiracao.whereDoesNotExist("dataExpiracao");
+        queryValidoSemExpiracao.whereGreaterThanOrEqualTo("createdAt", c.getTime());
+
+        ParseQuery<ParseObject> queryProdut =
+                ParseQuery.or(Arrays.asList(queryValidoPorExpiracao, queryValidoSemExpiracao));
+        queryProdut.addDescendingOrder("createdAt");
+        queryProdut.whereContains("titulo", query);
+        queryProdut.whereEqualTo("status", "veiculando");
+        queryProdut.whereNotEqualTo("excluido", "s");
+        queryProdut.include("anuncio");
+        queryProdut.setLimit(20);
         queryProdut.findInBackground(new FindCallback<ParseObject>() {
             @Override
             public void done(List<ParseObject> listaProdutos, ParseException e) {
@@ -388,7 +430,7 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
                     Toast.makeText(getContext(),"Não encontrou nenhum resultado!! ", Toast.LENGTH_SHORT).show();
                     showErrorView(e);
                 }
-              progressDialog.dismiss();
+                progressDialog.dismiss();
             }
         });
     }
@@ -403,8 +445,8 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
     @Override
     public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
         inflater.inflate(R.menu.menu_busca_anuncio, menu);
-      //  MenuItem item = menu.findItem(R.id.action_search);
-       // searchView.setMenuItem(item);
+        //  MenuItem item = menu.findItem(R.id.action_search);
+        // searchView.setMenuItem(item);
 
         searchItem = menu.findItem(R.id.action_search);
         searchItem.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
@@ -448,8 +490,8 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
 
     @Override
     public void retryPageLoad() {
-      //  proximaPagina();
-          loadNextPage();
+        //  proximaPagina();
+        loadNextPage();
     }
 
 
@@ -501,8 +543,8 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
 
     @Override
     public void onCancelSearch() {
-       searchActive = false;
-       mSearchView.hide();
+        searchActive = false;
+        mSearchView.hide();
     }
 
     @Override
@@ -510,21 +552,21 @@ public class FragmentAnuncio extends Fragment implements PaginationAdapterCallba
         //Toast.makeText(getContext(), "Ola muito ", Toast.LENGTH_SHORT).show();
     }
 
-/**    @Override
+    /**    @Override
     public void onItemClicked(String item) {
     }
 
-    @Override
-    public void onScroll() {
+     @Override
+     public void onScroll() {
 
-    }
+     }
 
-    @Override
-    public void error(String localizedMessage) {
+     @Override
+     public void error(String localizedMessage) {
 
-    }  */
+     }  */
 
- // responsavel por fechar a searview quando sair deste fragment
+    // responsavel por fechar a searview quando sair deste fragment
     @Override
     public void stateChanged() {
         searchActive = false;
